@@ -1,0 +1,107 @@
+---
+title: "PC_BOT : électronique et PCB"
+description: "Schéma hiérarchique en quatre feuilles et carte 4 couches de 80 × 60 mm conçus sous KiCad 10 autour d'un STM32G431."
+sidebar: pcbot-sidebar
+---
+
+![Face avant de la carte, rendue à partir des fichiers Gerber envoyés en fabrication](img/pcb_top.png){width=60% fig-align="center" fig-alt="Rendu de la face avant du PCB PC_BOT"}
+
+## La carte en chiffres
+
+| | |
+|:--|:--|
+| **Logiciel** | KiCad 10 |
+| **Dimensions** | 80 × 60 mm, 4 trous de fixation M3 |
+| **Couches** | 4 couches de cuivre, épaisseur totale d'environ 1,6 mm |
+| **Composants** | 52 composants (32 lignes de BOM), boîtiers CMS 0603 et 0805 |
+| **Routage** | 107 vias, plans de masse et d'alimentation pleins |
+| **Bibliothèque** | 19 empreintes regroupées dans une bibliothèque propre au projet |
+
+## Un schéma en quatre blocs
+
+Le schéma est **hiérarchique** : une feuille racine relie quatre sous-feuilles, une par fonction, ce qui permet de relire et de vérifier chaque bloc indépendamment des autres.
+
+### Microcontrôleur (STM32)
+
+Au cœur de la carte se trouve un **STM32G431KBT6**, un Cortex-M4 en boîtier LQFP-32, entouré de ses condensateurs de découplage de 100 nF. On le programme par un connecteur **STDC14** (J3), qui regroupe le SWD (SWDIO, SWCLK, NRST) et une liaison série pour les messages de débogage. Deux LED d'état et des boutons poussoirs complètent ce bloc.
+
+### Gestion de l'énergie
+
+C'est le bloc qui m'a demandé le plus de travail. L'énergie arrive par un connecteur **USB-C** (J6), dont les broches CC sont tirées à la masse par deux résistances de 5,1 kΩ pour que le chargeur se présente comme un appareil à alimenter. Le **BQ25896** (U4, boîtier WQFN-24) charge ensuite la cellule 18650 branchée sur J7. Comme c'est un chargeur à découpage, il est accompagné d'une inductance de 1 µH et de condensateurs de filtrage placés au plus près du circuit. Un régulateur **AP2112K-3.3** (U5) fournit enfin le 3,3 V de toute la logique, et deux ponts de soudure (JP1, JP2) permettent d'isoler des parties du circuit pendant les tests.
+
+### Communications et capteurs
+
+La centrale inertielle **LSM6DSOX** (U1) est soudée directement sur la carte. Avec son boîtier LGA-14 de 3 × 2,5 mm, c'est le plus petit circuit intégré de la carte. Le capteur ToF **VL53L0X**, lui, reste sur son propre module, branché sur un connecteur 6 broches (J1) qui amène l'alimentation, SCL et SDA, une sortie d'interruption (GPIO1) et une broche de mise en veille (XST). Le module radio **nRF24L01+** s'enfiche sur un connecteur 2 × 4 (J2) relié au bus SPI, et des pull-up de 4,7 kΩ tirent les lignes SDA et SCL du bus I2C.
+
+### Motorisation
+
+Le driver **DRV8411A** (U3) contient deux ponts en H, un pour chaque moteur, et les moteurs se branchent sur deux borniers à vis (J4 et J5). Un condensateur électrolytique encaisse les appels de courant au démarrage.
+
+## Affectation des broches du microcontrôleur
+
+J'ai préparé la configuration dans STM32CubeMX, de sorte que le routage et le firmware partent du même plan de broches.
+
+| Fonction | Broches du STM32G431 |
+|:--|:--|
+| **I2C** (capteurs, chargeur) | I2C1 : PA15 (SCL), PB7 (SDA) · I2C3 : PA8 (SCL), PB5 (SDA) |
+| **SPI** (nRF24L01+) | SPI1 : PA5 (SCK), PA6 (MISO), PA7 (MOSI) · CSN : PA4 · CE : PB0 · IRQ : PF1 |
+| **IMU** | Interruptions INT1 : PB4, INT2 : PB3 |
+| **Capteur ToF** | XST : PA11 · GPIO1 : PA12 |
+| **PWM moteurs** | TIM2, canaux 1 à 4 : PA0, PA1, PA9, PA10 |
+| **Débogage** | SWD : PA13, PA14 · UART2 : PA2 (TX), PA3 (RX) |
+
+## Un PCB 4 couches
+
+Avec un microcontrôleur, un chargeur à découpage, un pont en H et une radio à 2,4 GHz sur 80 × 60 mm, deux couches auraient laissé peu de place au routage et une masse morcelée. Nous sommes donc passés à **4 couches**.
+
+```{=html}
+<div class="pcb-stackup">
+  <div class="layer cu f-cu"><span>F.Cu</span><span>signaux + plan GND</span></div>
+  <div class="layer prepreg"><span>Prepreg FR4</span><span>0,1 mm</span></div>
+  <div class="layer cu in1-cu"><span>In1.Cu</span><span>plan de masse GND</span></div>
+  <div class="layer core"><span>Cœur FR4</span><span>1,24 mm</span></div>
+  <div class="layer cu in2-cu"><span>In2.Cu</span><span>plan +3,3 V</span></div>
+  <div class="layer prepreg"><span>Prepreg FR4</span><span>0,1 mm</span></div>
+  <div class="layer cu b-cu"><span>B.Cu</span><span>signaux + plan GND</span></div>
+</div>
+```
+
+Juste sous la couche du dessus, un plan de masse continu (In1) offre à chaque signal un chemin de retour court, ce qui limite le bruit, en particulier autour du chargeur à découpage et de la radio. La couche suivante (In2) est un plan +3,3 V : l'alimentation arrive partout par un simple via, sans piste dédiée. Enfin, des vias thermiques placés sous les pads exposés du DRV8411A et du BQ25896 évacuent leur chaleur vers les plans internes.
+
+![Les quatre couches de cuivre, rendues à partir des fichiers Gerber](img/pcb_couches_fr.png){width=80% fig-align="center" fig-alt="Les quatre couches de cuivre du PCB : F.Cu, In1.Cu, In2.Cu et B.Cu"}
+
+## Placement des composants
+
+Le placement reprend le découpage du schéma. L'énergie occupe le coin supérieur gauche, près de l'USB-C et de la batterie, le microcontrôleur est au centre, les capteurs sur la droite et la motorisation en bas, à côté des borniers.
+
+| Repère | Composant | Face |
+|:--|:--|:--|
+| **U2** | Microcontrôleur STM32G431KBT6 | Dessus, centre |
+| **U4, U5, J6, J7** | Chargeur BQ25896, régulateur 3,3 V, USB-C, batterie | Dessus, haut à gauche |
+| **U1** | Centrale inertielle LSM6DSOX | Dessus, sous le STM32 |
+| **U3** | Driver moteur DRV8411A | Dessus, bas |
+| **J1** | Connecteur du capteur ToF | Bord droit |
+| **J2** | Module radio nRF24L01+ | Dessous |
+| **J3** | Connecteur de programmation STDC14 | Dessous |
+| **J4, J5** | Borniers des deux moteurs | Dessous |
+
+![Face arrière : connecteurs de programmation, de la radio et des moteurs, avec le brochage sérigraphié](img/pcb_bottom.png){width=60% fig-align="center" fig-alt="Rendu de la face arrière du PCB PC_BOT"}
+
+Le brochage du connecteur de programmation et celui du module radio sont **sérigraphiés** directement sur la carte : on peut câbler sans avoir à rouvrir le schéma.
+
+## Choix pour l'assemblage à la main
+
+Comme nous devions souder la carte nous-mêmes, toutes les résistances et tous les condensateurs utilisent des empreintes « HandSolder » en 0603 et 0805, dont les pads allongés facilitent le travail au fer. Une **BOM interactive** (iBOM) aide aussi à repérer chaque composant sur la carte pendant le montage.
+
+📁 [Fichiers KiCad, Gerber et BOM sur GitHub](https://github.com/rahim974/2526_projet1a_pcbot1/tree/main/hardware/kicad)
+
+```{=html}
+<div class="project-nav">
+  <a href="../projet1.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Présentation
+  </a>
+  <a href="firmware.html" class="btn btn-outline-secondary">
+    Firmware <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

@@ -3,10 +3,30 @@ title: "PC_BOT : robot mobile autonome à télémétrie sans fil"
 date: 2026-05-01
 description: "Robot mobile conçu de A à Z en équipe de 5 : PCB 4 couches sous KiCad autour d'un STM32, firmware C pour le capteur ToF (I2C) et la liaison radio nRF24L01+ (SPI), télémétrie vers une station de base."
 image: "PCBOTcarte.jpg"
+sidebar: pcbot-sidebar
 categories: [PCB, KiCad, STM32, C, Systèmes embarqués]
 ---
 
 ![](PCBOTcarte2.jpg){.project-cover .nolightbox}
+
+::: {.home-facts}
+::: {.fact}
+[4 couches]{.fact-value}\
+[PCB de 80 × 60 mm]{.fact-label}
+:::
+::: {.fact}
+[52 composants]{.fact-value}\
+[CMS soudés à la main]{.fact-label}
+:::
+::: {.fact}
+[5 capteurs et modules]{.fact-value}\
+[ToF, IMU, radio, charge, moteurs]{.fact-label}
+:::
+::: {.fact}
+[5 étudiants]{.fact-value}\
+[1ʳᵉ année ENSEA]{.fact-label}
+:::
+:::
 
 ## En bref
 
@@ -19,7 +39,7 @@ categories: [PCB, KiCad, STM32, C, Systèmes embarqués]
 
 ## Objectif
 
-PC_BOT est un petit robot à roues destiné à **cartographier une pièce**. Plusieurs robots se placent sur le périmètre, se déplacent de façon autonome en évitant les obstacles et échangent leurs positions par radio. Chaque robot transmet en continu à une station de base ses distances aux obstacles, son orientation, sa vitesse et son accélération, pour reconstruire une représentation 2D de la pièce.
+PC_BOT est un petit robot à roues pensé pour **cartographier une pièce**. L'idée est d'en disposer plusieurs le long des murs : chacun avance seul en contournant les obstacles, partage sa position avec les autres par radio et envoie en continu à une station de base ce qu'il mesure, c'est-à-dire la distance aux obstacles, son orientation, sa vitesse et son accélération. À partir de ces données, la station reconstruit un plan 2D de la pièce.
 
 ## Cahier des charges
 
@@ -70,27 +90,40 @@ graph LR
     NRF -. "Radio 2,4 GHz" .-> Station[Station de base]
 ```
 
-Les capteurs (ToF, IMU, chargeur) partagent un **bus I2C** avec des pull-up de 4,7 kΩ. Le module radio est sur un **bus SPI**, plus rapide et full-duplex, pour envoyer les données en continu. Le STM32 se programme et se débogue par un connecteur **ST-LINK** (SWD).
+Les capteurs (ToF, IMU) et le chargeur partagent un **bus I2C**, avec des résistances de pull-up de 4,7 kΩ. Le module radio, lui, est sur un **bus SPI**, plus rapide et full-duplex, ce qui convient à un envoi de données en continu. On programme et on débogue le STM32 par un connecteur **ST-LINK** (SWD).
 
 ## Ce que j'ai fait
 
-**Conception du PCB (KiCad).** Schéma complet puis routage d'une carte **4 couches** en composants CMS : microcontrôleur, chaîne de charge Li-ion (BQ25896 avec son inductance de 1 µH, connecteur USB-C), régulation 3,3 V, driver moteur, connecteurs des capteurs et du module radio, LED d'état et boutons. Chaque choix de composant a été vérifié dans sa datasheet.
+J'ai pris en charge la conception de la carte sous KiCad, du schéma jusqu'au routage. C'est une carte **4 couches** en composants CMS qui réunit le microcontrôleur, la chaîne de charge de la batterie Li-ion (le BQ25896, son inductance de 1 µH et le connecteur USB-C), la régulation 3,3 V, le driver moteur, les connecteurs des capteurs et du module radio, ainsi que les LED d'état et les boutons. Chaque composant a été choisi datasheet en main.
 
-**Firmware C (STM32CubeIDE).** Avant d'avoir la carte finale, chaque capteur a été validé sur une carte de développement STM32 :
+Comme la carte finale n'était pas encore fabriquée, j'ai validé les capteurs un par un sur une carte de développement STM32, en C avec STM32CubeIDE. Le capteur ToF lit les distances en I2C et repère les obstacles d'environ 3 cm à un peu moins d'un mètre, avec une portée qui dépend de la lumière ambiante. Pour la radio, deux cartes STM32 équipées chacune d'un nRF24L01+ échangent des messages, et les trames reçues s'affichent dans PuTTY.
 
-* **Capteur ToF** : lecture des distances en I2C. Le capteur détecte les obstacles d'environ 3 cm à un peu moins d'un mètre, avec une portée qui varie selon la lumière ambiante.
-* **Liaison radio** : communication entre deux cartes STM32 équipées chacune d'un nRF24L01+, en émission et en réception, avec affichage des trames reçues dans PuTTY.
+Une fois la carte reçue, nous avons soudé les composants CMS puis testé chaque capteur séparément sur la carte finale.
 
-**Assemblage et mise en service.** Soudure des composants CMS, puis tests capteur par capteur sur la carte finale.
+## Châssis et motorisation
 
-## Ce que j'en retiens
+La carte se visse par 4 trous M3 sur un châssis à deux roues motrices. Avant de fabriquer quoi que ce soit, nous avons modélisé l'ensemble sous **Onshape** pour vérifier que tout tenait en place.
 
-La conception du PCB a été la partie la plus longue et la plus formatrice : partir d'un cahier des charges réel pour aboutir à une carte fabriquée. Le projet m'a aussi appris qu'une erreur de routage ou de soudure peut vite provoquer un court-circuit et endommager la carte et ses capteurs, d'où l'importance de tester chaque bloc séparément.
+| | |
+|:--|:--|
+| **Châssis** | Plateau à 2 roues motrices (modèle libre « Arduino 2WD robot chassis ») |
+| **Moteurs** | 2 motoréducteurs **N20** à courant continu |
+| **Roues** | Roues de 40 mm adaptées à l'axe des N20 |
+| **Batterie** | Cellule Li-ion 18650 Samsung INR18650-35E |
 
-📁 [Dépôt GitHub du projet](https://github.com/rahim974/2526_projet1a_pcbot1) (schémas KiCad, BOM, firmware de test)
+🔗 [Modèle 3D sur Onshape](https://cad.onshape.com/documents/e505b045361e9674a6c78442/w/5afe70fb4d167ecf5afd27e4/e/144ee00e31075047748e348d)
 
-<div style="margin-top: 40px; text-align: center;">
-  <a href="../projets.qmd" class="btn btn-outline-secondary">
+## Explorer le projet
+
+Le reste du projet est détaillé dans les onglets de la barre latérale. [Électronique et PCB](pcbot/electronique.qmd) présente les quatre feuilles du schéma, l'empilement des couches et des rendus de la carte. [Firmware](pcbot/firmware.qmd) revient sur la validation du capteur ToF, de la liaison radio et de la centrale inertielle. Enfin, [Résultats et bilan](pcbot/bilan.qmd) fait le point sur l'avancement, sur ce que j'en retiens et sur la suite.
+
+```{=html}
+<div class="project-nav">
+  <a href="../projets.html" class="btn btn-outline-secondary">
     <i class="bi bi-arrow-left"></i> Retour aux projets
   </a>
+  <a href="pcbot/electronique.html" class="btn btn-outline-secondary">
+    Électronique et PCB <i class="bi bi-arrow-right"></i>
+  </a>
 </div>
+```

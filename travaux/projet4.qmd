@@ -18,9 +18,9 @@ categories: [FPGA, VHDL, Conception numérique, HDMI]
 
 ## Objectif
 
-Recréer en numérique l'**écran magique** (le « télécran ») : deux boutons rotatifs déplacent un stylet qui dessine sur un écran. Ici, les boutons sont deux **encodeurs rotatifs** et le dessin s'affiche par la **sortie HDMI** de la carte.
+Le but était de recréer en numérique l'**écran magique**, ce jouet où deux boutons rotatifs déplacent un stylet qui dessine sur l'écran. Ici, les boutons sont deux **encodeurs rotatifs** et le dessin s'affiche par la **sortie HDMI** de la carte.
 
-Le projet a avancé brique par brique, en suivant à chaque fois la même démarche : **schéma, VHDL, simulation, puis test sur la carte**.
+Nous avons avancé brique par brique, toujours avec la même démarche : un **schéma**, le **code VHDL**, une **simulation**, puis le **test sur la carte**.
 
 ## Architecture
 
@@ -42,11 +42,9 @@ flowchart LR
 
 ## 1. Gestion des encodeurs
 
-Un encodeur rotatif fournit deux signaux A et B décalés d'un quart de période : l'ordre dans lequel ils changent donne le sens de rotation. Le décodeur détecte les fronts de A et B et incrémente ou décrémente un compteur de taille configurable.
+Un encodeur rotatif fournit deux signaux A et B décalés d'un quart de période, et c'est l'ordre dans lequel ils changent qui donne le sens de rotation. Le décodeur détecte les fronts de A et de B, puis incrémente ou décrémente un compteur dont la taille est configurable.
 
-* **Synchronisation** : A et B ne sont pas synchronisés sur l'horloge du FPGA. Ils passent donc par deux bascules avant toute détection de front, pour éviter la métastabilité.
-* **Anti-rebond** : sur la carte, un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre `G_TICK_DIV` sous-échantillonne A et B toutes les 1 ms, ce qui supprime les rebonds sans rater de cran.
-* **Validation** : le compteur est d'abord relié aux 10 LED pour lire sa valeur en binaire sur la carte.
+Comme A et B ne sont pas synchronisés sur l'horloge du FPGA, ils passent d'abord par deux bascules, ce qui évite la métastabilité avant toute détection de front. Sur la carte, un problème inattendu est apparu : un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre `G_TICK_DIV` sous-échantillonne donc A et B toutes les millisecondes, ce qui supprime les rebonds sans faire rater de cran. Pour valider le tout, nous avons d'abord relié le compteur aux 10 LED de la carte, afin de lire sa valeur en binaire.
 
 ![Structure de détection de front et d'incrémentation du compteur](fpga/structure_encoder.png){width=75%}
 
@@ -54,48 +52,43 @@ Un encodeur rotatif fournit deux signaux A et B décalés d'un quart de période
 
 ## 2. Contrôleur HDMI
 
-Le contrôleur ne produit aucune couleur : il balaie l'écran pixel par pixel et indique à chaque coup d'horloge où il en est. Il repose sur deux compteurs, un horizontal (858 coups par ligne) et un vertical (525 lignes par image). La zone parcourue est plus grande que l'image 720×480 : les zones invisibles (*blanking*) font partie de la norme et permettent à l'écran de reconnaître le mode 480p.
+Le contrôleur ne produit lui-même aucune couleur. Il balaie l'écran pixel par pixel et indique, à chaque coup d'horloge, où il en est. Il s'appuie pour cela sur deux compteurs, l'un horizontal (858 coups par ligne), l'autre vertical (525 lignes par image). La zone parcourue est plus grande que l'image de 720×480 pixels, car les zones invisibles, le *blanking*, font partie de la norme et permettent à l'écran de reconnaître le mode 480p.
 
-Une image fait 858 × 525 = 450 450 coups, soit **16,7 ms à 27 MHz : 60 images par seconde**.
+Une image représente donc 858 × 525 = 450 450 coups d'horloge, soit **16,7 ms à 27 MHz**, ce qui donne bien **60 images par seconde**.
 
 ![Synchronisation horizontale : impulsion `o_hdmi_hs` et zone visible `r_h_active` sur deux lignes](fpga/hsync.png)
 
 ![Zoom sur le début de la zone visible : la coordonnée x démarre à 0 avec un cycle de retard compensé](fpga/zoom_x.png)
 
-La mémoire d'image est rangée ligne par ligne : l'adresse du pixel (x, y) vaut **x + y × 720**, de 0 à 345 599.
+La mémoire d'image est rangée ligne par ligne, si bien que l'adresse du pixel (x, y) vaut **x + y × 720**, de 0 à 345 599.
 
 ![Génération de `o_pixel_en` et de `o_pixel_address` sur une image complète](fpga/adresse.png)
 
-Pour tester le contrôleur sur la carte, ses compteurs sont reliés directement aux couleurs : le rouge suit x, le vert suit y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d'où les cases.
+Pour tester le contrôleur sur la carte, nous avons relié ses compteurs directement aux couleurs, le rouge suivant x et le vert suivant y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d'où les cases que l'on voit à l'écran.
 
 ![Dégradé affiché dans VLC par la sortie HDMI de la carte](fpga/degrade.png){width=60%}
 
 ## 3. Déplacement d'un pixel
 
-Un seul pixel blanc est affiché à la position des encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal `Data Enable`, et passer les encodeurs sur l'horloge pixel à 27 MHz pour que tout tourne sur une seule horloge.
+À cette étape, un seul pixel blanc s'affiche à la position donnée par les encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal `Data Enable`, et faire tourner les encodeurs sur l'horloge pixel à 27 MHz, afin que tout le design fonctionne sur une seule horloge.
 
 ## 4. Mémorisation
 
-Pour que le stylet laisse une trace, l'image est stockée dans une **mémoire dual-port** avec une case par pixel :
+Pour que le stylet laisse une trace, l'image est stockée dans une **mémoire dual-port** qui contient une case par pixel. Le port A écrit du blanc à la position du curseur, pendant que le port B relit en parallèle la case du pixel en cours de balayage et fournit directement la couleur envoyée à l'écran.
 
-* le **port A** écrit du blanc à la position du curseur ;
-* le **port B** relit en parallèle la case du pixel en cours de balayage et donne directement la couleur envoyée à l'écran.
-
-En 24 bits par pixel (environ 8,3 Mbit), l'image ne tiendrait pas dans les blocs mémoire du FPGA (environ 5,5 Mbit) : chaque case est donc codée sur 8 bits. Le cycle de lecture de la mémoire remplace le registre de l'étape précédente et garde l'image alignée.
+En 24 bits par pixel, l'image occuperait environ 8,3 Mbit et ne tiendrait pas dans les blocs mémoire du FPGA, qui en offrent environ 5,5. Chaque case est donc codée sur 8 bits. Au passage, le cycle de lecture de la mémoire remplace le registre ajouté à l'étape précédente et garde l'image bien alignée.
 
 ![Vue des LUT du design dans Quartus : 219 ALUT utilisées pour la logique](fpga/lut.png)
 
 ## 5. Effacement
 
-Un appui sur le bouton de l'encodeur gauche efface l'écran. Le port B étant réservé à l'affichage, l'effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l'effacement. Un signal `s_clearing` choisit entre les deux en basculant ensemble l'adresse, la donnée et l'écriture.
+Il suffit d'appuyer sur le bouton de l'encodeur gauche pour effacer l'écran. Comme le port B est réservé à l'affichage, l'effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l'effacement. Un signal `s_clearing` choisit entre les deux en basculant d'un coup l'adresse, la donnée et l'ordre d'écriture.
 
-L'effacement dure 345 600 / 27 MHz ≈ **12,8 ms**, moins qu'une image : il paraît instantané. Le stylet reste à sa place et le dessin peut reprendre tout de suite.
+L'effacement dure 345 600 / 27 MHz, soit environ **12,8 ms**. C'est moins que la durée d'une image, si bien qu'il paraît instantané. Le stylet, lui, reste à sa place, et l'on peut reprendre le dessin tout de suite.
 
 ## Ce que j'en retiens
 
-* Un signal venant de l'extérieur doit passer par des bascules avant d'être utilisé.
-* Un signal affecté dans un process change au front suivant, ce qui explique les décalages d'un cycle qu'il faut compenser.
-* Une simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.
+Ce projet m'a appris qu'un signal venant de l'extérieur doit toujours passer par des bascules avant d'être utilisé. J'ai aussi compris pourquoi un signal affecté dans un process ne change qu'au front d'horloge suivant, ce qui crée des décalages d'un cycle qu'il faut savoir compenser. Surtout, il m'a montré qu'une simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.
 
 <div style="margin-top: 40px; text-align: center;">
   <a href="../projets.qmd" class="btn btn-outline-secondary">

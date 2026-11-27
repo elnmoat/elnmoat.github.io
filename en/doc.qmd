@@ -8,12 +8,7 @@ title: "Background on the wave glider"
 
 **Liquid Robotics** is an American company specialising in autonomous marine robotics. It designs and builds the *Wave Glider*, an unmanned surface vehicle (USV) powered by solar and wave energy: it harvests the energy of ocean waves for propulsion. It can therefore spend several months at sea in a row, collecting and transmitting ocean data.
 
-Its applications are mainly in defence, maritime surveillance, oil and gas, and scientific research, for example:
-
-- Monitoring of oil and gas infrastructure, of the atmosphere, and seismic and environmental monitoring
-- Defence (anti-submarine warfare, intelligence, surveillance and reconnaissance)
-- Maritime surveillance (detection of surface vessels for coastal and border security)
-- Scientific research (meteorological, climate and seismic data in the open ocean, ocean acidification, environmental monitoring, fish and ecosystem monitoring)
+Its applications are mainly in defence, maritime surveillance, oil and gas, and scientific research. It is used, for example, to monitor oil and gas infrastructure, the atmosphere, seismic activity or the environment. In defence, it supports anti-submarine warfare, intelligence, surveillance and reconnaissance, while maritime surveillance relies on it to detect vessels and protect coasts and borders. Scientific research, finally, uses it to collect meteorological, climate and seismic data in the open ocean, measure ocean acidification or monitor ecosystems and fish populations.
 
 It carries batteries and atmospheric and oceanographic sensors, seismic sensors for earthquake and tsunami detection, as well as cameras and hydrophones for security, surveillance, research or protection of the marine environment.
 
@@ -21,10 +16,7 @@ Since 2007, Wave Gliders have been deployed from the Arctic to the Southern Ocea
 
 ## Design
 
-The *Wave Glider* is made of two parts:
-
-- The **float**, roughly the size and shape of a large surfboard, which moves on the ocean surface;
-- The **wing rack** (glider), suspended below on a 4 to 8 metre tether, fitted with a rudder for steering and a thruster providing extra thrust in extreme conditions (turbulence, no current or strong current).
+The *Wave Glider* is made of two parts. The **float**, roughly the size and shape of a large surfboard, moves on the ocean surface. Below it, the **wing rack** (the glider) hangs on a 4 to 8 metre tether; it carries a rudder for steering and a thruster that adds extra thrust in difficult conditions, such as turbulence, no current or a strong current.
 
 <img src="doc.assets/image-20260314223356117.png" alt="Wave glider float" style="zoom:15%;" /> <img src="doc.assets/image-20260314223203612.png" alt="Wave glider wings" style="zoom:35%;" />
 

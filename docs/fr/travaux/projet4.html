@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -225,8 +225,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="objectif" class="level2">
 <h2 data-anchor-id="objectif">Objectif</h2>
-<p>Recréer en numérique l’<strong>écran magique</strong> (le « télécran ») : deux boutons rotatifs déplacent un stylet qui dessine sur un écran. Ici, les boutons sont deux <strong>encodeurs rotatifs</strong> et le dessin s’affiche par la <strong>sortie HDMI</strong> de la carte.</p>
-<p>Le projet a avancé brique par brique, en suivant à chaque fois la même démarche : <strong>schéma, VHDL, simulation, puis test sur la carte</strong>.</p>
+<p>Le but était de recréer en numérique l’<strong>écran magique</strong>, ce jouet où deux boutons rotatifs déplacent un stylet qui dessine sur l’écran. Ici, les boutons sont deux <strong>encodeurs rotatifs</strong> et le dessin s’affiche par la <strong>sortie HDMI</strong> de la carte.</p>
+<p>Nous avons avancé brique par brique, toujours avec la même démarche : un <strong>schéma</strong>, le <strong>code VHDL</strong>, une <strong>simulation</strong>, puis le <strong>test sur la carte</strong>.</p>
 </section>
 <section id="architecture" class="level2">
 <h2 data-anchor-id="architecture">Architecture</h2>
@@ -257,12 +257,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="gestion-des-encodeurs" class="level2">
 <h2 data-anchor-id="gestion-des-encodeurs">1. Gestion des encodeurs</h2>
-<p>Un encodeur rotatif fournit deux signaux A et B décalés d’un quart de période : l’ordre dans lequel ils changent donne le sens de rotation. Le décodeur détecte les fronts de A et B et incrémente ou décrémente un compteur de taille configurable.</p>
-<ul>
-<li><strong>Synchronisation</strong> : A et B ne sont pas synchronisés sur l’horloge du FPGA. Ils passent donc par deux bascules avant toute détection de front, pour éviter la métastabilité.</li>
-<li><strong>Anti-rebond</strong> : sur la carte, un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre <code>G_TICK_DIV</code> sous-échantillonne A et B toutes les 1 ms, ce qui supprime les rebonds sans rater de cran.</li>
-<li><strong>Validation</strong> : le compteur est d’abord relié aux 10 LED pour lire sa valeur en binaire sur la carte.</li>
-</ul>
+<p>Un encodeur rotatif fournit deux signaux A et B décalés d’un quart de période, et c’est l’ordre dans lequel ils changent qui donne le sens de rotation. Le décodeur détecte les fronts de A et de B, puis incrémente ou décrémente un compteur dont la taille est configurable.</p>
+<p>Comme A et B ne sont pas synchronisés sur l’horloge du FPGA, ils passent d’abord par deux bascules, ce qui évite la métastabilité avant toute détection de front. Sur la carte, un problème inattendu est apparu : un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre <code>G_TICK_DIV</code> sous-échantillonne donc A et B toutes les millisecondes, ce qui supprime les rebonds sans faire rater de cran. Pour valider le tout, nous avons d’abord relié le compteur aux 10 LED de la carte, afin de lire sa valeur en binaire.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/structure_encoder.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Structure de détection de front et d’incrémentation du compteur"><img src="fpga/structure_encoder.png" class="img-fluid figure-img" style="width:75.0%" alt="Structure de détection de front et d’incrémentation du compteur"></a></p>
@@ -278,8 +274,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="contrôleur-hdmi" class="level2">
 <h2 data-anchor-id="contrôleur-hdmi">2. Contrôleur HDMI</h2>
-<p>Le contrôleur ne produit aucune couleur : il balaie l’écran pixel par pixel et indique à chaque coup d’horloge où il en est. Il repose sur deux compteurs, un horizontal (858 coups par ligne) et un vertical (525 lignes par image). La zone parcourue est plus grande que l’image 720×480 : les zones invisibles (<em>blanking</em>) font partie de la norme et permettent à l’écran de reconnaître le mode 480p.</p>
-<p>Une image fait 858 × 525 = 450 450 coups, soit <strong>16,7 ms à 27 MHz : 60 images par seconde</strong>.</p>
+<p>Le contrôleur ne produit lui-même aucune couleur. Il balaie l’écran pixel par pixel et indique, à chaque coup d’horloge, où il en est. Il s’appuie pour cela sur deux compteurs, l’un horizontal (858 coups par ligne), l’autre vertical (525 lignes par image). La zone parcourue est plus grande que l’image de 720×480 pixels, car les zones invisibles, le <em>blanking</em>, font partie de la norme et permettent à l’écran de reconnaître le mode 480p.</p>
+<p>Une image représente donc 858 × 525 = 450 450 coups d’horloge, soit <strong>16,7 ms à 27 MHz</strong>, ce qui donne bien <strong>60 images par seconde</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/hsync.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Synchronisation horizontale : impulsion o_hdmi_hs et zone visible r_h_active sur deux lignes"><img src="fpga/hsync.png" class="img-fluid figure-img" alt="Synchronisation horizontale : impulsion o_hdmi_hs et zone visible r_h_active sur deux lignes"></a></p>
@@ -292,14 +288,14 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Zoom sur le début de la zone visible : la coordonnée x démarre à 0 avec un cycle de retard compensé</figcaption>
 </figure>
 </div>
-<p>La mémoire d’image est rangée ligne par ligne : l’adresse du pixel (x, y) vaut <strong>x + y × 720</strong>, de 0 à 345 599.</p>
+<p>La mémoire d’image est rangée ligne par ligne, si bien que l’adresse du pixel (x, y) vaut <strong>x + y × 720</strong>, de 0 à 345 599.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/adresse.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Génération de o_pixel_en et de o_pixel_address sur une image complète"><img src="fpga/adresse.png" class="img-fluid figure-img" alt="Génération de o_pixel_en et de o_pixel_address sur une image complète"></a></p>
 <figcaption>Génération de <code>o_pixel_en</code> et de <code>o_pixel_address</code> sur une image complète</figcaption>
 </figure>
 </div>
-<p>Pour tester le contrôleur sur la carte, ses compteurs sont reliés directement aux couleurs : le rouge suit x, le vert suit y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d’où les cases.</p>
+<p>Pour tester le contrôleur sur la carte, nous avons relié ses compteurs directement aux couleurs, le rouge suivant x et le vert suivant y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d’où les cases que l’on voit à l’écran.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/degrade.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Dégradé affiché dans VLC par la sortie HDMI de la carte"><img src="fpga/degrade.png" class="img-fluid figure-img" style="width:60.0%" alt="Dégradé affiché dans VLC par la sortie HDMI de la carte"></a></p>
@@ -309,16 +305,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="déplacement-dun-pixel" class="level2">
 <h2 data-anchor-id="déplacement-dun-pixel">3. Déplacement d’un pixel</h2>
-<p>Un seul pixel blanc est affiché à la position des encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal <code>Data Enable</code>, et passer les encodeurs sur l’horloge pixel à 27 MHz pour que tout tourne sur une seule horloge.</p>
+<p>À cette étape, un seul pixel blanc s’affiche à la position donnée par les encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal <code>Data Enable</code>, et faire tourner les encodeurs sur l’horloge pixel à 27 MHz, afin que tout le design fonctionne sur une seule horloge.</p>
 </section>
 <section id="mémorisation" class="level2">
 <h2 data-anchor-id="mémorisation">4. Mémorisation</h2>
-<p>Pour que le stylet laisse une trace, l’image est stockée dans une <strong>mémoire dual-port</strong> avec une case par pixel :</p>
-<ul>
-<li>le <strong>port A</strong> écrit du blanc à la position du curseur ;</li>
-<li>le <strong>port B</strong> relit en parallèle la case du pixel en cours de balayage et donne directement la couleur envoyée à l’écran.</li>
-</ul>
-<p>En 24 bits par pixel (environ 8,3 Mbit), l’image ne tiendrait pas dans les blocs mémoire du FPGA (environ 5,5 Mbit) : chaque case est donc codée sur 8 bits. Le cycle de lecture de la mémoire remplace le registre de l’étape précédente et garde l’image alignée.</p>
+<p>Pour que le stylet laisse une trace, l’image est stockée dans une <strong>mémoire dual-port</strong> qui contient une case par pixel. Le port A écrit du blanc à la position du curseur, pendant que le port B relit en parallèle la case du pixel en cours de balayage et fournit directement la couleur envoyée à l’écran.</p>
+<p>En 24 bits par pixel, l’image occuperait environ 8,3 Mbit et ne tiendrait pas dans les blocs mémoire du FPGA, qui en offrent environ 5,5. Chaque case est donc codée sur 8 bits. Au passage, le cycle de lecture de la mémoire remplace le registre ajouté à l’étape précédente et garde l’image bien alignée.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/lut.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Vue des LUT du design dans Quartus : 219 ALUT utilisées pour la logique"><img src="fpga/lut.png" class="img-fluid figure-img" alt="Vue des LUT du design dans Quartus : 219 ALUT utilisées pour la logique"></a></p>
@@ -328,16 +320,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="effacement" class="level2">
 <h2 data-anchor-id="effacement">5. Effacement</h2>
-<p>Un appui sur le bouton de l’encodeur gauche efface l’écran. Le port B étant réservé à l’affichage, l’effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l’effacement. Un signal <code>s_clearing</code> choisit entre les deux en basculant ensemble l’adresse, la donnée et l’écriture.</p>
-<p>L’effacement dure 345 600 / 27 MHz ≈ <strong>12,8 ms</strong>, moins qu’une image : il paraît instantané. Le stylet reste à sa place et le dessin peut reprendre tout de suite.</p>
+<p>Il suffit d’appuyer sur le bouton de l’encodeur gauche pour effacer l’écran. Comme le port B est réservé à l’affichage, l’effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l’effacement. Un signal <code>s_clearing</code> choisit entre les deux en basculant d’un coup l’adresse, la donnée et l’ordre d’écriture.</p>
+<p>L’effacement dure 345 600 / 27 MHz, soit environ <strong>12,8 ms</strong>. C’est moins que la durée d’une image, si bien qu’il paraît instantané. Le stylet, lui, reste à sa place, et l’on peut reprendre le dessin tout de suite.</p>
 </section>
 <section id="ce-que-jen-retiens" class="level2">
 <h2 data-anchor-id="ce-que-jen-retiens">Ce que j’en retiens</h2>
-<ul>
-<li>Un signal venant de l’extérieur doit passer par des bascules avant d’être utilisé.</li>
-<li>Un signal affecté dans un process change au front suivant, ce qui explique les décalages d’un cycle qu’il faut compenser.</li>
-<li>Une simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.</li>
-</ul>
+<p>Ce projet m’a appris qu’un signal venant de l’extérieur doit toujours passer par des bascules avant d’être utilisé. J’ai aussi compris pourquoi un signal affecté dans un process ne change qu’au front d’horloge suivant, ce qui crée des décalages d’un cycle qu’il faut savoir compenser. Surtout, il m’a montré qu’une simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.</p>
 <div style="margin-top: 40px; text-align: center;">
 <p><a href="../projets.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Retour aux projets </a></p>
 </div>

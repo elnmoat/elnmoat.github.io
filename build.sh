@@ -16,6 +16,8 @@ cp -R doc.assets en/
 cp CV_moatsembellh_en.pdf photo.jpg en/
 for f in PCBOTcarte.jpg PCBOTcarte2.jpg waveglider.jpg titlepanel.png; do cp "travaux/$f" en/works/; done
 cp -R travaux/fpga travaux/tipe travaux/scan3d en/works/
+mkdir -p en/works/pcbot && cp -R travaux/pcbot/img en/works/pcbot/
+mkdir -p en/works/scanner3d && cp -R travaux/scanner3d/img en/works/scanner3d/
 
 # Version anglaise
 (cd en && quarto render)

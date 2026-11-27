@@ -1,6 +1,6 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/projects.html",
     "items": [
       "/works/project5.html",
       "/works/project4.html",
@@ -10,7 +10,7 @@
     ]
   },
   {
-    "listing": "/projects.html",
+    "listing": "/index.html",
     "items": [
       "/works/project5.html",
       "/works/project4.html",

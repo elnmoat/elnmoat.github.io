@@ -1,0 +1,60 @@
+---
+title: "3D scanner: references"
+description: "The development kit, test boards, main components and software used in the project, with links to their official pages."
+sidebar: scan3d-sidebar
+---
+
+## Prototype A development kit
+
+| Reference | Role in the project | Link |
+|:--|:--|:--|
+| **STM32N6570-DK** | ST Discovery kit built around the STM32N657X0 (Cortex-M55 with the Neural-ART AI accelerator), with display, camera and Arduino connectors. The base of prototype A. | [st.com](https://www.st.com/en/evaluation-tools/stm32n6570-dk.html) |
+| **STM32N657X0** | The kit's microcontroller: computing, on-device AI, display | [st.com](https://www.st.com/en/product/stm32n657x0) |
+| **B-CAMS-IMX** | The kit's camera module (5 Mpx Sony IMX335 sensor, MIPI CSI-2 link), mounted next to the LiDAR on the daughterboard | [st.com](https://www.st.com/en/evaluation-tools/b-cams-imx.html) |
+
+## Test boards
+
+| Reference | Used for | Link |
+|:--|:--|:--|
+| **X-NUCLEO-67W61M1** | Wi-Fi 6 and Bluetooth LE expansion board with the ST67W611M1 module, plugged into the kit for the Wi-Fi test | [st.com](https://www.st.com/en/evaluation-tools/x-nucleo-67w61m1.html) |
+| **STEVAL-MKI227KA** | DIL24 adapter board carrying an LSM6DSV16X, for the IMU test | [st.com](https://www.st.com/en/evaluation-tools/steval-mki227ka.html) |
+| **NUCLEO-F410RB** | Nucleo-64 board (STM32F410RB) used as the host for the IMU test | [st.com](https://www.st.com/en/evaluation-tools/nucleo-f410rb.html) |
+
+## Daughterboard components
+
+| Component | Order code | Function | Link |
+|:--|:--|:--|:--|
+| **VL53L9CX** | VL53L9CXV0VE/1 | Direct time-of-flight 3D LiDAR, up to 54 × 42 zones | [st.com](https://www.st.com/en/imaging-and-photonics-solutions/vl53l9cx.html) |
+| **LSM6DSV16X** | LSM6DSV16XTR | 6-axis IMU (accelerometer and gyroscope), LGA-14 package | [st.com](https://www.st.com/en/mems-and-sensors/lsm6dsv16x.html) |
+| **ST67W611M1** | ST67W611M1A6B | Wi-Fi 6 and Bluetooth LE module with built-in antenna, driven over SPI | [st.com](https://www.st.com/en/wireless-connectivity/st67w611m1.html) |
+| **LD39150** | LD39150DT33-R | 3.3 V, 1.5 A LDO regulator, DPAK package | [st.com](https://www.st.com/en/power-management/ld39150.html) |
+| **LDK130** | LDK130M18R, LDK130M12R | 1.8 V and 1.2 V LDO regulators, 300 mA | [st.com](https://www.st.com/en/power-management/ldk130.html) |
+| **TCA39306** | TCA39306DCUR | I2C/I3C level translator, 3.3 V ↔ 1.8 V, up to 12.5 MHz | [ti.com](https://www.ti.com/product/TCA39306) |
+| **SN74LVC1T45** | SN74LVC1T45 | 1-bit level shifter for XSHUT, SYNC_IN and INTR | [ti.com](https://www.ti.com/product/SN74LVC1T45) |
+
+## Prototype C microcontroller
+
+| Reference | Role | Link |
+|:--|:--|:--|
+| **STM32H7S3Z8** | Cortex-M7 up to 600 MHz in an LQFP-144 package, the heart of the future standalone board | [st.com](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3z8.html) |
+
+## Software
+
+| Software | Used for | Link |
+|:--|:--|:--|
+| **X-CUBE-ST67W61** | ST's software pack for the Wi-Fi module; its console example was the starting point for the test and the demo | [GitHub](https://github.com/STMicroelectronics/x-cube-st67w61) |
+| **STM32CubeMX / STM32CubeIDE** | Pin and peripheral configuration, building and debugging | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) |
+| **KiCad 10** | Board schematics and layout | [kicad.org](https://www.kicad.org/) |
+
+📁 [Project GitHub repository](https://github.com/rahim974/3Dscan2A)
+
+```{=html}
+<div class="project-nav">
+  <a href="progress.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Progress
+  </a>
+  <a href="../../projects.html" class="btn btn-outline-secondary">
+    Back to projects <i class="bi bi-grid"></i>
+  </a>
+</div>
+```

@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -211,22 +211,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-game" class="level2">
 <h2 data-anchor-id="the-game">The game</h2>
 <p>The player controls a hero in a top-down dungeon. The goal is to reach the <strong>exit portal</strong> while avoiding <strong>enemies</strong> and <strong>traps</strong>, some of which move.</p>
-<ul>
-<li><strong>Text-file levels</strong>: each character in a <code>level.txt</code> file maps to a tile (wall, rock, trap, portal…). New levels can be created without touching the code.</li>
-<li><strong>Lives</strong>: an animated heart bar loses one life on each contact with an enemy or a trap.</li>
-<li><strong>Sprint</strong>: holding Shift makes the hero run and drains a stamina bar, which refills as soon as they stop running.</li>
-<li><strong>Screens</strong>: title screen, game-over screen and victory screen with a “Play again” button, handled with a <code>CardLayout</code>.</li>
-<li><strong>Animations</strong>: the hero and enemies are animated from sprite sheets.</li>
-</ul>
+<p>Levels are described in plain text files: each character in a <code>level.txt</code> file maps to a tile, whether a wall, a rock, a trap or the portal, so a new level can be created without touching the code. The hero has an animated heart bar that loses a life on every contact with an enemy or a trap. Holding Shift makes them run, which drains a stamina bar that refills as soon as they slow down. A title screen, a game-over screen and a victory screen with a “Play again” button frame the game, handled by a <code>CardLayout</code>, and both the hero and the enemies are animated from sprite sheets.</p>
 </section>
 <section id="architecture" class="level2">
 <h2 data-anchor-id="architecture">Architecture</h2>
-<p>The game runs on <strong>three independent engines</strong>, each driven by its own Swing <code>Timer</code> (every 50 ms):</p>
-<ul>
-<li><strong><code>RenderEngine</code></strong> draws every displayable object.</li>
-<li><strong><code>PhysicEngine</code></strong> handles movement and collisions: a <code>SolidSprite</code> blocks the way, a plain <code>Sprite</code> can be walked through.</li>
-<li><strong><code>GameEngine</code></strong> reads keyboard input and manages the game state (win, game over).</li>
-</ul>
+<p>The game runs on <strong>three independent engines</strong>, each ticked every 50 ms by its own Swing <code>Timer</code>. <code>RenderEngine</code> draws every displayable object. <code>PhysicEngine</code> handles movement and collisions, telling a <code>SolidSprite</code>, which blocks the way, from a plain <code>Sprite</code>, which can be walked through. Finally, <code>GameEngine</code> reads the keyboard and tracks the state of the game until victory or defeat.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -277,12 +266,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="object-oriented-concepts-applied" class="level2">
 <h2 data-anchor-id="object-oriented-concepts-applied">Object-oriented concepts applied</h2>
-<ul>
-<li><strong>Interfaces</strong>: <code>Displayable</code> requires a draw method and <code>Engine</code> an update method, so the engines can process lists of objects without knowing their exact type.</li>
-<li><strong>Inheritance</strong>: <code>Sprite</code> holds a position and an image; <code>SolidSprite</code> adds a hitbox; <code>DynamicSprite</code> adds movement; <code>EnemySprite</code> and <code>MovingTrapSprite</code> specialise that movement.</li>
-<li><strong>Polymorphism</strong>: each sprite type overrides its drawing, for example to animate a sprite sheet.</li>
-<li><strong>Separation of concerns</strong>: rendering, physics and game logic evolve independently.</li>
-</ul>
+<p>This project had me working with the core ideas of object-oriented programming. Two interfaces structure the code: <code>Displayable</code> requires a draw method and <code>Engine</code> an update method, so the engines can loop over lists of objects without knowing their exact type. Inheritance builds the sprites layer by layer: <code>Sprite</code> holds a position and an image, <code>SolidSprite</code> adds a hitbox, <code>DynamicSprite</code> adds movement, and <code>EnemySprite</code> then <code>MovingTrapSprite</code> specialise that movement. Thanks to polymorphism, each sprite type overrides its own drawing, for example to animate its sprite sheet. And since rendering, physics and game logic are kept apart, each one can change without touching the others.</p>
 <div style="margin-top: 40px; text-align: center;">
 <p><a href="../projects.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Back to projects </a></p>
 </div>

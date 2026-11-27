@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../custom.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -144,16 +144,68 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../works/project1.html">PC_BOT: mobile robot</a></li><li class="breadcrumb-item"><a href="../works/project1.html">Overview</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">PC_BOT: mobile robot</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/project1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/pcbot/electronics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Electronics and PCB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/pcbot/firmware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Firmware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/pcbot/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Results and takeaways</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../works/project1.html">PC_BOT: mobile robot</a></li><li class="breadcrumb-item"><a href="../works/project1.html">Overview</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">PC_BOT: autonomous mobile robot with wireless telemetry</h1>
   <div class="quarto-categories">
@@ -191,6 +243,24 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><img src="PCBOTcarte2.jpg" class="project-cover nolightbox img-fluid"></p>
+<div class="home-facts">
+<div class="fact">
+<p><span class="fact-value">4 layers</span><br>
+<span class="fact-label">80 × 60 mm PCB</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">52 components</span><br>
+<span class="fact-label">Hand-soldered SMD</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">5 sensors and modules</span><br>
+<span class="fact-label">ToF, IMU, radio, charger, motors</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">5 students</span><br>
+<span class="fact-label">First year at ENSEA</span></p>
+</div>
+</div>
 <section id="at-a-glance" class="level2">
 <h2 data-anchor-id="at-a-glance">At a glance</h2>
 <table class="caption-top table">
@@ -220,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="goal" class="level2">
 <h2 data-anchor-id="goal">Goal</h2>
-<p>PC_BOT is a small wheeled robot designed to <strong>map a room</strong>. Several robots position themselves along the walls, move autonomously while avoiding obstacles and share their positions over radio. Each robot continuously sends its distances to obstacles, orientation, speed and acceleration to a base station, which builds a 2D map of the room.</p>
+<p>PC_BOT is a small wheeled robot designed to <strong>map a room</strong>. The idea is to place several of them along the walls: each one moves on its own around obstacles, shares its position with the others over radio and continuously sends what it measures to a base station, namely the distance to obstacles, its orientation, speed and acceleration. From this data, the station builds a 2D map of the room.</p>
 </section>
 <section id="requirements" class="level2">
 <h2 data-anchor-id="requirements">Requirements</h2>
@@ -309,24 +379,53 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>The sensors (ToF, IMU, charger) share an <strong>I2C bus</strong> with 4.7 kΩ pull-ups. The radio module sits on a faster, full-duplex <strong>SPI bus</strong> to stream data continuously. The STM32 is programmed and debugged through an <strong>ST-LINK</strong> (SWD) connector.</p>
+<p>The sensors (ToF, IMU) and the charger share an <strong>I2C bus</strong> with 4.7 kΩ pull-up resistors. The radio module sits on an <strong>SPI bus</strong> instead, which is faster and full-duplex, a good fit for streaming data. The STM32 is programmed and debugged through an <strong>ST-LINK</strong> (SWD) connector.</p>
 </section>
 <section id="what-i-did" class="level2">
 <h2 data-anchor-id="what-i-did">What I did</h2>
-<p><strong>PCB design (KiCad).</strong> Full schematic and layout of a <strong>4-layer</strong> SMD board: microcontroller, Li-ion charging chain (BQ25896 with its 1 µH inductor, USB-C connector), 3.3 V regulation, motor driver, sensor and radio connectors, status LEDs and buttons. Each component choice was checked against its datasheet.</p>
-<p><strong>C firmware (STM32CubeIDE).</strong> Before the final board was ready, each sensor was validated on an STM32 development board:</p>
-<ul>
-<li><strong>ToF sensor</strong>: distance readings over I2C. The sensor detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light.</li>
-<li><strong>Radio link</strong>: communication between two STM32 boards, each fitted with an nRF24L01+, in transmit and receive mode, with received frames displayed in PuTTY.</li>
-</ul>
-<p><strong>Assembly and bring-up.</strong> Soldering of the SMD components, then sensor-by-sensor testing on the final board.</p>
+<p>I was in charge of the board design in KiCad, from schematic to layout. It is a <strong>4-layer</strong> SMD board that brings together the microcontroller, the Li-ion charging chain (the BQ25896, its 1 µH inductor and the USB-C connector), the 3.3 V regulation, the motor driver, the sensor and radio connectors, and the status LEDs and buttons. Every component was chosen with its datasheet at hand.</p>
+<p>Since the final board had not been made yet, I validated the sensors one at a time on an STM32 development board, in C with STM32CubeIDE. The ToF sensor reads distances over I2C and detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light. For the radio, two STM32 boards, each fitted with an nRF24L01+, exchange messages and the received frames show up in PuTTY.</p>
+<p>Once the board arrived, we soldered the SMD components and tested each sensor separately on the final board.</p>
 </section>
-<section id="takeaways" class="level2">
-<h2 data-anchor-id="takeaways">Takeaways</h2>
-<p>PCB design was the longest and most rewarding part: going from a real specification to a manufactured board. The project also taught me that a single layout or soldering mistake can quickly cause a short circuit and damage the board and its sensors, which is why testing each block separately matters.</p>
-<p>📁 <a href="https://github.com/rahim974/2526_projet1a_pcbot1">Project GitHub repository</a> (KiCad files, BOM, test firmware)</p>
-<div style="margin-top: 40px; text-align: center;">
-<p><a href="../projects.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Back to projects </a></p>
+<section id="chassis-and-motors" class="level2">
+<h2 data-anchor-id="chassis-and-motors">Chassis and motors</h2>
+<p>The board screws onto a two-wheel-drive chassis through 4 M3 holes. Before building anything, we modelled the whole assembly in <strong>Onshape</strong> to make sure everything fit.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Chassis</strong></td>
+<td style="text-align: left;">Two-wheel-drive plate (open “Arduino 2WD robot chassis” model)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Motors</strong></td>
+<td style="text-align: left;">2 <strong>N20</strong> DC gear motors</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Wheels</strong></td>
+<td style="text-align: left;">40 mm wheels for the N20 shaft</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Battery</strong></td>
+<td style="text-align: left;">Samsung INR18650-35E 18650 Li-ion cell</td>
+</tr>
+</tbody>
+</table>
+<p>🔗 <a href="https://cad.onshape.com/documents/e505b045361e9674a6c78442/w/5afe70fb4d167ecf5afd27e4/e/144ee00e31075047748e348d">3D model on Onshape</a></p>
+</section>
+<section id="explore-the-project" class="level2">
+<h2 data-anchor-id="explore-the-project">Explore the project</h2>
+<p>The rest of the project is covered in the sidebar tabs. <a href="../works/pcbot/electronics.html">Electronics and PCB</a> walks through the four schematic sheets, the layer stack-up and renders of the board. <a href="../works/pcbot/firmware.html">Firmware</a> covers how the ToF sensor, the radio link and the IMU were validated. Finally, <a href="../works/pcbot/results.html">Results and takeaways</a> looks at where the project stands, what I learned and what comes next.</p>
+<div class="project-nav">
+  <a href="../projects.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back to projects
+  </a>
+  <a href="pcbot/electronics.html" class="btn btn-outline-secondary">
+    Electronics and PCB <i class="bi bi-arrow-right"></i>
+  </a>
 </div>
 
 

@@ -1,0 +1,107 @@
+---
+title: "PC_BOT: electronics and PCB"
+description: "A hierarchical schematic in four sheets and an 80 × 60 mm 4-layer board designed in KiCad 10 around an STM32G431."
+sidebar: pcbot-sidebar
+---
+
+![Top side of the board, rendered from the Gerber files sent to manufacturing](img/pcb_top.png){width=60% fig-align="center" fig-alt="Render of the top side of the PC_BOT PCB"}
+
+## The board in numbers
+
+| | |
+|:--|:--|
+| **Software** | KiCad 10 |
+| **Size** | 80 × 60 mm, 4 M3 mounting holes |
+| **Layers** | 4 copper layers, about 1.6 mm thick in total |
+| **Components** | 52 components (32 BOM lines), 0603 and 0805 SMD packages |
+| **Routing** | 107 vias, solid ground and power planes |
+| **Library** | 19 footprints gathered in a project-specific library |
+
+## A schematic in four blocks
+
+The schematic is **hierarchical**: a root sheet links four sub-sheets, one per function, so each block can be reviewed and checked independently of the others.
+
+### Microcontroller (STM32)
+
+At the heart of the board sits an **STM32G431KBT6**, a Cortex-M4 in an LQFP-32 package, surrounded by its 100 nF decoupling capacitors. It is programmed through an **STDC14** connector (J3), which carries SWD (SWDIO, SWCLK, NRST) and a serial link for debug messages. Two status LEDs and push buttons round off this block.
+
+### Power management
+
+This is the block that took me the most work. Power comes in through a **USB-C** connector (J6), whose CC pins are pulled to ground by two 5.1 kΩ resistors so the charger presents itself as a device that needs power. The **BQ25896** (U4, WQFN-24 package) then charges the 18650 cell plugged into J7. Since it is a switching charger, it comes with a 1 µH inductor and filter capacitors placed as close to the chip as possible. Finally, an **AP2112K-3.3** regulator (U5) supplies 3.3 V to all the logic, and two solder jumpers (JP1, JP2) make it possible to isolate parts of the circuit during testing.
+
+### Communications and sensors
+
+The **LSM6DSOX** IMU (U1) is soldered directly on the board. In its 3 × 2.5 mm LGA-14 package, it is the smallest IC on the board. The **VL53L0X** ToF sensor stays on its own breakout, plugged into a 6-pin header (J1) that carries power, SCL and SDA, an interrupt output (GPIO1) and a shutdown pin (XST). The **nRF24L01+** radio module plugs into a 2 × 4 socket (J2) wired to the SPI bus, and 4.7 kΩ pull-ups hold up the SDA and SCL lines of the I2C bus.
+
+### Motors
+
+The **DRV8411A** driver (U3) contains two H-bridges, one for each motor, and the motors connect to two screw terminals (J4 and J5). An electrolytic capacitor absorbs the current surges at start-up.
+
+## Microcontroller pin assignment
+
+I prepared the configuration in STM32CubeMX, so that the layout and the firmware start from the same pin plan.
+
+| Function | STM32G431 pins |
+|:--|:--|
+| **I2C** (sensors, charger) | I2C1: PA15 (SCL), PB7 (SDA) · I2C3: PA8 (SCL), PB5 (SDA) |
+| **SPI** (nRF24L01+) | SPI1: PA5 (SCK), PA6 (MISO), PA7 (MOSI) · CSN: PA4 · CE: PB0 · IRQ: PF1 |
+| **IMU** | Interrupts INT1: PB4, INT2: PB3 |
+| **ToF sensor** | XST: PA11 · GPIO1: PA12 |
+| **Motor PWM** | TIM2, channels 1 to 4: PA0, PA1, PA9, PA10 |
+| **Debug** | SWD: PA13, PA14 · UART2: PA2 (TX), PA3 (RX) |
+
+## A 4-layer PCB
+
+With a microcontroller, a switching charger, an H-bridge and a 2.4 GHz radio on 80 × 60 mm, two layers would have left little room for routing and a fragmented ground. So we moved to **4 layers**.
+
+```{=html}
+<div class="pcb-stackup">
+  <div class="layer cu f-cu"><span>F.Cu</span><span>signals + GND pour</span></div>
+  <div class="layer prepreg"><span>FR4 prepreg</span><span>0.1 mm</span></div>
+  <div class="layer cu in1-cu"><span>In1.Cu</span><span>GND plane</span></div>
+  <div class="layer core"><span>FR4 core</span><span>1.24 mm</span></div>
+  <div class="layer cu in2-cu"><span>In2.Cu</span><span>+3.3 V plane</span></div>
+  <div class="layer prepreg"><span>FR4 prepreg</span><span>0.1 mm</span></div>
+  <div class="layer cu b-cu"><span>B.Cu</span><span>signals + GND pour</span></div>
+</div>
+```
+
+Right under the top layer, a continuous ground plane (In1) gives every signal a short return path, which keeps noise down, especially around the switching charger and the radio. The next layer (In2) is a +3.3 V plane, so power reaches any point through a single via, with no dedicated trace. Lastly, thermal vias under the exposed pads of the DRV8411A and the BQ25896 carry their heat to the inner planes.
+
+![The four copper layers, rendered from the Gerber files](img/pcb_couches_en.png){width=80% fig-align="center" fig-alt="The four copper layers of the PCB: F.Cu, In1.Cu, In2.Cu and B.Cu"}
+
+## Component placement
+
+The placement mirrors the schematic blocks. Power takes the top-left corner, close to the USB-C port and the battery, the microcontroller sits in the centre, the sensors on the right and the motor driver at the bottom, next to the terminals.
+
+| Reference | Component | Side |
+|:--|:--|:--|
+| **U2** | STM32G431KBT6 microcontroller | Top, centre |
+| **U4, U5, J6, J7** | BQ25896 charger, 3.3 V regulator, USB-C, battery | Top, top left |
+| **U1** | LSM6DSOX IMU | Top, below the STM32 |
+| **U3** | DRV8411A motor driver | Top, bottom |
+| **J1** | ToF sensor header | Right edge |
+| **J2** | nRF24L01+ radio module | Bottom |
+| **J3** | STDC14 programming connector | Bottom |
+| **J4, J5** | Terminals for the two motors | Bottom |
+
+![Bottom side: programming, radio and motor connectors, with the pinout printed on the silkscreen](img/pcb_bottom.png){width=60% fig-align="center" fig-alt="Render of the bottom side of the PC_BOT PCB"}
+
+The pinouts of the programming connector and of the radio module are **printed on the silkscreen**, so the board can be wired without going back to the schematic.
+
+## Designed for hand assembly
+
+Since we had to solder the board ourselves, all resistors and capacitors use "HandSolder" footprints in 0603 and 0805, whose elongated pads make the job easier with an iron. An **interactive BOM** (iBOM) also helps locate each component on the board during assembly.
+
+📁 [KiCad, Gerber and BOM files on GitHub](https://github.com/rahim974/2526_projet1a_pcbot1/tree/main/hardware/kicad)
+
+```{=html}
+<div class="project-nav">
+  <a href="../project1.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Overview
+  </a>
+  <a href="firmware.html" class="btn btn-outline-secondary">
+    Firmware <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

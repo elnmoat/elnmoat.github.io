@@ -1,0 +1,60 @@
+---
+title: "Scanner 3D : références"
+description: "Le kit de développement, les cartes d'essai, les composants principaux et les logiciels du projet, avec les liens vers leurs pages officielles."
+sidebar: scan3d-sidebar
+---
+
+## Kit de développement du prototype A
+
+| Référence | Rôle dans le projet | Lien |
+|:--|:--|:--|
+| **STM32N6570-DK** | Kit Discovery de ST autour du STM32N657X0 (Cortex-M55 et accélérateur d'IA Neural-ART), avec écran, caméra et connecteurs Arduino. Base du prototype A. | [st.com](https://www.st.com/en/evaluation-tools/stm32n6570-dk.html) |
+| **STM32N657X0** | Microcontrôleur du kit : calcul, IA embarquée, affichage | [st.com](https://www.st.com/en/product/stm32n657x0) |
+| **B-CAMS-IMX** | Module caméra du kit (capteur Sony IMX335 de 5 Mpx, liaison MIPI CSI-2), fixé à côté du LiDAR sur la carte fille | [st.com](https://www.st.com/en/evaluation-tools/b-cams-imx.html) |
+
+## Cartes d'essai
+
+| Référence | Utilisation | Lien |
+|:--|:--|:--|
+| **X-NUCLEO-67W61M1** | Carte d'extension Wi-Fi 6 et Bluetooth LE avec le module ST67W611M1, enfichée sur le kit pour le test Wi-Fi | [st.com](https://www.st.com/en/evaluation-tools/x-nucleo-67w61m1.html) |
+| **STEVAL-MKI227KA** | Carte adaptatrice DIL24 qui porte un LSM6DSV16X, pour le test de la centrale inertielle | [st.com](https://www.st.com/en/evaluation-tools/steval-mki227ka.html) |
+| **NUCLEO-F410RB** | Carte Nucleo-64 (STM32F410RB) utilisée comme hôte pour le test de la centrale inertielle | [st.com](https://www.st.com/en/evaluation-tools/nucleo-f410rb.html) |
+
+## Composants de la carte fille
+
+| Composant | Référence de commande | Fonction | Lien |
+|:--|:--|:--|:--|
+| **VL53L9CX** | VL53L9CXV0VE/1 | LiDAR 3D à temps de vol direct, jusqu'à 54 × 42 zones | [st.com](https://www.st.com/en/imaging-and-photonics-solutions/vl53l9cx.html) |
+| **LSM6DSV16X** | LSM6DSV16XTR | Centrale inertielle 6 axes (accéléromètre et gyroscope), boîtier LGA-14 | [st.com](https://www.st.com/en/mems-and-sensors/lsm6dsv16x.html) |
+| **ST67W611M1** | ST67W611M1A6B | Module Wi-Fi 6 et Bluetooth LE avec antenne intégrée, piloté en SPI | [st.com](https://www.st.com/en/wireless-connectivity/st67w611m1.html) |
+| **LD39150** | LD39150DT33-R | Régulateur LDO 3,3 V, 1,5 A, boîtier DPAK | [st.com](https://www.st.com/en/power-management/ld39150.html) |
+| **LDK130** | LDK130M18R, LDK130M12R | Régulateurs LDO 1,8 V et 1,2 V, 300 mA | [st.com](https://www.st.com/en/power-management/ldk130.html) |
+| **TCA39306** | TCA39306DCUR | Translateur de niveau I2C/I3C 3,3 V ↔ 1,8 V, jusqu'à 12,5 MHz | [ti.com](https://www.ti.com/product/TCA39306) |
+| **SN74LVC1T45** | SN74LVC1T45 | Translateur de niveau 1 bit pour XSHUT, SYNC_IN et INTR | [ti.com](https://www.ti.com/product/SN74LVC1T45) |
+
+## Microcontrôleur du prototype C
+
+| Référence | Rôle | Lien |
+|:--|:--|:--|
+| **STM32H7S3Z8** | Cortex-M7 jusqu'à 600 MHz en boîtier LQFP-144, cœur de la future carte autonome | [st.com](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3z8.html) |
+
+## Logiciels
+
+| Logiciel | Utilisation | Lien |
+|:--|:--|:--|
+| **X-CUBE-ST67W61** | Pack logiciel de ST pour piloter le module Wi-Fi ; son exemple de console a servi de base au test et à la démo | [GitHub](https://github.com/STMicroelectronics/x-cube-st67w61) |
+| **STM32CubeMX / STM32CubeIDE** | Configuration des broches et des périphériques, compilation et débogage | [st.com](https://www.st.com/en/development-tools/stm32cubeide.html) |
+| **KiCad 10** | Schémas et routage des cartes | [kicad.org](https://www.kicad.org/) |
+
+📁 [Dépôt GitHub du projet](https://github.com/rahim974/3Dscan2A)
+
+```{=html}
+<div class="project-nav">
+  <a href="avancement.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Avancement
+  </a>
+  <a href="../../projets.html" class="btn btn-outline-secondary">
+    Retour aux projets <i class="bi bi-grid"></i>
+  </a>
+</div>
+```

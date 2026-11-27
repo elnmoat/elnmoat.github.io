@@ -1,0 +1,96 @@
+---
+title: "Scanner 3D : prototypes et carte fille"
+description: "De l'architecture initiale à la carte fille du prototype A : un shield 2 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10."
+sidebar: scan3d-sidebar
+---
+
+![Face avant de la carte fille du prototype A, rendue à partir du fichier KiCad routé](img/carte_fille_top.png){width=60% fig-align="center" fig-alt="Rendu de la face avant de la carte fille du prototype A"}
+
+## Deux prototypes pour limiter les risques
+
+Le LiDAR VL53L9CX est un composant récent, livré en boîtier LGA et piloté en **I3C**, un bus encore peu répandu. Plutôt que de tout miser sur une carte complète dès le départ, nous avons choisi d'avancer en deux prototypes.
+
+| Prototype | Principe | État |
+|:--|:--|:--|
+| **A** | Carte fille enfichée sur le kit STM32N6570-DK, qui fournit le calcul, la caméra et l'écran | Schéma et routage faits |
+| **C** | Carte autonome sur batterie autour d'un STM32H7S3 (LQFP-144), qui reprendra les blocs LiDAR, IMU et Wi-Fi validés sur A | À venir |
+
+Tout a commencé fin septembre, quand j'ai créé le projet KiCad et saisi un premier schéma de carte d'extension pour le kit, avec le LiDAR et la centrale inertielle. Un choix important date de cette étape : piloter le LiDAR en **I3C**, pour laisser le connecteur caméra du kit (MIPI CSI-2) à la caméra couleur.
+
+En octobre, j'ai aussi étudié une carte autonome autour d'un **STM32H563**, avec 89 composants. La règle « uniquement des composants ST » m'a obligé à revoir toute l'alimentation, car le chargeur de batterie et le convertisseur prévus au départ venaient de Texas Instruments. Le chargeur ST retenu, le STC4054, n'a pas de gestion de l'alimentation intégrée : je l'ai donc reconstruite avec une diode Schottky et un MOSFET canal P, pour que l'USB alimente le système quand il est branché et la batterie le reste du temps. Cette étude n'est pas poursuivie telle quelle, puisque la carte autonome sera le prototype C.
+
+Début novembre, l'équipe a décidé de commencer par la carte fille. Le kit fournit déjà le microcontrôleur, la mémoire, la caméra et l'écran, ce qui écarte les parties les plus risquées comme le BGA ou la mémoire externe, et permet de tester le LiDAR, l'IMU et le Wi-Fi le plus tôt possible.
+
+## La carte fille en chiffres
+
+| | |
+|:--|:--|
+| **Format** | Shield Arduino Uno R3, 68,6 × 53,3 mm, enfiché sous le kit |
+| **Couches** | 2 couches, plans de masse sur les deux faces |
+| **Composants** | 75 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805 |
+| **Routage** | 866 segments de piste et 120 vias |
+| **Schéma** | 6 feuilles, vérification électrique (ERC) sans erreur |
+| **Logiciel** | KiCad 10, avec un générateur en Python pour le schéma et le placement initial |
+
+## Un schéma en six feuilles
+
+| Feuille | Contenu |
+|:--|:--|
+| **Connecteurs** | Les 4 barrettes Arduino qui s'enfichent dans le kit, un point de test pour vérifier sa tension d'entrées-sorties |
+| **Alimentation** | Trois régulateurs ST à partir du 5 V du kit : **LD39150** (3,3 V, 1,5 A), **LDK130** (1,8 V et 1,2 V) |
+| **LiDAR** | **VL53L9CX**, son oscillateur 24 MHz, un translateur I3C et trois translateurs de niveau pour ses signaux de commande |
+| **IMU** | **LSM6DSV16X** sur le bus I2C du kit, avec ses deux interruptions |
+| **Wi-Fi** | Module **ST67W611M1** (Wi-Fi 6 et Bluetooth LE) relié en SPI, avec un connecteur de service pour mettre à jour son firmware |
+| **Mécanique** | Deux trous pour fixer le module caméra à côté du LiDAR |
+
+### Trois tensions pour un seul capteur
+
+Le VL53L9CX réclame à lui seul trois alimentations : 3,3 V pour sa partie analogique et son laser, 1,8 V pour ses entrées-sorties et 1,2 V pour son cœur numérique. Comme son laser tire des pointes d'environ **0,75 A**, le rail 3,3 V dispose de condensateurs de 22 µF placés au plus près du capteur, et le régulateur LD39150, en boîtier DPAK, repose sur une large zone de cuivre qui l'aide à dissiper sa chaleur.
+
+### Faire dialoguer 3,3 V et 1,8 V
+
+Le kit travaille en 3,3 V et le LiDAR en 1,8 V, si bien que chaque signal qui passe de l'un à l'autre doit traverser un translateur. Le bus I3C (horloge et données) passe par un **TCA39306**, compatible jusqu'à 12,5 MHz, et les trois signaux de commande du capteur, XSHUT pour l'allumer, SYNC_IN pour déclencher les mesures et INTR pour signaler qu'une mesure est prête, passent chacun par un **SN74LVC1T45**.
+
+## Vérifier chaque composant dans sa datasheet
+
+Avant le routage, j'ai relu chaque composant actif datasheet en main, et cette revue a évité plusieurs erreurs qui auraient rendu la carte inutilisable. Le translateur I3C prévu au départ était limité à 1,98 V de chaque côté, donc incompatible avec le 3,3 V du kit : je l'ai remplacé par le TCA39306, câblé selon le schéma d'application de sa datasheet. Le condensateur de découplage de l'oscillateur était relié au 3,3 V, alors que l'oscillateur est alimenté en 1,8 V. Une broche du LiDAR est notée VSS (la masse) dans la datasheet mais VPP sur les cartes d'évaluation de ST ; elle passe donc par une résistance de 0 Ω qu'on pourra retirer si ST confirme qu'il s'agit bien de VPP. Enfin, les empreintes du LiDAR, du module Wi-Fi et de l'IMU, récupérées sur des bibliothèques en ligne, ont été comparées aux dessins des datasheets ST, ce qui m'a permis de corriger le contour d'encombrement mal formé de celle de l'IMU.
+
+## Affectation des broches
+
+Tous les signaux passent par les connecteurs Arduino du kit. J'ai vérifié chaque broche dans STM32CubeMX et sur le schéma du kit, pour éviter les conflits avec ses propres périphériques.
+
+| Broche Arduino | Port du STM32N6 | Signal |
+|:--|:--|:--|
+| **D0 / D1** | PF6 / PD5 | UART du module Wi-Fi |
+| **D2** | PD0 | Wi-Fi prêt (SPI_RDY, interruption) |
+| **D3 / D4** | PE9 / PH5 | Déclenchement et interruption du LiDAR |
+| **D5 / D9** | PE10 / PE14 | Interruptions INT1 et INT2 de l'IMU |
+| **D7** | PD6 | Activation du module Wi-Fi |
+| **D8** | PE7 | Allumage du LiDAR (XSHUT) |
+| **D10 à D13** | PA3, PG2, PH8, PE15 | SPI5 vers le module Wi-Fi |
+| **D14 / D15** | PC1 / PH9 | Bus I3C du LiDAR et de l'IMU |
+
+Cette vérification a évité au moins un conflit : INT2 de l'IMU devait aller sur D6, mais sa ligne d'interruption est déjà utilisée par un bouton du kit, alors je l'ai déplacée sur D9.
+
+## Placement et routage
+
+Le placement découle de la façon dont on tient le scanner, comme un appareil photo, écran tourné vers soi. Le LiDAR et la caméra regardent donc tous les deux vers la scène : le module caméra se fixe sur la carte fille juste à côté du LiDAR, ce qui les garde alignés et simplifie l'étalonnage. L'IMU est placée près du LiDAR, sur la même carte rigide, pour que leur position relative ne change jamais. L'antenne du module Wi-Fi se trouve en bord de carte, entourée d'une zone sans cuivre sur les deux faces comme le demande sa datasheet, et les barrettes Arduino sont sur la face arrière pour s'enficher dans le kit.
+
+![Face arrière : les quatre barrettes Arduino qui s'enfichent dans le kit et le plan de masse](img/carte_fille_bottom.png){width=60% fig-align="center" fig-alt="Rendu de la face arrière de la carte fille du prototype A"}
+
+## Un schéma généré par un script
+
+Le schéma et le placement initial n'ont pas été dessinés à la main. Ils sont produits par des **scripts Python** qui écrivent directement les fichiers KiCad, avec les composants, leurs liaisons et la position des empreintes bloc par bloc. Quand la liste des composants change, la modification se répercute dans tout le projet, ce qui limite les erreurs de recopie. Une fois les retouches manuelles commencées dans KiCad, en revanche, on ne relance plus les scripts.
+
+📁 [Fichiers KiCad de la carte fille sur GitHub](https://github.com/rahim974/3Dscan2A/tree/prototype_A/carte_fille_A)
+
+```{=html}
+<div class="project-nav">
+  <a href="../projet5.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Présentation
+  </a>
+  <a href="tests.html" class="btn btn-outline-secondary">
+    Tests des modules <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

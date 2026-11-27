@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,12 +74,16 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<meta name="mermaid-theme" content="default">
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../custom.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -140,16 +144,74 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../works/project5.html">Handheld 3D scanner</a></li><li class="breadcrumb-item"><a href="../works/project5.html">Overview</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Handheld 3D scanner</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/project5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/scanner3d/prototypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prototypes and daughterboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/scanner3d/tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/scanner3d/progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../works/scanner3d/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../works/project5.html">Handheld 3D scanner</a></li><li class="breadcrumb-item"><a href="../works/project5.html">Overview</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Handheld 3D LiDAR scanner (in progress)</h1>
   <div class="quarto-categories">
@@ -199,6 +261,24 @@ Note
 <p>Work in progress. This page covers the scope and the first steps; it will be updated as the project moves forward.</p>
 </div>
 </div>
+<div class="home-facts">
+<div class="fact">
+<p><span class="fact-value">54 × 42 zones</span><br>
+<span class="fact-label">LiDAR depth map, up to 8.8 m</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">2 prototypes</span><br>
+<span class="fact-label">a daughterboard, then a standalone board</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">8.3 Mbit/s</span><br>
+<span class="fact-label">measured over Wi-Fi, nearly 4× what is needed</span></p>
+</div>
+<div class="fact">
+<p><span class="fact-value">6 students</span><br>
+<span class="fact-label">Second year at ENSEA</span></p>
+</div>
+</div>
 <section id="at-a-glance" class="level2">
 <h2 data-anchor-id="at-a-glance">At a glance</h2>
 <table class="caption-top table">
@@ -216,53 +296,77 @@ Note
 <td style="text-align: left;">6 students, supervised by a faculty advisor</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><strong>My role</strong></td>
+<td style="text-align: left;">Board schematics, design of the prototype A daughterboard, validation of the IMU and the Wi-Fi module</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><strong>Sensors</strong></td>
 <td style="text-align: left;">ST <strong>VL53L9CX</strong> multizone LiDAR, ST <strong>LSM6DSV16X</strong> IMU</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Tools</strong></td>
-<td style="text-align: left;">STM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Git/GitHub</td>
+<td style="text-align: left;">STM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="goal" class="level2">
 <h2 data-anchor-id="goal">Goal</h2>
-<p>Design a <strong>portable, self-contained 3D/2D scanner</strong> that measures a room and displays its geometry in real time. The fictional use case is an architecture firm or real estate agency that wants to survey a room quickly and generate a 2D floor plan and a 3D model.</p>
-<p>The project covers the whole chain:</p>
-<ul>
-<li><strong>Electronics</strong>: custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up.</li>
-<li><strong>Embedded software</strong>: C firmware to configure the sensors, acquire depth data in real time and manage communication.</li>
-<li><strong>Artificial intelligence</strong>: recognition of room elements (walls, doors, windows, obstacles), on the device or offloaded to the computer.</li>
-<li><strong>Application</strong>: data reception (USB, Bluetooth or Wi-Fi) and display of the 2D floor plan and 3D point cloud.</li>
-<li><strong>Mechanics</strong>: ergonomic enclosure designed in CAD and 3D-printed.</li>
-</ul>
+<p>We are designing a <strong>portable, self-contained 3D and 2D scanner</strong> that can measure a room and display its geometry in real time. The scenario we have in mind is an architecture firm or a real estate agency that wants to survey a room in a few minutes, then get a 2D floor plan and a 3D model out of it.</p>
+<p>The project covers the whole chain. On the electronics side, we need a custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up. The C firmware configures the sensors, acquires depth data in real time and manages communication. An AI part has to recognise the elements of the room, such as walls, doors, windows or obstacles, either on the device itself or on the computer. An application receives the data over USB, Bluetooth or Wi-Fi and displays the 2D floor plan and the 3D point cloud. Finally, an ergonomic enclosure is designed in CAD and 3D-printed.</p>
 </section>
 <section id="constraints" class="level2">
 <h2 data-anchor-id="constraints">Constraints</h2>
-<ul>
-<li><strong>STMicroelectronics</strong> components only.</li>
-<li>Budget of about <strong>€150</strong> for the whole project.</li>
-<li><strong>Battery-powered</strong>, with a low-power design.</li>
-<li>Handheld device: lightweight and easy to use.</li>
-</ul>
+<p>The specification requires <strong>STMicroelectronics</strong> components only and a budget of about <strong>€150</strong> for the whole project. The device runs on <strong>battery</strong>, which calls for a power-efficient design, and since it is held in the hand, it has to stay light and easy to use.</p>
+</section>
+<section id="chosen-architecture" class="level2">
+<h2 data-anchor-id="chosen-architecture">Chosen architecture</h2>
+<p>The first prototype is built on ST’s <strong>STM32N6570-DK</strong> kit, which provides the computing power (an STM32N6 with an AI accelerator), a camera and a display. We are designing a <strong>daughterboard</strong> that plugs in underneath and carries the sensors and the Wi-Fi.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">graph LR
+    subgraph CF [Daughterboard]
+        LIDAR[VL53L9CX LiDAR]
+        IMU[LSM6DSV16X IMU]
+        WIFI[ST67W611M1 Wi-Fi module]
+    end
+    subgraph DK [STM32N6570-DK kit]
+        N6[STM32N6 + NPU]
+        CAM[IMX335 camera]
+        LCD[5-inch display]
+    end
+    LIDAR -- "I3C" --&gt; N6
+    IMU -- "I2C" --&gt; N6
+    N6 -- "SPI" --&gt; WIFI
+    CAM -- "MIPI CSI-2" --&gt; N6
+    N6 --&gt; LCD
+    WIFI -. "Wi-Fi" .-&gt; PC[PC: 3D model]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Processing is shared between the two devices. On the kit, the AI detects objects in the camera image and matches them with the depth measured by the LiDAR and the orientation given by the IMU, while the display shows the result live during the scan. The PC then receives this data over Wi-Fi and assembles the full 3D model of the room, a step too heavy for a microcontroller.</p>
 </section>
 <section id="approach" class="level2">
 <h2 data-anchor-id="approach">Approach</h2>
-<p>The team works in <strong>agile sprints</strong> and keeps a lab notebook (decisions, justifications, failure analysis). To limit risk, the priority is a <strong>minimum viable product</strong>: 2D mapping and raw LiDAR data transmission first, then AI and 3D rendering. Each sensor is validated on a Nucleo development board before the PCB is manufactured.</p>
+<p>The team works in <strong>agile sprints</strong> and keeps a lab notebook recording decisions, their justifications and the analysis of failures. To limit risk, we are aiming first for a <strong>minimum viable product</strong>, 2D mapping and raw transmission of the LiDAR data, before tackling AI and 3D rendering. Each module is validated on a development board before it joins a PCB.</p>
 </section>
-<section id="progress" class="level2">
-<h2 data-anchor-id="progress">Progress</h2>
-<p><strong>IMU validation.</strong> I brought up the <strong>STEVAL-MKI227KA</strong> evaluation board (LSM6DSV16X) on a <strong>NUCLEO-F410RB</strong> over I2C:</p>
-<ul>
-<li>I2C bus scan and sensor identification through its <code>WHO_AM_I</code> register;</li>
-<li>accelerometer and gyroscope configured at 30 Hz by reading and writing registers directly with the HAL;</li>
-<li>acceleration, angular rate and temperature streamed over the serial port, with a wiring and troubleshooting guide for the team.</li>
-</ul>
-<p>Next steps: VL53L9CX LiDAR integration, then PCB design.</p>
+<section id="explore-the-project" class="level2">
+<h2 data-anchor-id="explore-the-project">Explore the project</h2>
+<p>The details are in the sidebar tabs. <a href="../works/scanner3d/prototypes.html">Prototypes and daughterboard</a> tells how the architecture evolved and how the daughterboard was designed, from schematic to layout. <a href="../works/scanner3d/tests.html">Module tests</a> covers the validation of the IMU and the Wi-Fi module, with a demo that simulates the scanner. <a href="../works/scanner3d/progress.html">Progress</a> sums up the milestones reached and what comes next, and <a href="../works/scanner3d/references.html">References</a> gathers links to the kit, test boards and components used.</p>
 <p>📁 <a href="https://github.com/rahim974/3Dscan2A">Project GitHub repository</a></p>
-<div style="margin-top: 40px; text-align: center;">
-<p><a href="../projects.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Back to projects </a></p>
+<div class="project-nav">
+  <a href="../projects.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back to projects
+  </a>
+  <a href="scanner3d/prototypes.html" class="btn btn-outline-secondary">
+    Prototypes and daughterboard <i class="bi bi-arrow-right"></i>
+  </a>
 </div>
 
 

@@ -23,39 +23,35 @@ Le TIPE est un travail de recherche personnel mené en classes préparatoires (M
 
 ## Contexte
 
-Le **wave glider** est un drone de surface qui avance sans carburant. Il se compose d'un **flotteur** en surface relié par un câble à un **glider** immergé équipé de pales inclinables. Quand la houle soulève et abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. Ce principe lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.
+Le **wave glider** est un drone de surface qui avance sans carburant. Il se compose d'un **flotteur**, qui reste à la surface, relié par un câble à un **glider** immergé équipé de pales inclinables. Quand la houle soulève puis abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. C'est ce qui lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.
 
-**Problématique :** comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d'énergie extérieur, avec de nombreux paramètres contraignants (masse des composants, dimensions du flotteur, longueur du câble) ?
+Ma problématique était la suivante : comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d'énergie extérieur, alors que de nombreux paramètres entrent en jeu, comme la masse des composants, les dimensions du flotteur ou la longueur du câble ?
 
 ## Objectifs
 
-* Mesurer la vitesse maximale du prototype selon les conditions de houle.
-* Trouver la longueur de câble qui maximise la vitesse.
-* Estimer numériquement le rapport de masse optimal entre glider et flotteur et le meilleur angle d'attaque des pales.
+Je voulais d'abord mesurer la vitesse maximale du prototype selon les conditions de houle, puis trouver la longueur de câble qui maximise cette vitesse. Il s'agissait enfin d'estimer numériquement le rapport de masse optimal entre le glider et le flotteur, ainsi que le meilleur angle d'attaque des pales.
 
 ## Expérimentation
 
-J'ai construit **deux prototypes**. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, a permis de valider le principe. Le second (glider de 43 g, flotteur de 153,5 g) a été testé dans un **bassin à vagues** avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie.
+J'ai construit **deux prototypes**. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, m'a permis de valider le principe. Le second, avec un glider de 43 g et un flotteur de 153,5 g, a été testé dans un **bassin à vagues**, avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie par les bords.
 
-Les mouvements ont été filmés puis analysés image par image avec **Tracker** : pour chaque série, j'ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype. J'ai ensuite comparé trois longueurs de câble (3,5 cm, 4,7 cm et 5,2 cm).
+J'ai filmé les mouvements, puis je les ai analysés image par image avec **Tracker**. Pour chaque série, j'ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype, avant de comparer trois longueurs de câble : 3,5 cm, 4,7 cm et 5,2 cm.
 
 ## Modélisation
 
-* **Forces** : portance et traînée sur les pales, poids et poussée d'Archimède, traînée du flotteur.
-* **Équations de Kane** : cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie le calcul pour un système à deux corps reliés par un câble. Elle donne deux équations différentielles couplées, sur l'angle du câble et sur la vitesse horizontale du flotteur.
-* **Résolution numérique** : schéma de **Runge-Kutta d'ordre 4** codé en Python, qui donne l'évolution de la vitesse du flotteur au cours du temps (vitesse moyenne simulée d'environ 0,08 m/s).
+Le modèle prend en compte la portance et la traînée sur les pales, le poids et la poussée d'Archimède, ainsi que la traînée du flotteur. Pour écrire les équations du mouvement, j'ai utilisé les **équations de Kane**. Cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie beaucoup le calcul pour deux corps reliés par un câble. On obtient deux équations différentielles couplées, l'une sur l'angle du câble, l'autre sur la vitesse horizontale du flotteur.
+
+Je les ai résolues avec un schéma de **Runge-Kutta d'ordre 4** codé en Python, qui donne l'évolution de la vitesse du flotteur au cours du temps. La vitesse moyenne simulée est d'environ 0,08 m/s.
 
 ## Résultats
 
-* Vitesse maximale atteinte pour une hauteur de vague d'environ 2 cm.
-* Longueur de câble optimale d'environ **5,2 cm** pour le prototype n°2.
-* Rapport de masse optimal autour de **1,5** et angle d'attaque des pales optimal entre **20° et 30°**.
+La vitesse maximale est atteinte pour une hauteur de vague d'environ 2 cm, et la longueur de câble optimale pour le prototype n°2 se situe autour de **5,2 cm**. La simulation donne un rapport de masse optimal proche de **1,5** et un angle d'attaque des pales idéal entre **20° et 30°**.
 
-**Limites et pistes.** Le modèle suppose que le flotteur suit parfaitement la houle, que l'angle du câble reste constant et que la trajectoire est plane. Les pistes d'amélioration sont un capteur embarqué pour mesurer directement le mouvement et un câble de longueur réglable.
+Le modèle a toutefois ses limites : il suppose que le flotteur suit parfaitement la houle, que l'angle du câble reste constant et que la trajectoire est plane. Pour aller plus loin, il faudrait embarquer un capteur pour mesurer directement le mouvement et utiliser un câble de longueur réglable.
 
 ## Diaporama de présentation
 
-*Faire défiler à l'aide des flèches. Plus de détails dans la [documentation](../doc.qmd).*
+*Utilisez les flèches pour faire défiler les diapositives. La [documentation](../doc.qmd) donne plus de détails sur le wave glider.*
 
 ```{python}
 #| echo: false

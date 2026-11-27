@@ -1,0 +1,96 @@
+---
+title: "3D scanner: prototypes and daughterboard"
+description: "From the initial architecture to the prototype A daughterboard: a 2-layer Arduino Uno-format shield carrying the LiDAR, the IMU and the Wi-Fi, designed in KiCad 10."
+sidebar: scan3d-sidebar
+---
+
+![Top side of the prototype A daughterboard, rendered from the routed KiCad file](img/carte_fille_top.png){width=60% fig-align="center" fig-alt="Render of the top side of the prototype A daughterboard"}
+
+## Two prototypes to keep risk under control
+
+The VL53L9CX LiDAR is a recent part, sold in an LGA package and driven over **I3C**, a bus that is still uncommon. Rather than betting everything on a complete board from the start, we chose to move forward in two prototypes.
+
+| Prototype | Principle | Status |
+|:--|:--|:--|
+| **A** | Daughterboard plugged into the STM32N6570-DK kit, which provides the computing power, the camera and the display | Schematic and layout done |
+| **C** | Standalone battery-powered board built around an STM32H7S3 (LQFP-144), reusing the LiDAR, IMU and Wi-Fi blocks validated on A | Coming next |
+
+It all started at the end of September, when I created the KiCad project and drew a first expansion board for the kit with the LiDAR and the IMU. One important decision dates from this step: driving the LiDAR over **I3C**, to leave the kit's camera connector (MIPI CSI-2) to the colour camera.
+
+In October, I also studied a standalone board built around an **STM32H563**, with 89 components. The "ST parts only" rule forced me to rework the whole power section, since the battery charger and converter planned at first came from Texas Instruments. The ST charger we picked, the STC4054, has no built-in power path, so I rebuilt it with a Schottky diode and a P-channel MOSFET: USB powers the system when it is plugged in, the battery the rest of the time. This study is not being taken further as is, since the standalone board will be prototype C.
+
+In early November, the team decided to start with the daughterboard. The kit already provides the microcontroller, the memory, the camera and the display, which rules out the riskiest parts such as BGA or external memory, and lets us test the LiDAR, the IMU and the Wi-Fi as early as possible.
+
+## The daughterboard in numbers
+
+| | |
+|:--|:--|
+| **Format** | Arduino Uno R3 shield, 68.6 × 53.3 mm, plugged under the kit |
+| **Layers** | 2 layers, ground pours on both sides |
+| **Components** | 75 footprints, including 9 ICs and the Wi-Fi module, 0402 to 0805 passives |
+| **Routing** | 866 track segments and 120 vias |
+| **Schematic** | 6 sheets, electrical rules check (ERC) with no errors |
+| **Software** | KiCad 10, with a Python generator for the schematic and the initial placement |
+
+## A schematic in six sheets
+
+| Sheet | Content |
+|:--|:--|
+| **Connectors** | The 4 Arduino headers that plug into the kit, a test point to check its I/O voltage |
+| **Power** | Three ST regulators fed from the kit's 5 V: **LD39150** (3.3 V, 1.5 A), **LDK130** (1.8 V and 1.2 V) |
+| **LiDAR** | **VL53L9CX**, its 24 MHz oscillator, an I3C translator and three level shifters for its control signals |
+| **IMU** | **LSM6DSV16X** on the kit's I2C bus, with its two interrupts |
+| **Wi-Fi** | **ST67W611M1** module (Wi-Fi 6 and Bluetooth LE) over SPI, with a service header to update its firmware |
+| **Mechanics** | Two holes to mount the camera module next to the LiDAR |
+
+### Three voltages for a single sensor
+
+The VL53L9CX alone needs three supplies: 3.3 V for its analogue part and laser, 1.8 V for its I/O and 1.2 V for its digital core. Because its laser draws peaks of about **0.75 A**, the 3.3 V rail has 22 µF capacitors placed right next to the sensor, and the LD39150 regulator, in a DPAK package, sits on a large copper area that helps it shed heat.
+
+### Bridging 3.3 V and 1.8 V
+
+The kit runs at 3.3 V and the LiDAR at 1.8 V, so every signal crossing between them has to go through a translator. The I3C bus (clock and data) goes through a **TCA39306**, rated up to 12.5 MHz, and the sensor's three control signals, XSHUT to power it up, SYNC_IN to trigger measurements and INTR to flag that a measurement is ready, each go through an **SN74LVC1T45**.
+
+## Checking every part against its datasheet
+
+Before routing, I went through every active component with its datasheet, and this review avoided several mistakes that would have made the board unusable. The I3C translator planned at first was limited to 1.98 V on both sides, so it could not work with the kit's 3.3 V: I replaced it with the TCA39306, wired according to the application circuit in its datasheet. The oscillator's decoupling capacitor was tied to 3.3 V, although the oscillator runs at 1.8 V. One LiDAR pin is labelled VSS (ground) in the datasheet but VPP on ST's evaluation boards, so it goes through a 0 Ω resistor that can be removed if ST confirms it is VPP. Finally, the footprints of the LiDAR, the Wi-Fi module and the IMU, taken from online libraries, were checked against the drawings in the ST datasheets, which let me fix the malformed courtyard of the IMU footprint.
+
+## Pin assignment
+
+All the signals go through the kit's Arduino connectors. I checked each pin in STM32CubeMX and against the kit's schematic, to avoid clashing with its own peripherals.
+
+| Arduino pin | STM32N6 port | Signal |
+|:--|:--|:--|
+| **D0 / D1** | PF6 / PD5 | Wi-Fi module UART |
+| **D2** | PD0 | Wi-Fi ready (SPI_RDY, interrupt) |
+| **D3 / D4** | PE9 / PH5 | LiDAR trigger and interrupt |
+| **D5 / D9** | PE10 / PE14 | IMU interrupts INT1 and INT2 |
+| **D7** | PD6 | Wi-Fi module enable |
+| **D8** | PE7 | LiDAR power-up (XSHUT) |
+| **D10 to D13** | PA3, PG2, PH8, PE15 | SPI5 to the Wi-Fi module |
+| **D14 / D15** | PC1 / PH9 | I3C bus for the LiDAR and the IMU |
+
+This check avoided at least one clash: the IMU's INT2 was meant to go to D6, but its interrupt line is already used by a button on the kit, so I moved it to D9.
+
+## Placement and routing
+
+The placement follows from how the scanner is held, like a camera with the display facing you. The LiDAR and the camera therefore both face the scene: the camera module mounts on the daughterboard right next to the LiDAR, which keeps them aligned and simplifies calibration. The IMU sits close to the LiDAR, on the same rigid board, so their relative position never changes. The Wi-Fi module's antenna is on the board edge, surrounded by a copper-free area on both sides as its datasheet requires, and the Arduino headers are on the bottom side to plug into the kit.
+
+![Bottom side: the four Arduino headers that plug into the kit and the ground pour](img/carte_fille_bottom.png){width=60% fig-align="center" fig-alt="Render of the bottom side of the prototype A daughterboard"}
+
+## A schematic generated by a script
+
+The schematic and the initial placement were not drawn by hand. They are produced by **Python scripts** that write the KiCad files directly, with the components, their connections and the footprint positions block by block. When the component list changes, the change carries through the whole project, which limits copy errors. Once manual edits start in KiCad, however, the scripts are no longer run.
+
+📁 [Daughterboard KiCad files on GitHub](https://github.com/rahim974/3Dscan2A/tree/prototype_A/carte_fille_A)
+
+```{=html}
+<div class="project-nav">
+  <a href="../project5.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Overview
+  </a>
+  <a href="tests.html" class="btn btn-outline-secondary">
+    Module tests <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

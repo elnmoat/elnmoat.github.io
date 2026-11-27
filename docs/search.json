@@ -1,122 +1,508 @@
 [
   {
-    "objectID": "works/project5.html",
-    "href": "works/project5.html",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "objectID": "works/scanner3d/tests.html",
+    "href": "works/scanner3d/tests.html",
+    "title": "3D scanner: module tests",
     "section": "",
-    "text": "Note\n\n\n\nWork in progress. This page covers the scope and the first steps; it will be updated as the project moves forward."
+    "text": "Each module of the daughterboard is first tried on its own ST evaluation board. A problem caught at this stage costs a schematic change, whereas after manufacturing it costs a whole board. These tests also set the rules the final firmware will have to follow.\n\n\n\n\n\n\n\n\nModule\nTest board\nStatus\n\n\n\n\nLSM6DSV16X IMU\nSTEVAL-MKI227KA on a NUCLEO-F410RB\n✅ Validated\n\n\nST67W611M1 Wi-Fi module\nX-NUCLEO-67W61M1 on the STM32N6570-DK\n✅ Validated, scanner demo working\n\n\nVL53L9CX LiDAR\nSimulated on the kit by a teammate until the real sensor is available\n⏳ In progress",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Module tests"
+    ]
   },
   {
-    "objectID": "works/project5.html#at-a-glance",
-    "href": "works/project5.html#at-a-glance",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
-    "section": "At a glance",
-    "text": "At a glance\n\n\n\n\n\n\n\nContext\nSecond-year multidisciplinary project, ENSEA, 2026–2027\n\n\nTeam\n6 students, supervised by a faculty advisor\n\n\nSensors\nST VL53L9CX multizone LiDAR, ST LSM6DSV16X IMU\n\n\nTools\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Git/GitHub"
+    "objectID": "works/scanner3d/tests.html#why-test-before-manufacturing",
+    "href": "works/scanner3d/tests.html#why-test-before-manufacturing",
+    "title": "3D scanner: module tests",
+    "section": "",
+    "text": "Each module of the daughterboard is first tried on its own ST evaluation board. A problem caught at this stage costs a schematic change, whereas after manufacturing it costs a whole board. These tests also set the rules the final firmware will have to follow.\n\n\n\n\n\n\n\n\nModule\nTest board\nStatus\n\n\n\n\nLSM6DSV16X IMU\nSTEVAL-MKI227KA on a NUCLEO-F410RB\n✅ Validated\n\n\nST67W611M1 Wi-Fi module\nX-NUCLEO-67W61M1 on the STM32N6570-DK\n✅ Validated, scanner demo working\n\n\nVL53L9CX LiDAR\nSimulated on the kit by a teammate until the real sensor is available\n⏳ In progress",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Module tests"
+    ]
   },
   {
-    "objectID": "works/project5.html#goal",
-    "href": "works/project5.html#goal",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
-    "section": "Goal",
-    "text": "Goal\nDesign a portable, self-contained 3D/2D scanner that measures a room and displays its geometry in real time. The fictional use case is an architecture firm or real estate agency that wants to survey a room quickly and generate a 2D floor plan and a 3D model.\nThe project covers the whole chain:\n\nElectronics: custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up.\nEmbedded software: C firmware to configure the sensors, acquire depth data in real time and manage communication.\nArtificial intelligence: recognition of room elements (walls, doors, windows, obstacles), on the device or offloaded to the computer.\nApplication: data reception (USB, Bluetooth or Wi-Fi) and display of the 2D floor plan and 3D point cloud.\nMechanics: ergonomic enclosure designed in CAD and 3D-printed."
+    "objectID": "works/scanner3d/tests.html#inertial-measurement-unit-lsm6dsv16x",
+    "href": "works/scanner3d/tests.html#inertial-measurement-unit-lsm6dsv16x",
+    "title": "3D scanner: module tests",
+    "section": "Inertial measurement unit (LSM6DSV16X)",
+    "text": "Inertial measurement unit (LSM6DSV16X)\nI brought up the STEVAL-MKI227KA evaluation board, which carries an LSM6DSV16X, on a NUCLEO-F410RB connected over I2C (PB8 for SCL, PB9 for SDA). The test program reads and writes the sensor’s registers directly with the HAL, without any external library. It starts by scanning the I2C bus to find the sensor at address 0x6A, with the SA0 pin tied to ground, then identifies it through its WHO_AM_I register, which must read 0x70. It then configures the accelerometer and gyroscope at 30 Hz and continuously streams acceleration, angular rate and temperature over the serial port.\nI also wrote a wiring and troubleshooting guide for the team. It covers the pinout of the DIL24 socket, the pull-up resistors to add since the Nucleo has none, how to set up the project in STM32CubeMX, and the first thing to try when the scan finds nothing: swapping SDA and SCL.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Module tests"
+    ]
   },
   {
-    "objectID": "works/project5.html#constraints",
-    "href": "works/project5.html#constraints",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
-    "section": "Constraints",
-    "text": "Constraints\n\nSTMicroelectronics components only.\nBudget of about €150 for the whole project.\nBattery-powered, with a low-power design.\nHandheld device: lightweight and easy to use."
+    "objectID": "works/scanner3d/tests.html#wi-fi-module-st67w611m1",
+    "href": "works/scanner3d/tests.html#wi-fi-module-st67w611m1",
+    "title": "3D scanner: module tests",
+    "section": "Wi-Fi module (ST67W611M1)",
+    "text": "Wi-Fi module (ST67W611M1)\nThis is the same module as on the daughterboard, and the test had to answer one precise question: can Wi-Fi carry the LiDAR data stream? The team had set itself a throughput of at least twice that stream, estimated at about 2.2 Mbit/s for 54 × 42 zones measured 30 times per second.\n\nPorting ST’s example to the kit\nST provides a test program for the module, a command console, but it is written for another board, the NUCLEO-N657X0-Q, whose Arduino connectors are not wired to the same STM32N6 pins for three signals. I wrote a Python script that copies ST’s project and fixes those pins, then compiled, signed and flashed the program into the kit’s external Flash memory.\n\n\nResults\n\n\n\n\n\n\n\nTest\nResult\n\n\n\n\nModule response\nFirmware version read, no faults\n\n\nConnection\nNetwork scan, WPA2 connection at 2.4 GHz, address obtained over DHCP, ping to the Internet\n\n\nMeasured throughput\n8.3 Mbit/s sustained for 60 s, nearly 4 times the LiDAR stream\n\n\nOther protocols\nUDP echo and MQTT working\n\n\n\nThe criterion is met with plenty to spare.\n\n\nA demo that simulates the scanner\nTo go beyond a throughput measurement, I wrote a standalone demo. The kit, which can run on an external battery, connects to Wi-Fi on its own, opens a TCP connection to the PC and sends it 30 simulated LiDAR frames per second in the sensor’s real format (54 × 42 zones, about 9 KB per frame). Meanwhile, its display shows a colour depth map and the link status, and a Python receiver on the PC counts frames, measures throughput and spots losses.\n\n\n\n\n\n\n\nThe demo running: link status on the left, simulated depth map on the right\n\n\nI wrote the display module so it can be reused as is in the scanner, with a background layer meant for the camera image and a transparent layer on top for the information.\n\n\nFinding out why the module dropped out\nThe first versions of the demo stopped after a few seconds. To find out why, I ran test after test, changing a single parameter each time.\n\n\n\n\n\n\n\nTest\nObservation\n\n\n\n\nSending a whole frame at once (9 KB)\nSome frames arrive filled with zeros, drop-out after 3 to 8 s\n\n\nSplitting into 1,520-byte blocks\nNo more corrupted frames, but drop-out after about 25 s\n\n\nWithout the display, or with a higher task priority\nNo change\n\n\nContinuous sending, no pause between frames\n333 s without a single error: 10,225 frames, 93 MB\n\n\n\nTwo causes came out of it. The first is transfer size: above 1,520 bytes, the maximum size of an SPI transfer to the module, the data arrived corrupted. The second is the pauses between bursts: with one frame every 33 ms, the module eventually drops out, whereas with continuous sending it holds. I believe the module’s power-saving mode kicks in during these pauses and wakes up badly, but that hypothesis still has to be verified.\nI also added an automatic restart: if the module stops answering three times in a row, the board briefly powers it down and restarts it, and the stream resumes without any intervention. These three rules, 1,520-byte blocks, continuous sending and automatic restart, are kept for the prototype A firmware.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Module tests"
+    ]
   },
   {
-    "objectID": "works/project5.html#approach",
-    "href": "works/project5.html#approach",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
-    "section": "Approach",
-    "text": "Approach\nThe team works in agile sprints and keeps a lab notebook (decisions, justifications, failure analysis). To limit risk, the priority is a minimum viable product: 2D mapping and raw LiDAR data transmission first, then AI and 3D rendering. Each sensor is validated on a Nucleo development board before the PCB is manufactured."
+    "objectID": "works/scanner3d/tests.html#lidar",
+    "href": "works/scanner3d/tests.html#lidar",
+    "title": "3D scanner: module tests",
+    "section": "LiDAR",
+    "text": "LiDAR\nUntil the real sensor is available, a teammate developed a LiDAR simulator on the kit that produces depth maps in the VL53L9CX format, as well as the camera acquisition. Since the Wi-Fi demo sends frames of the same size (54 × 42 zones), bringing both parts together should be straightforward.\n📁 Test code and report on GitHub\n\n  \n     Prototypes and daughterboard\n  \n  \n    Progress",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Module tests"
+    ]
   },
   {
-    "objectID": "works/project5.html#progress",
-    "href": "works/project5.html#progress",
-    "title": "Handheld 3D LiDAR scanner (in progress)",
-    "section": "Progress",
-    "text": "Progress\nIMU validation. I brought up the STEVAL-MKI227KA evaluation board (LSM6DSV16X) on a NUCLEO-F410RB over I2C:\n\nI2C bus scan and sensor identification through its WHO_AM_I register;\naccelerometer and gyroscope configured at 30 Hz by reading and writing registers directly with the HAL;\nacceleration, angular rate and temperature streamed over the serial port, with a wiring and troubleshooting guide for the team.\n\nNext steps: VL53L9CX LiDAR integration, then PCB design.\n📁 Project GitHub repository\n\n  Back to projects"
+    "objectID": "works/scanner3d/prototypes.html",
+    "href": "works/scanner3d/prototypes.html",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "",
+    "text": "Top side of the prototype A daughterboard, rendered from the routed KiCad file",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project3.html#at-a-glance",
-    "href": "works/project3.html#at-a-glance",
-    "title": "Dungeon Explorer: 2D adventure game in Java",
-    "section": "At a glance",
-    "text": "At a glance\n\n\n\nContext\nObject-oriented programming project, ENSEA, 2025–2026\n\n\nLanguage\nJava (Swing, AWT)\n\n\nSize\nAbout 1,000 lines across some twenty classes"
+    "objectID": "works/scanner3d/prototypes.html#two-prototypes-to-keep-risk-under-control",
+    "href": "works/scanner3d/prototypes.html#two-prototypes-to-keep-risk-under-control",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "Two prototypes to keep risk under control",
+    "text": "Two prototypes to keep risk under control\nThe VL53L9CX LiDAR is a recent part, sold in an LGA package and driven over I3C, a bus that is still uncommon. Rather than betting everything on a complete board from the start, we chose to move forward in two prototypes.\n\n\n\n\n\n\n\n\nPrototype\nPrinciple\nStatus\n\n\n\n\nA\nDaughterboard plugged into the STM32N6570-DK kit, which provides the computing power, the camera and the display\nSchematic and layout done\n\n\nC\nStandalone battery-powered board built around an STM32H7S3 (LQFP-144), reusing the LiDAR, IMU and Wi-Fi blocks validated on A\nComing next\n\n\n\nIt all started at the end of September, when I created the KiCad project and drew a first expansion board for the kit with the LiDAR and the IMU. One important decision dates from this step: driving the LiDAR over I3C, to leave the kit’s camera connector (MIPI CSI-2) to the colour camera.\nIn October, I also studied a standalone board built around an STM32H563, with 89 components. The “ST parts only” rule forced me to rework the whole power section, since the battery charger and converter planned at first came from Texas Instruments. The ST charger we picked, the STC4054, has no built-in power path, so I rebuilt it with a Schottky diode and a P-channel MOSFET: USB powers the system when it is plugged in, the battery the rest of the time. This study is not being taken further as is, since the standalone board will be prototype C.\nIn early November, the team decided to start with the daughterboard. The kit already provides the microcontroller, the memory, the camera and the display, which rules out the riskiest parts such as BGA or external memory, and lets us test the LiDAR, the IMU and the Wi-Fi as early as possible.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project3.html#the-game",
-    "href": "works/project3.html#the-game",
-    "title": "Dungeon Explorer: 2D adventure game in Java",
-    "section": "The game",
-    "text": "The game\nThe player controls a hero in a top-down dungeon. The goal is to reach the exit portal while avoiding enemies and traps, some of which move.\n\nText-file levels: each character in a level.txt file maps to a tile (wall, rock, trap, portal…). New levels can be created without touching the code.\nLives: an animated heart bar loses one life on each contact with an enemy or a trap.\nSprint: holding Shift makes the hero run and drains a stamina bar, which refills as soon as they stop running.\nScreens: title screen, game-over screen and victory screen with a “Play again” button, handled with a CardLayout.\nAnimations: the hero and enemies are animated from sprite sheets."
+    "objectID": "works/scanner3d/prototypes.html#the-daughterboard-in-numbers",
+    "href": "works/scanner3d/prototypes.html#the-daughterboard-in-numbers",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "The daughterboard in numbers",
+    "text": "The daughterboard in numbers\n\n\n\n\n\n\n\nFormat\nArduino Uno R3 shield, 68.6 × 53.3 mm, plugged under the kit\n\n\nLayers\n2 layers, ground pours on both sides\n\n\nComponents\n75 footprints, including 9 ICs and the Wi-Fi module, 0402 to 0805 passives\n\n\nRouting\n866 track segments and 120 vias\n\n\nSchematic\n6 sheets, electrical rules check (ERC) with no errors\n\n\nSoftware\nKiCad 10, with a Python generator for the schematic and the initial placement",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project3.html#architecture",
-    "href": "works/project3.html#architecture",
-    "title": "Dungeon Explorer: 2D adventure game in Java",
-    "section": "Architecture",
-    "text": "Architecture\nThe game runs on three independent engines, each driven by its own Swing Timer (every 50 ms):\n\nRenderEngine draws every displayable object.\nPhysicEngine handles movement and collisions: a SolidSprite blocks the way, a plain Sprite can be walked through.\nGameEngine reads keyboard input and manages the game state (win, game over).\n\n\n\n\n\n\nclassDiagram\n    class Engine {\n        &lt;&lt;interface&gt;&gt;\n    }\n    class Displayable {\n        &lt;&lt;interface&gt;&gt;\n    }\n\n    class GameEngine\n    class PhysicEngine\n    class RenderEngine\n\n    Engine &lt;|.. GameEngine\n    Engine &lt;|.. PhysicEngine\n    Engine &lt;|.. RenderEngine\n\n    class Sprite\n    class SolidSprite\n    class PortalSprite\n    class TrapSprite\n    class DynamicSprite\n    class EnemySprite\n    class MovingTrapSprite\n\n    Displayable &lt;|.. Sprite\n\n    Sprite &lt;|-- SolidSprite\n    Sprite &lt;|-- PortalSprite\n    Sprite &lt;|-- TrapSprite\n\n    SolidSprite &lt;|-- DynamicSprite\n    DynamicSprite &lt;|-- EnemySprite\n    EnemySprite &lt;|-- MovingTrapSprite\n\n    class Playground\n    class Main"
+    "objectID": "works/scanner3d/prototypes.html#a-schematic-in-six-sheets",
+    "href": "works/scanner3d/prototypes.html#a-schematic-in-six-sheets",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "A schematic in six sheets",
+    "text": "A schematic in six sheets\n\n\n\n\n\n\n\nSheet\nContent\n\n\n\n\nConnectors\nThe 4 Arduino headers that plug into the kit, a test point to check its I/O voltage\n\n\nPower\nThree ST regulators fed from the kit’s 5 V: LD39150 (3.3 V, 1.5 A), LDK130 (1.8 V and 1.2 V)\n\n\nLiDAR\nVL53L9CX, its 24 MHz oscillator, an I3C translator and three level shifters for its control signals\n\n\nIMU\nLSM6DSV16X on the kit’s I2C bus, with its two interrupts\n\n\nWi-Fi\nST67W611M1 module (Wi-Fi 6 and Bluetooth LE) over SPI, with a service header to update its firmware\n\n\nMechanics\nTwo holes to mount the camera module next to the LiDAR\n\n\n\n\nThree voltages for a single sensor\nThe VL53L9CX alone needs three supplies: 3.3 V for its analogue part and laser, 1.8 V for its I/O and 1.2 V for its digital core. Because its laser draws peaks of about 0.75 A, the 3.3 V rail has 22 µF capacitors placed right next to the sensor, and the LD39150 regulator, in a DPAK package, sits on a large copper area that helps it shed heat.\n\n\nBridging 3.3 V and 1.8 V\nThe kit runs at 3.3 V and the LiDAR at 1.8 V, so every signal crossing between them has to go through a translator. The I3C bus (clock and data) goes through a TCA39306, rated up to 12.5 MHz, and the sensor’s three control signals, XSHUT to power it up, SYNC_IN to trigger measurements and INTR to flag that a measurement is ready, each go through an SN74LVC1T45.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project3.html#object-oriented-concepts-applied",
-    "href": "works/project3.html#object-oriented-concepts-applied",
-    "title": "Dungeon Explorer: 2D adventure game in Java",
-    "section": "Object-oriented concepts applied",
-    "text": "Object-oriented concepts applied\n\nInterfaces: Displayable requires a draw method and Engine an update method, so the engines can process lists of objects without knowing their exact type.\nInheritance: Sprite holds a position and an image; SolidSprite adds a hitbox; DynamicSprite adds movement; EnemySprite and MovingTrapSprite specialise that movement.\nPolymorphism: each sprite type overrides its drawing, for example to animate a sprite sheet.\nSeparation of concerns: rendering, physics and game logic evolve independently.\n\n\n  Back to projects"
+    "objectID": "works/scanner3d/prototypes.html#checking-every-part-against-its-datasheet",
+    "href": "works/scanner3d/prototypes.html#checking-every-part-against-its-datasheet",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "Checking every part against its datasheet",
+    "text": "Checking every part against its datasheet\nBefore routing, I went through every active component with its datasheet, and this review avoided several mistakes that would have made the board unusable. The I3C translator planned at first was limited to 1.98 V on both sides, so it could not work with the kit’s 3.3 V: I replaced it with the TCA39306, wired according to the application circuit in its datasheet. The oscillator’s decoupling capacitor was tied to 3.3 V, although the oscillator runs at 1.8 V. One LiDAR pin is labelled VSS (ground) in the datasheet but VPP on ST’s evaluation boards, so it goes through a 0 Ω resistor that can be removed if ST confirms it is VPP. Finally, the footprints of the LiDAR, the Wi-Fi module and the IMU, taken from online libraries, were checked against the drawings in the ST datasheets, which let me fix the malformed courtyard of the IMU footprint.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project1.html#at-a-glance",
-    "href": "works/project1.html#at-a-glance",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
-    "section": "At a glance",
-    "text": "At a glance\n\n\n\n\n\n\n\nContext\nFirst-year project, ENSEA, 2025–2026\n\n\nTeam\n5 students\n\n\nMy role\nPCB schematic and layout, firmware and testing of the ToF sensor and radio module\n\n\nTools\nKiCad, STM32CubeIDE (HAL), C, PuTTY, Onshape, Git/GitHub"
+    "objectID": "works/scanner3d/prototypes.html#pin-assignment",
+    "href": "works/scanner3d/prototypes.html#pin-assignment",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "Pin assignment",
+    "text": "Pin assignment\nAll the signals go through the kit’s Arduino connectors. I checked each pin in STM32CubeMX and against the kit’s schematic, to avoid clashing with its own peripherals.\n\n\n\nArduino pin\nSTM32N6 port\nSignal\n\n\n\n\nD0 / D1\nPF6 / PD5\nWi-Fi module UART\n\n\nD2\nPD0\nWi-Fi ready (SPI_RDY, interrupt)\n\n\nD3 / D4\nPE9 / PH5\nLiDAR trigger and interrupt\n\n\nD5 / D9\nPE10 / PE14\nIMU interrupts INT1 and INT2\n\n\nD7\nPD6\nWi-Fi module enable\n\n\nD8\nPE7\nLiDAR power-up (XSHUT)\n\n\nD10 to D13\nPA3, PG2, PH8, PE15\nSPI5 to the Wi-Fi module\n\n\nD14 / D15\nPC1 / PH9\nI3C bus for the LiDAR and the IMU\n\n\n\nThis check avoided at least one clash: the IMU’s INT2 was meant to go to D6, but its interrupt line is already used by a button on the kit, so I moved it to D9.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project1.html#goal",
-    "href": "works/project1.html#goal",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
-    "section": "Goal",
-    "text": "Goal\nPC_BOT is a small wheeled robot designed to map a room. Several robots position themselves along the walls, move autonomously while avoiding obstacles and share their positions over radio. Each robot continuously sends its distances to obstacles, orientation, speed and acceleration to a base station, which builds a 2D map of the room."
+    "objectID": "works/scanner3d/prototypes.html#placement-and-routing",
+    "href": "works/scanner3d/prototypes.html#placement-and-routing",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "Placement and routing",
+    "text": "Placement and routing\nThe placement follows from how the scanner is held, like a camera with the display facing you. The LiDAR and the camera therefore both face the scene: the camera module mounts on the daughterboard right next to the LiDAR, which keeps them aligned and simplifies calibration. The IMU sits close to the LiDAR, on the same rigid board, so their relative position never changes. The Wi-Fi module’s antenna is on the board edge, surrounded by a copper-free area on both sides as its datasheet requires, and the Arduino headers are on the bottom side to plug into the kit.\n\n\n\n\n\n\n\nBottom side: the four Arduino headers that plug into the kit and the ground pour",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project1.html#requirements",
-    "href": "works/project1.html#requirements",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
-    "section": "Requirements",
-    "text": "Requirements\n\n\n\n\n\n\n\nFunction\nChosen solution\n\n\n\n\nAutonomous motion\n2 DC gear motors driven by PWM through a DRV8411A driver\n\n\nObstacle sensing\nVL53L0X time-of-flight sensor (I2C)\n\n\nOrientation and motion\nLSM6DSOX inertial measurement unit (I2C)\n\n\nCommunication\nnRF24L01+ 2.4 GHz radio module (SPI)\n\n\nPower\n18650 Li-ion battery (3400 mAh), BQ25896 charger over USB-C, 3.3 V regulator\n\n\nMain controller\nSTM32G431KBT6 microcontroller"
+    "objectID": "works/scanner3d/prototypes.html#a-schematic-generated-by-a-script",
+    "href": "works/scanner3d/prototypes.html#a-schematic-generated-by-a-script",
+    "title": "3D scanner: prototypes and daughterboard",
+    "section": "A schematic generated by a script",
+    "text": "A schematic generated by a script\nThe schematic and the initial placement were not drawn by hand. They are produced by Python scripts that write the KiCad files directly, with the components, their connections and the footprint positions block by block. When the component list changes, the change carries through the whole project, which limits copy errors. Once manual edits start in KiCad, however, the scripts are no longer run.\n📁 Daughterboard KiCad files on GitHub\n\n  \n     Overview\n  \n  \n    Module tests",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Prototypes and daughterboard"
+    ]
   },
   {
-    "objectID": "works/project1.html#hardware-architecture",
-    "href": "works/project1.html#hardware-architecture",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
-    "section": "Hardware architecture",
-    "text": "Hardware architecture\n\n\n\n\n\ngraph LR\n    MCU[STM32G431KBT6]\n\n    subgraph BUS_I2C [I2C bus]\n        TOF[VL53L0X ToF sensor]\n        IMU[LSM6DSOX IMU]\n        BQ[BQ25896 charger]\n    end\n\n    subgraph BUS_SPI [SPI bus]\n        NRF[nRF24L01+ module]\n    end\n\n    subgraph POWER [Power]\n        BAT[18650 battery]\n        USB[USB-C port]\n    end\n\n    subgraph MOTORS [Motors]\n        DRV[DRV8411A driver]\n        M1[DC motors]\n    end\n\n    MCU -- \"SDA / SCL\" --- BUS_I2C\n    MCU -- \"MOSI / MISO / SCK\" --- BUS_SPI\n    MCU -- \"PWM\" --- DRV\n    DRV --- M1\n\n    USB -- \"Charge\" --- BQ\n    BAT -- \"Energy\" --- BQ\n    BQ -- \"VCC\" --- MCU\n\n    NRF -. \"2.4 GHz radio\" .-&gt; Station[Base station]\n\n\n\n\n\n\nThe sensors (ToF, IMU, charger) share an I2C bus with 4.7 kΩ pull-ups. The radio module sits on a faster, full-duplex SPI bus to stream data continuously. The STM32 is programmed and debugged through an ST-LINK (SWD) connector."
+    "objectID": "works/pcbot/results.html",
+    "href": "works/pcbot/results.html",
+    "title": "PC_BOT: results and takeaways",
+    "section": "",
+    "text": "Step\nStatus\n\n\n\n\nKiCad schematic, PCB and BOM\n✅ Done\n\n\n3D model (Onshape)\n✅ Done\n\n\nToF sensor test\n✅ Validated on a development board\n\n\nRadio link test between two boards\n✅ Validated on a development board\n\n\nCommunication between robots (nRF network)\n⏳ To do\n\n\n2D map of the room from ToF and IMU data\n⏳ To do\n\n\nData storage and representation of the room\n⏳ To do\n\n\n\nThe hardware and the basic firmware building blocks are in place. What remains is mostly system-level software: getting several robots to cooperate and making use of their measurements.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Results and takeaways"
+    ]
   },
   {
-    "objectID": "works/project1.html#what-i-did",
-    "href": "works/project1.html#what-i-did",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
-    "section": "What I did",
-    "text": "What I did\nPCB design (KiCad). Full schematic and layout of a 4-layer SMD board: microcontroller, Li-ion charging chain (BQ25896 with its 1 µH inductor, USB-C connector), 3.3 V regulation, motor driver, sensor and radio connectors, status LEDs and buttons. Each component choice was checked against its datasheet.\nC firmware (STM32CubeIDE). Before the final board was ready, each sensor was validated on an STM32 development board:\n\nToF sensor: distance readings over I2C. The sensor detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light.\nRadio link: communication between two STM32 boards, each fitted with an nRF24L01+, in transmit and receive mode, with received frames displayed in PuTTY.\n\nAssembly and bring-up. Soldering of the SMD components, then sensor-by-sensor testing on the final board."
+    "objectID": "works/pcbot/results.html#progress",
+    "href": "works/pcbot/results.html#progress",
+    "title": "PC_BOT: results and takeaways",
+    "section": "",
+    "text": "Step\nStatus\n\n\n\n\nKiCad schematic, PCB and BOM\n✅ Done\n\n\n3D model (Onshape)\n✅ Done\n\n\nToF sensor test\n✅ Validated on a development board\n\n\nRadio link test between two boards\n✅ Validated on a development board\n\n\nCommunication between robots (nRF network)\n⏳ To do\n\n\n2D map of the room from ToF and IMU data\n⏳ To do\n\n\nData storage and representation of the room\n⏳ To do\n\n\n\nThe hardware and the basic firmware building blocks are in place. What remains is mostly system-level software: getting several robots to cooperate and making use of their measurements.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Results and takeaways"
+    ]
   },
   {
-    "objectID": "works/project1.html#takeaways",
-    "href": "works/project1.html#takeaways",
-    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "objectID": "works/pcbot/results.html#challenges",
+    "href": "works/pcbot/results.html#challenges",
+    "title": "PC_BOT: results and takeaways",
+    "section": "Challenges",
+    "text": "Challenges\nThe first challenge was fitting everything onto 80 × 60 mm: a switching charger, an H-bridge, a microcontroller and a radio. The placement had to be reworked many times, and choosing a 4-layer PCB, with dedicated ground and power planes, freed the outer layers for signals.\nSoldering was the second. Leadless packages such as the IMU’s LGA-14 or the charger’s WQFN-24 are hard to solder with an iron, and a single layout or soldering mistake can cause a short circuit that damages the board and its sensors. That is why we tested each block separately.\nSome sensors also turned out to be trickier than expected. The VL53L0X, for instance, cannot be set up by simply writing a few registers, and ST’s API was needed to get reliable readings.\nFinally, five people working on one repository was not easy. With several branches open in parallel, part of the code had never reached the main branch. At the end of the project, I reorganised the GitHub repository: I gathered the useful code on main, archived the old branches, removed the build files and sorted everything into firmware/, hardware/ and docs/ folders.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Results and takeaways"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/results.html#takeaways",
+    "href": "works/pcbot/results.html#takeaways",
+    "title": "PC_BOT: results and takeaways",
     "section": "Takeaways",
-    "text": "Takeaways\nPCB design was the longest and most rewarding part: going from a real specification to a manufactured board. The project also taught me that a single layout or soldering mistake can quickly cause a short circuit and damage the board and its sensors, which is why testing each block separately matters.\n📁 Project GitHub repository (KiCad files, BOM, test firmware)\n\n  Back to projects"
+    "text": "Takeaways\nPCB design was the longest part, but also the most rewarding: going from a real specification to a manufactured board. I learned to read a datasheet to choose a component and size the parts around it, to organise a schematic into blocks, and to think about layout in terms of noise, heat and hand assembly.\nOn the firmware side, validating each sensor on its own before integrating it proved essential. When something does not work, you know straight away whether the problem is in the code or in the hardware.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Results and takeaways"
+    ]
   },
   {
-    "objectID": "contact.html",
-    "href": "contact.html",
-    "title": "Contact",
+    "objectID": "works/pcbot/results.html#whats-next",
+    "href": "works/pcbot/results.html#whats-next",
+    "title": "PC_BOT: results and takeaways",
+    "section": "What’s next?",
+    "text": "What’s next?\nThe next step is to port the test programs to the final board, adapting them to the STM32G431 and its pin plan. The sensors will then need to work together, the IMU tracking the robot’s orientation and movement, the ToF sensor finding walls and obstacles. Once each robot knows where it is, a radio network will let it share its position with the others and with the base station, which can then store the measurements and turn them into a 2D map of the room.\n📁 Project GitHub repository (KiCad files, BOM, Gerbers, test firmware)\n\n  \n     Firmware\n  \n  \n    Back to projects",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Results and takeaways"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html",
+    "href": "works/pcbot/electronics.html",
+    "title": "PC_BOT: electronics and PCB",
     "section": "",
-    "text": "Emailelnmoat@gmail.com\n  School emailmoatsembellh.elnemrawi@ensea.fr\n  LinkedInlinkedin.com/in/elnmoat\n  GitHubgithub.com/elnmoat\n\n Download my resume"
+    "text": "Top side of the board, rendered from the Gerber files sent to manufacturing",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#the-board-in-numbers",
+    "href": "works/pcbot/electronics.html#the-board-in-numbers",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "The board in numbers",
+    "text": "The board in numbers\n\n\n\n\n\n\n\nSoftware\nKiCad 10\n\n\nSize\n80 × 60 mm, 4 M3 mounting holes\n\n\nLayers\n4 copper layers, about 1.6 mm thick in total\n\n\nComponents\n52 components (32 BOM lines), 0603 and 0805 SMD packages\n\n\nRouting\n107 vias, solid ground and power planes\n\n\nLibrary\n19 footprints gathered in a project-specific library",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#a-schematic-in-four-blocks",
+    "href": "works/pcbot/electronics.html#a-schematic-in-four-blocks",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "A schematic in four blocks",
+    "text": "A schematic in four blocks\nThe schematic is hierarchical: a root sheet links four sub-sheets, one per function, so each block can be reviewed and checked independently of the others.\n\nMicrocontroller (STM32)\nAt the heart of the board sits an STM32G431KBT6, a Cortex-M4 in an LQFP-32 package, surrounded by its 100 nF decoupling capacitors. It is programmed through an STDC14 connector (J3), which carries SWD (SWDIO, SWCLK, NRST) and a serial link for debug messages. Two status LEDs and push buttons round off this block.\n\n\nPower management\nThis is the block that took me the most work. Power comes in through a USB-C connector (J6), whose CC pins are pulled to ground by two 5.1 kΩ resistors so the charger presents itself as a device that needs power. The BQ25896 (U4, WQFN-24 package) then charges the 18650 cell plugged into J7. Since it is a switching charger, it comes with a 1 µH inductor and filter capacitors placed as close to the chip as possible. Finally, an AP2112K-3.3 regulator (U5) supplies 3.3 V to all the logic, and two solder jumpers (JP1, JP2) make it possible to isolate parts of the circuit during testing.\n\n\nCommunications and sensors\nThe LSM6DSOX IMU (U1) is soldered directly on the board. In its 3 × 2.5 mm LGA-14 package, it is the smallest IC on the board. The VL53L0X ToF sensor stays on its own breakout, plugged into a 6-pin header (J1) that carries power, SCL and SDA, an interrupt output (GPIO1) and a shutdown pin (XST). The nRF24L01+ radio module plugs into a 2 × 4 socket (J2) wired to the SPI bus, and 4.7 kΩ pull-ups hold up the SDA and SCL lines of the I2C bus.\n\n\nMotors\nThe DRV8411A driver (U3) contains two H-bridges, one for each motor, and the motors connect to two screw terminals (J4 and J5). An electrolytic capacitor absorbs the current surges at start-up.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#microcontroller-pin-assignment",
+    "href": "works/pcbot/electronics.html#microcontroller-pin-assignment",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "Microcontroller pin assignment",
+    "text": "Microcontroller pin assignment\nI prepared the configuration in STM32CubeMX, so that the layout and the firmware start from the same pin plan.\n\n\n\n\n\n\n\nFunction\nSTM32G431 pins\n\n\n\n\nI2C (sensors, charger)\nI2C1: PA15 (SCL), PB7 (SDA) · I2C3: PA8 (SCL), PB5 (SDA)\n\n\nSPI (nRF24L01+)\nSPI1: PA5 (SCK), PA6 (MISO), PA7 (MOSI) · CSN: PA4 · CE: PB0 · IRQ: PF1\n\n\nIMU\nInterrupts INT1: PB4, INT2: PB3\n\n\nToF sensor\nXST: PA11 · GPIO1: PA12\n\n\nMotor PWM\nTIM2, channels 1 to 4: PA0, PA1, PA9, PA10\n\n\nDebug\nSWD: PA13, PA14 · UART2: PA2 (TX), PA3 (RX)",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#a-4-layer-pcb",
+    "href": "works/pcbot/electronics.html#a-4-layer-pcb",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "A 4-layer PCB",
+    "text": "A 4-layer PCB\nWith a microcontroller, a switching charger, an H-bridge and a 2.4 GHz radio on 80 × 60 mm, two layers would have left little room for routing and a fragmented ground. So we moved to 4 layers.\n\n  F.Cusignals + GND pour\n  FR4 prepreg0.1 mm\n  In1.CuGND plane\n  FR4 core1.24 mm\n  In2.Cu+3.3 V plane\n  FR4 prepreg0.1 mm\n  B.Cusignals + GND pour\n\nRight under the top layer, a continuous ground plane (In1) gives every signal a short return path, which keeps noise down, especially around the switching charger and the radio. The next layer (In2) is a +3.3 V plane, so power reaches any point through a single via, with no dedicated trace. Lastly, thermal vias under the exposed pads of the DRV8411A and the BQ25896 carry their heat to the inner planes.\n\n\n\n\n\n\n\nThe four copper layers, rendered from the Gerber files",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#component-placement",
+    "href": "works/pcbot/electronics.html#component-placement",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "Component placement",
+    "text": "Component placement\nThe placement mirrors the schematic blocks. Power takes the top-left corner, close to the USB-C port and the battery, the microcontroller sits in the centre, the sensors on the right and the motor driver at the bottom, next to the terminals.\n\n\n\n\n\n\n\n\nReference\nComponent\nSide\n\n\n\n\nU2\nSTM32G431KBT6 microcontroller\nTop, centre\n\n\nU4, U5, J6, J7\nBQ25896 charger, 3.3 V regulator, USB-C, battery\nTop, top left\n\n\nU1\nLSM6DSOX IMU\nTop, below the STM32\n\n\nU3\nDRV8411A motor driver\nTop, bottom\n\n\nJ1\nToF sensor header\nRight edge\n\n\nJ2\nnRF24L01+ radio module\nBottom\n\n\nJ3\nSTDC14 programming connector\nBottom\n\n\nJ4, J5\nTerminals for the two motors\nBottom\n\n\n\n\n\n\n\n\n\n\nBottom side: programming, radio and motor connectors, with the pinout printed on the silkscreen\n\n\nThe pinouts of the programming connector and of the radio module are printed on the silkscreen, so the board can be wired without going back to the schematic.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/electronics.html#designed-for-hand-assembly",
+    "href": "works/pcbot/electronics.html#designed-for-hand-assembly",
+    "title": "PC_BOT: electronics and PCB",
+    "section": "Designed for hand assembly",
+    "text": "Designed for hand assembly\nSince we had to solder the board ourselves, all resistors and capacitors use “HandSolder” footprints in 0603 and 0805, whose elongated pads make the job easier with an iron. An interactive BOM (iBOM) also helps locate each component on the board during assembly.\n📁 KiCad, Gerber and BOM files on GitHub\n\n  \n     Overview\n  \n  \n    Firmware",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Electronics and PCB"
+    ]
+  },
+  {
+    "objectID": "works/project4.html",
+    "href": "works/project4.html",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "",
+    "text": "Context\nFPGA lab project, ENSEA, 2026–2027\n\n\nTeam\n2 students\n\n\nHardware\nDE10-Nano board (Intel Cyclone V SoC FPGA 5CSEBA6U23I7), mezzanine board with 2 rotary encoders and 10 LEDs\n\n\nTools\nVHDL, Quartus Prime, NVC and Surfer (simulation), VLC with an HDMI-to-USB capture adapter\n\n\nResult\nComplete Etch A Sketch: drawing at 720×480 over HDMI, persistent strokes, clear button"
+  },
+  {
+    "objectID": "works/project4.html#at-a-glance",
+    "href": "works/project4.html#at-a-glance",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "",
+    "text": "Context\nFPGA lab project, ENSEA, 2026–2027\n\n\nTeam\n2 students\n\n\nHardware\nDE10-Nano board (Intel Cyclone V SoC FPGA 5CSEBA6U23I7), mezzanine board with 2 rotary encoders and 10 LEDs\n\n\nTools\nVHDL, Quartus Prime, NVC and Surfer (simulation), VLC with an HDMI-to-USB capture adapter\n\n\nResult\nComplete Etch A Sketch: drawing at 720×480 over HDMI, persistent strokes, clear button"
+  },
+  {
+    "objectID": "works/project4.html#goal",
+    "href": "works/project4.html#goal",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "Goal",
+    "text": "Goal\nThe aim was to build a digital version of the Etch A Sketch, the toy where two knobs move a pen that draws on the screen. Here the knobs are two rotary encoders and the drawing appears on the board’s HDMI output.\nWe built it block by block, always with the same method: a schematic, the VHDL code, a simulation, then a test on the board."
+  },
+  {
+    "objectID": "works/project4.html#architecture",
+    "href": "works/project4.html#architecture",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "Architecture",
+    "text": "Architecture\n\n\n\n\n\nflowchart LR\n    ENC_G[Left encoder] --&gt; DEC_X[Decoder X]\n    ENC_D[Right encoder] --&gt; DEC_Y[Decoder Y]\n    DEC_X -- \"pen x\" --&gt; A[Port A&lt;br/&gt;write]\n    DEC_Y -- \"pen y\" --&gt; A\n    BTN[Left button] --&gt; CLR[Clear logic]\n    CLR --&gt; A\n    A --&gt; RAM[(Dual-port memory&lt;br/&gt;720 × 480)]\n    CTRL[HDMI controller] -- \"pixel address\" --&gt; B[Port B&lt;br/&gt;read]\n    B --&gt; RAM\n    RAM -- \"colour\" --&gt; ADV[ADV7513 HDMI chip]\n    CTRL -- \"HS / VS / DE\" --&gt; ADV\n    ADV --&gt; SCREEN([Screen])"
+  },
+  {
+    "objectID": "works/project4.html#rotary-encoders",
+    "href": "works/project4.html#rotary-encoders",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "1. Rotary encoders",
+    "text": "1. Rotary encoders\nA rotary encoder outputs two signals, A and B, shifted by a quarter period, and the order in which they change gives the direction of rotation. The decoder detects edges on A and B, then increments or decrements a counter whose width is configurable.\nSince A and B are not synchronised to the FPGA clock, they first go through two flip-flops, which avoids metastability before any edge detection. On the board, an unexpected problem showed up: a single notch sometimes moved the counter by several steps. The mechanical contacts bounce for a few milliseconds, and at 50 MHz each bounce looks like a real edge. A G_TICK_DIV generic therefore subsamples A and B every millisecond, which removes the bounce without missing a notch. To validate it all, we first wired the counter to the board’s 10 LEDs so we could read its value in binary.\n\n\n\nEdge detection and counter increment logic\n\n\n\n\n\nEncoder simulation, clockwise then counter-clockwise rotation (Surfer)"
+  },
+  {
+    "objectID": "works/project4.html#hdmi-controller",
+    "href": "works/project4.html#hdmi-controller",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "2. HDMI controller",
+    "text": "2. HDMI controller\nThe controller does not produce any colour itself. It scans the screen pixel by pixel and reports, at each clock cycle, where it is. To do so it relies on two counters, a horizontal one (858 cycles per line) and a vertical one (525 lines per frame). The scanned area is larger than the 720×480 image, because the invisible blanking areas are part of the standard and let the screen recognise the 480p mode.\nA frame therefore takes 858 × 525 = 450,450 clock cycles, or 16.7 ms at 27 MHz, which gives exactly 60 frames per second.\n\n\n\nHorizontal sync: o_hdmi_hs pulse and r_h_active visible area over two lines\n\n\n\n\n\nZoom on the start of the visible area: the x coordinate starts at 0, with its one-cycle delay compensated\n\n\nThe frame memory is stored row by row, so the address of pixel (x, y) is x + y × 720, from 0 to 345,599.\n\n\n\nGeneration of o_pixel_en and o_pixel_address over a full frame\n\n\nTo test the controller on the board, we wired its counters straight to the colours, with red following x and green following y. On 8 bits the value wraps around every 256 pixels, hence the tiles you can see on screen.\n\n\n\nGradient displayed in VLC from the board’s HDMI output"
+  },
+  {
+    "objectID": "works/project4.html#moving-a-pixel",
+    "href": "works/project4.html#moving-a-pixel",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "3. Moving a pixel",
+    "text": "3. Moving a pixel\nAt this stage, a single white pixel is shown at the position given by the encoders. A register had to be added so the colour arrives in the same cycle as the Data Enable signal, and the encoders were moved to the 27 MHz pixel clock so the whole design runs on a single clock."
+  },
+  {
+    "objectID": "works/project4.html#persistent-drawing",
+    "href": "works/project4.html#persistent-drawing",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "4. Persistent drawing",
+    "text": "4. Persistent drawing\nFor the pen to leave a trail, the image is stored in a dual-port memory with one cell per pixel. Port A writes white at the cursor position, while port B reads, in parallel, the cell of the pixel being scanned and directly provides the colour sent to the screen.\nAt 24 bits per pixel, the image would take about 8.3 Mbit and would not fit in the FPGA’s memory blocks, which offer about 5.5. Each cell is therefore 8 bits wide. Along the way, the memory’s read cycle replaces the register added in the previous step and keeps the image properly aligned.\n\n\n\nLUT view of the design in Quartus: 219 ALUTs used for logic"
+  },
+  {
+    "objectID": "works/project4.html#clearing-the-screen",
+    "href": "works/project4.html#clearing-the-screen",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "5. Clearing the screen",
+    "text": "5. Clearing the screen\nPressing the left encoder’s button clears the screen. Since port B is reserved for display, clearing goes through port A, which then has two masters: the encoders in normal operation, and a counter that sweeps every address while clearing. A s_clearing signal picks between them by switching the address, the data and the write-enable all at once.\nClearing takes 345,600 / 27 MHz, about 12.8 ms. That is shorter than a frame, so it looks instantaneous. The pen stays where it was, and you can carry on drawing straight away."
+  },
+  {
+    "objectID": "works/project4.html#takeaways",
+    "href": "works/project4.html#takeaways",
+    "title": "Etch A Sketch on FPGA (VHDL)",
+    "section": "Takeaways",
+    "text": "Takeaways\nThis project taught me that any signal coming from outside must go through flip-flops before it is used. I also understood why a signal assigned in a process only changes on the next clock edge, which creates one-cycle offsets that have to be compensated. Above all, it showed me that a passing simulation does not guarantee real-world behaviour: the encoder bounce only appeared on the actual board.\n\n  Back to projects"
+  },
+  {
+    "objectID": "works/project2.html#at-a-glance",
+    "href": "works/project2.html#at-a-glance",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\n\n\n\n\nContext\nResearch project, preparatory classes, 2024–2025\n\n\nApproach\nExperiments (2 prototypes), then numerical modelling\n\n\nTools\nPython (NumPy, Matplotlib), Tracker (video analysis), Kane’s equations, 4th-order Runge-Kutta",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#context",
+    "href": "works/project2.html#context",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Context",
+    "text": "Context\nA wave glider is a surface drone that moves without any fuel. It is made of a float that stays on the surface, connected by a tether to a submerged glider fitted with pivoting wings. As the swell lifts and lowers the float, the glider’s wings turn this vertical motion into horizontal thrust. That is what lets it stay at sea for months on oceanographic, environmental or surveillance missions.\nMy research question was the following: how can the float achieve optimal hydrodynamic motion without any external energy input, when so many parameters come into play, such as component mass, float dimensions or tether length?",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#objectives",
+    "href": "works/project2.html#objectives",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Objectives",
+    "text": "Objectives\nI first wanted to measure the prototype’s maximum speed under different wave conditions, then find the tether length that maximises that speed. The last goal was to estimate numerically the optimal mass ratio between the glider and the float, along with the best angle of attack for the wings.",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#experiments",
+    "href": "works/project2.html#experiments",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Experiments",
+    "text": "Experiments\nI built two prototypes. The first one, tested in a bathtub with a crank-driven wave maker, let me validate the principle. The second, with a 43 g glider and a 153.5 g float, was tested in a wave tank, with a motorised wave generator and foam to damp the waves reflected off the sides.\nI filmed the motion, then analysed it frame by frame with Tracker. For each run, I fitted the wave measured on the float with a sine curve and computed the prototype’s average speed, before comparing three tether lengths: 3.5 cm, 4.7 cm and 5.2 cm.",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#modelling",
+    "href": "works/project2.html#modelling",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Modelling",
+    "text": "Modelling\nThe model accounts for lift and drag on the wings, weight and buoyancy, and drag on the float. To write the equations of motion, I used Kane’s equations. This method handles each body separately without bringing in constraint forces, which greatly simplifies the derivation for two bodies linked by a tether. It yields two coupled differential equations, one on the tether angle, the other on the float’s horizontal speed.\nI solved them with a 4th-order Runge-Kutta scheme written in Python, which gives the float’s speed over time. The simulated average speed is about 0.08 m/s.",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#results",
+    "href": "works/project2.html#results",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Results",
+    "text": "Results\nThe maximum speed is reached for a wave height of about 2 cm, and the optimal tether length for prototype no. 2 is around 5.2 cm. The simulation gives an optimal mass ratio close to 1.5 and an ideal wing angle of attack between 20° and 30°.\nThe model does have its limits: it assumes the float follows the swell perfectly, that the tether angle stays constant and that the motion is planar. To go further, an on-board sensor could measure the motion directly, and the tether could be made adjustable.",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "works/project2.html#presentation-slides",
+    "href": "works/project2.html#presentation-slides",
+    "title": "Research project: dynamic modelling of a wave glider",
+    "section": "Presentation slides",
+    "text": "Presentation slides\nUse the arrows to browse the slides (in French). The wave glider overview gives more background.\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n    \n    Previous\n  \n  \n    \n    Next",
+    "crumbs": [
+      "Home",
+      "Wave glider research project",
+      "Project overview"
+    ]
+  },
+  {
+    "objectID": "doc.html",
+    "href": "doc.html",
+    "title": "Background on the wave glider",
+    "section": "",
+    "text": "Explanatory video on YouTube",
+    "crumbs": [
+      "Wave glider research project",
+      "Background on the wave glider"
+    ]
+  },
+  {
+    "objectID": "doc.html#overview",
+    "href": "doc.html#overview",
+    "title": "Background on the wave glider",
+    "section": "Overview",
+    "text": "Overview\nLiquid Robotics is an American company specialising in autonomous marine robotics. It designs and builds the Wave Glider, an unmanned surface vehicle (USV) powered by solar and wave energy: it harvests the energy of ocean waves for propulsion. It can therefore spend several months at sea in a row, collecting and transmitting ocean data.\nIts applications are mainly in defence, maritime surveillance, oil and gas, and scientific research. It is used, for example, to monitor oil and gas infrastructure, the atmosphere, seismic activity or the environment. In defence, it supports anti-submarine warfare, intelligence, surveillance and reconnaissance, while maritime surveillance relies on it to detect vessels and protect coasts and borders. Scientific research, finally, uses it to collect meteorological, climate and seismic data in the open ocean, measure ocean acidification or monitor ecosystems and fish populations.\nIt carries batteries and atmospheric and oceanographic sensors, seismic sensors for earthquake and tsunami detection, as well as cameras and hydrophones for security, surveillance, research or protection of the marine environment.\nSince 2007, Wave Gliders have been deployed from the Arctic to the Southern Ocean, for example to track great white sharks with researcher Barbara Block (Hopkins Marine Station), to patrol marine protected areas against illegal fishing for the UK Foreign & Commonwealth Office, and to assess the health of the Great Barrier Reef. They have also collected data during extreme storms and detected and tracked a diesel submarine during the Unmanned Warrior exercise in October 2016.",
+    "crumbs": [
+      "Wave glider research project",
+      "Background on the wave glider"
+    ]
+  },
+  {
+    "objectID": "doc.html#design",
+    "href": "doc.html#design",
+    "title": "Background on the wave glider",
+    "section": "Design",
+    "text": "Design\nThe Wave Glider is made of two parts. The float, roughly the size and shape of a large surfboard, moves on the ocean surface. Below it, the wing rack (the glider) hangs on a 4 to 8 metre tether; it carries a rudder for steering and a thruster that adds extra thrust in difficult conditions, such as turbulence, no current or a strong current.\n \nThe wings can rotate within a range of about 60 degrees, so that their inclination always favours forward thrust on the float.\nThe Wave Glider exploits the difference in motion between the ocean surface and the calmer water below to create forward propulsion. More precisely, when the swell lifts and lowers the float, the glider rises and falls with it: the lift and drag acting on the wings then produce a force that always pulls the float forward.\nNo fuel is needed, which allows it to stay at sea for long periods.",
+    "crumbs": [
+      "Wave glider research project",
+      "Background on the wave glider"
+    ]
+  },
+  {
+    "objectID": "doc.html#later-developments",
+    "href": "doc.html#later-developments",
+    "title": "Background on the wave glider",
+    "section": "Later developments",
+    "text": "Later developments\nOn 7 September 2017, Liquid Robotics announced a new-generation Wave Glider designed for very rough seas (sea state 6 and above) and cold, high-latitude waters, with a larger sensor payload and more energy and storage capacity for long maritime surveillance and environmental observation missions.",
+    "crumbs": [
+      "Wave glider research project",
+      "Background on the wave glider"
+    ]
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Handheld 3D LiDAR scanner (in progress)\n\n\n\nSTM32\n\nC\n\nLiDAR\n\nPCB\n\nEmbedded systems\n\n\n\nSecond-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation…\n\n\n\n\n\n\n\n\n\n\n\n\nEtch A Sketch on FPGA (VHDL)\n\n\n\nFPGA\n\nVHDL\n\nDigital design\n\nHDMI\n\n\n\nComplete digital Etch A Sketch on a DE10-Nano board: rotary encoders, 720×480 HDMI controller, dual-port frame memory and screen clearing, designed in VHDL, simulated and…\n\n\n\n\n\n\n\n\n\n\n\n\nPC_BOT: autonomous mobile robot with wireless telemetry\n\n\n\nPCB\n\nKiCad\n\nSTM32\n\nC\n\nEmbedded systems\n\n\n\nMobile robot designed from scratch in a team of 5: custom 4-layer PCB in KiCad around an STM32, C firmware for the ToF sensor (I2C) and the nRF24L01+ radio link (SPI)…\n\n\n\n\n\n\n\n\n\n\n\n\nDungeon Explorer: 2D adventure game in Java\n\n\n\nJava\n\nSwing\n\nObject-oriented programming\n\n\n\n2D Java/Swing game built around three engines (rendering, physics, game logic): levels loaded from text files, enemies and traps, lives, sprint with stamina, menus and end…\n\n\n\n\n\n\n\n\n\n\n\n\nResearch project: dynamic modelling of a wave glider\n\n\n\nModelling\n\nPython\n\nExperimentation\n\n\n\nStudy of a marine drone propelled only by waves: two prototypes tested in a wave tank, video-based measurements, then a dynamic model using Kane’s equations solved in Python…\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -140,208 +526,398 @@
     "text": "Skills\n\n  Digital designVHDLFPGA (Intel Cyclone V)Quartus, SurferTestbenches\n  Embedded & electronicsSTM32, bare-metal CI2C, SPISchematic & PCB (KiCad)LTspice\n  ProgrammingPython, CARM Assembly, JavaSQLMachine learning (coursework)\n  ToolsSTM32CubeIDEMatlab, SimulinkGit, GitHubTypst, LaTeX"
   },
   {
-    "objectID": "projects.html",
-    "href": "projects.html",
-    "title": "Projects",
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
     "section": "",
-    "text": "Handheld 3D LiDAR scanner (in progress)\n\n\n\nSTM32\n\nC\n\nLiDAR\n\nPCB\n\nEmbedded systems\n\n\n\nSecond-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation…\n\n\n\n\n\n\n\n\n\n\n\n\nEtch A Sketch on FPGA (VHDL)\n\n\n\nFPGA\n\nVHDL\n\nDigital design\n\nHDMI\n\n\n\nComplete digital Etch A Sketch on a DE10-Nano board: rotary encoders, 720×480 HDMI controller, dual-port frame memory and screen clearing, designed in VHDL, simulated and…\n\n\n\n\n\n\n\n\n\n\n\n\nPC_BOT: autonomous mobile robot with wireless telemetry\n\n\n\nPCB\n\nKiCad\n\nSTM32\n\nC\n\nEmbedded systems\n\n\n\nMobile robot designed from scratch in a team of 5: custom 4-layer PCB in KiCad around an STM32, C firmware for the ToF sensor (I2C) and the nRF24L01+ radio link (SPI)…\n\n\n\n\n\n\n\n\n\n\n\n\nDungeon Explorer: 2D adventure game in Java\n\n\n\nJava\n\nSwing\n\nObject-oriented programming\n\n\n\n2D Java/Swing game built around three engines (rendering, physics, game logic): levels loaded from text files, enemies and traps, lives, sprint with stamina, menus and end…\n\n\n\n\n\n\n\n\n\n\n\n\nResearch project: dynamic modelling of a wave glider\n\n\n\nModelling\n\nPython\n\nExperimentation\n\n\n\nStudy of a marine drone propelled only by waves: two prototypes tested in a wave tank, video-based measurements, then a dynamic model using Kane’s equations solved in Python…\n\n\n\n\n\nNo matching items"
+    "text": "Emailelnmoat@gmail.com\n  School emailmoatsembellh.elnemrawi@ensea.fr\n  LinkedInlinkedin.com/in/elnmoat\n  GitHubgithub.com/elnmoat\n\n Download my resume"
   },
   {
-    "objectID": "doc.html",
-    "href": "doc.html",
-    "title": "Background on the wave glider",
-    "section": "",
-    "text": "Explanatory video on YouTube",
-    "crumbs": [
-      "Wave glider research project",
-      "Background on the wave glider"
-    ]
-  },
-  {
-    "objectID": "doc.html#overview",
-    "href": "doc.html#overview",
-    "title": "Background on the wave glider",
-    "section": "Overview",
-    "text": "Overview\nLiquid Robotics is an American company specialising in autonomous marine robotics. It designs and builds the Wave Glider, an unmanned surface vehicle (USV) powered by solar and wave energy: it harvests the energy of ocean waves for propulsion. It can therefore spend several months at sea in a row, collecting and transmitting ocean data.\nIts applications are mainly in defence, maritime surveillance, oil and gas, and scientific research, for example:\n\nMonitoring of oil and gas infrastructure, of the atmosphere, and seismic and environmental monitoring\nDefence (anti-submarine warfare, intelligence, surveillance and reconnaissance)\nMaritime surveillance (detection of surface vessels for coastal and border security)\nScientific research (meteorological, climate and seismic data in the open ocean, ocean acidification, environmental monitoring, fish and ecosystem monitoring)\n\nIt carries batteries and atmospheric and oceanographic sensors, seismic sensors for earthquake and tsunami detection, as well as cameras and hydrophones for security, surveillance, research or protection of the marine environment.\nSince 2007, Wave Gliders have been deployed from the Arctic to the Southern Ocean, for example to track great white sharks with researcher Barbara Block (Hopkins Marine Station), to patrol marine protected areas against illegal fishing for the UK Foreign & Commonwealth Office, and to assess the health of the Great Barrier Reef. They have also collected data during extreme storms and detected and tracked a diesel submarine during the Unmanned Warrior exercise in October 2016.",
-    "crumbs": [
-      "Wave glider research project",
-      "Background on the wave glider"
-    ]
-  },
-  {
-    "objectID": "doc.html#design",
-    "href": "doc.html#design",
-    "title": "Background on the wave glider",
-    "section": "Design",
-    "text": "Design\nThe Wave Glider is made of two parts:\n\nThe float, roughly the size and shape of a large surfboard, which moves on the ocean surface;\nThe wing rack (glider), suspended below on a 4 to 8 metre tether, fitted with a rudder for steering and a thruster providing extra thrust in extreme conditions (turbulence, no current or strong current).\n\n \nThe wings can rotate within a range of about 60 degrees, so that their inclination always favours forward thrust on the float.\nThe Wave Glider exploits the difference in motion between the ocean surface and the calmer water below to create forward propulsion. More precisely, when the swell lifts and lowers the float, the glider rises and falls with it: the lift and drag acting on the wings then produce a force that always pulls the float forward.\nNo fuel is needed, which allows it to stay at sea for long periods.",
-    "crumbs": [
-      "Wave glider research project",
-      "Background on the wave glider"
-    ]
-  },
-  {
-    "objectID": "doc.html#later-developments",
-    "href": "doc.html#later-developments",
-    "title": "Background on the wave glider",
-    "section": "Later developments",
-    "text": "Later developments\nOn 7 September 2017, Liquid Robotics announced a new-generation Wave Glider designed for very rough seas (sea state 6 and above) and cold, high-latitude waters, with a larger sensor payload and more energy and storage capacity for long maritime surveillance and environmental observation missions.",
-    "crumbs": [
-      "Wave glider research project",
-      "Background on the wave glider"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#at-a-glance",
-    "href": "works/project2.html#at-a-glance",
-    "title": "Research project: dynamic modelling of a wave glider",
+    "objectID": "works/project1.html#at-a-glance",
+    "href": "works/project1.html#at-a-glance",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
     "section": "At a glance",
-    "text": "At a glance\n\n\n\n\n\n\n\nContext\nResearch project, preparatory classes, 2024–2025\n\n\nApproach\nExperiments (2 prototypes), then numerical modelling\n\n\nTools\nPython (NumPy, Matplotlib), Tracker (video analysis), Kane’s equations, 4th-order Runge-Kutta",
+    "text": "At a glance\n\n\n\n\n\n\n\nContext\nFirst-year project, ENSEA, 2025–2026\n\n\nTeam\n5 students\n\n\nMy role\nPCB schematic and layout, firmware and testing of the ToF sensor and radio module\n\n\nTools\nKiCad, STM32CubeIDE (HAL), C, PuTTY, Onshape, Git/GitHub",
     "crumbs": [
       "Home",
-      "Wave glider research project",
-      "Project overview"
+      "PC_BOT: mobile robot",
+      "Overview"
     ]
   },
   {
-    "objectID": "works/project2.html#context",
-    "href": "works/project2.html#context",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Context",
-    "text": "Context\nA wave glider is a surface drone that moves without fuel. It consists of a float on the surface, connected by a tether to a submerged glider fitted with pivoting wings. As the swell lifts and lowers the float, the glider’s wings turn this vertical motion into horizontal thrust. This lets it stay at sea for months on oceanographic, environmental or surveillance missions.\nResearch question: how can the float achieve optimal hydrodynamic motion without any external energy input, given many constraining parameters (component mass, float dimensions, tether length)?",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#objectives",
-    "href": "works/project2.html#objectives",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Objectives",
-    "text": "Objectives\n\nMeasure the prototype’s maximum speed under different wave conditions.\nFind the tether length that maximises speed.\nNumerically estimate the optimal glider-to-float mass ratio and the best angle of attack for the wings.",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#experiments",
-    "href": "works/project2.html#experiments",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Experiments",
-    "text": "Experiments\nI built two prototypes. The first, tested in a bathtub with a crank-driven wave maker, validated the principle. The second (43 g glider, 153.5 g float) was tested in a wave tank with a motorised wave generator and foam to damp reflected waves.\nThe motion was filmed and analysed frame by frame with Tracker: for each run, I fitted the wave measured on the float with a sine function and computed the prototype’s average speed. I then compared three tether lengths (3.5 cm, 4.7 cm and 5.2 cm).",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#modelling",
-    "href": "works/project2.html#modelling",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Modelling",
-    "text": "Modelling\n\nForces: lift and drag on the wings, weight and buoyancy, drag on the float.\nKane’s equations: this method handles each body separately without bringing in constraint forces, which simplifies the derivation for a two-body system linked by a tether. It yields two coupled differential equations, on the tether angle and on the float’s horizontal speed.\nNumerical solving: a 4th-order Runge-Kutta scheme written in Python, giving the float’s speed over time (simulated average speed of about 0.08 m/s).",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#results",
-    "href": "works/project2.html#results",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Results",
-    "text": "Results\n\nMaximum speed reached for a wave height of about 2 cm.\nOptimal tether length of about 5.2 cm for prototype no. 2.\nOptimal mass ratio around 1.5 and optimal wing angle of attack between 20° and 30°.\n\nLimitations and next steps. The model assumes the float follows the swell perfectly, a constant tether angle and planar motion. Possible improvements are an on-board sensor to measure the motion directly and an adjustable tether length.",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project2.html#presentation-slides",
-    "href": "works/project2.html#presentation-slides",
-    "title": "Research project: dynamic modelling of a wave glider",
-    "section": "Presentation slides",
-    "text": "Presentation slides\nUse the arrows to browse (slides in French). More background in the wave glider overview.\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n    \n    Previous\n  \n  \n    \n    Next",
-    "crumbs": [
-      "Home",
-      "Wave glider research project",
-      "Project overview"
-    ]
-  },
-  {
-    "objectID": "works/project4.html",
-    "href": "works/project4.html",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "",
-    "text": "Context\nFPGA lab project, ENSEA, 2026–2027\n\n\nTeam\n2 students\n\n\nHardware\nDE10-Nano board (Intel Cyclone V SoC FPGA 5CSEBA6U23I7), mezzanine board with 2 rotary encoders and 10 LEDs\n\n\nTools\nVHDL, Quartus Prime, NVC and Surfer (simulation), VLC with an HDMI-to-USB capture adapter\n\n\nResult\nComplete Etch A Sketch: drawing at 720×480 over HDMI, persistent strokes, clear button"
-  },
-  {
-    "objectID": "works/project4.html#at-a-glance",
-    "href": "works/project4.html#at-a-glance",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "",
-    "text": "Context\nFPGA lab project, ENSEA, 2026–2027\n\n\nTeam\n2 students\n\n\nHardware\nDE10-Nano board (Intel Cyclone V SoC FPGA 5CSEBA6U23I7), mezzanine board with 2 rotary encoders and 10 LEDs\n\n\nTools\nVHDL, Quartus Prime, NVC and Surfer (simulation), VLC with an HDMI-to-USB capture adapter\n\n\nResult\nComplete Etch A Sketch: drawing at 720×480 over HDMI, persistent strokes, clear button"
-  },
-  {
-    "objectID": "works/project4.html#goal",
-    "href": "works/project4.html#goal",
-    "title": "Etch A Sketch on FPGA (VHDL)",
+    "objectID": "works/project1.html#goal",
+    "href": "works/project1.html#goal",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
     "section": "Goal",
-    "text": "Goal\nBuild a digital version of the Etch A Sketch: two rotary knobs move a pen that draws on a screen. Here the knobs are two rotary encoders and the drawing is shown on the board’s HDMI output.\nThe project was built block by block, each time following the same method: schematic, VHDL, simulation, then test on the board."
+    "text": "Goal\nPC_BOT is a small wheeled robot designed to map a room. The idea is to place several of them along the walls: each one moves on its own around obstacles, shares its position with the others over radio and continuously sends what it measures to a base station, namely the distance to obstacles, its orientation, speed and acceleration. From this data, the station builds a 2D map of the room.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
   },
   {
-    "objectID": "works/project4.html#architecture",
-    "href": "works/project4.html#architecture",
-    "title": "Etch A Sketch on FPGA (VHDL)",
+    "objectID": "works/project1.html#requirements",
+    "href": "works/project1.html#requirements",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "section": "Requirements",
+    "text": "Requirements\n\n\n\n\n\n\n\nFunction\nChosen solution\n\n\n\n\nAutonomous motion\n2 DC gear motors driven by PWM through a DRV8411A driver\n\n\nObstacle sensing\nVL53L0X time-of-flight sensor (I2C)\n\n\nOrientation and motion\nLSM6DSOX inertial measurement unit (I2C)\n\n\nCommunication\nnRF24L01+ 2.4 GHz radio module (SPI)\n\n\nPower\n18650 Li-ion battery (3400 mAh), BQ25896 charger over USB-C, 3.3 V regulator\n\n\nMain controller\nSTM32G431KBT6 microcontroller",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project1.html#hardware-architecture",
+    "href": "works/project1.html#hardware-architecture",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "section": "Hardware architecture",
+    "text": "Hardware architecture\n\n\n\n\n\ngraph LR\n    MCU[STM32G431KBT6]\n\n    subgraph BUS_I2C [I2C bus]\n        TOF[VL53L0X ToF sensor]\n        IMU[LSM6DSOX IMU]\n        BQ[BQ25896 charger]\n    end\n\n    subgraph BUS_SPI [SPI bus]\n        NRF[nRF24L01+ module]\n    end\n\n    subgraph POWER [Power]\n        BAT[18650 battery]\n        USB[USB-C port]\n    end\n\n    subgraph MOTORS [Motors]\n        DRV[DRV8411A driver]\n        M1[DC motors]\n    end\n\n    MCU -- \"SDA / SCL\" --- BUS_I2C\n    MCU -- \"MOSI / MISO / SCK\" --- BUS_SPI\n    MCU -- \"PWM\" --- DRV\n    DRV --- M1\n\n    USB -- \"Charge\" --- BQ\n    BAT -- \"Energy\" --- BQ\n    BQ -- \"VCC\" --- MCU\n\n    NRF -. \"2.4 GHz radio\" .-&gt; Station[Base station]\n\n\n\n\n\n\nThe sensors (ToF, IMU) and the charger share an I2C bus with 4.7 kΩ pull-up resistors. The radio module sits on an SPI bus instead, which is faster and full-duplex, a good fit for streaming data. The STM32 is programmed and debugged through an ST-LINK (SWD) connector.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project1.html#what-i-did",
+    "href": "works/project1.html#what-i-did",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "section": "What I did",
+    "text": "What I did\nI was in charge of the board design in KiCad, from schematic to layout. It is a 4-layer SMD board that brings together the microcontroller, the Li-ion charging chain (the BQ25896, its 1 µH inductor and the USB-C connector), the 3.3 V regulation, the motor driver, the sensor and radio connectors, and the status LEDs and buttons. Every component was chosen with its datasheet at hand.\nSince the final board had not been made yet, I validated the sensors one at a time on an STM32 development board, in C with STM32CubeIDE. The ToF sensor reads distances over I2C and detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light. For the radio, two STM32 boards, each fitted with an nRF24L01+, exchange messages and the received frames show up in PuTTY.\nOnce the board arrived, we soldered the SMD components and tested each sensor separately on the final board.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project1.html#chassis-and-motors",
+    "href": "works/project1.html#chassis-and-motors",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "section": "Chassis and motors",
+    "text": "Chassis and motors\nThe board screws onto a two-wheel-drive chassis through 4 M3 holes. Before building anything, we modelled the whole assembly in Onshape to make sure everything fit.\n\n\n\n\n\n\n\nChassis\nTwo-wheel-drive plate (open “Arduino 2WD robot chassis” model)\n\n\nMotors\n2 N20 DC gear motors\n\n\nWheels\n40 mm wheels for the N20 shaft\n\n\nBattery\nSamsung INR18650-35E 18650 Li-ion cell\n\n\n\n🔗 3D model on Onshape",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project1.html#explore-the-project",
+    "href": "works/project1.html#explore-the-project",
+    "title": "PC_BOT: autonomous mobile robot with wireless telemetry",
+    "section": "Explore the project",
+    "text": "Explore the project\nThe rest of the project is covered in the sidebar tabs. Electronics and PCB walks through the four schematic sheets, the layer stack-up and renders of the board. Firmware covers how the ToF sensor, the radio link and the IMU were validated. Finally, Results and takeaways looks at where the project stands, what I learned and what comes next.\n\n  \n     Back to projects\n  \n  \n    Electronics and PCB",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project3.html#at-a-glance",
+    "href": "works/project3.html#at-a-glance",
+    "title": "Dungeon Explorer: 2D adventure game in Java",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\nContext\nObject-oriented programming project, ENSEA, 2025–2026\n\n\nLanguage\nJava (Swing, AWT)\n\n\nSize\nAbout 1,000 lines across some twenty classes"
+  },
+  {
+    "objectID": "works/project3.html#the-game",
+    "href": "works/project3.html#the-game",
+    "title": "Dungeon Explorer: 2D adventure game in Java",
+    "section": "The game",
+    "text": "The game\nThe player controls a hero in a top-down dungeon. The goal is to reach the exit portal while avoiding enemies and traps, some of which move.\nLevels are described in plain text files: each character in a level.txt file maps to a tile, whether a wall, a rock, a trap or the portal, so a new level can be created without touching the code. The hero has an animated heart bar that loses a life on every contact with an enemy or a trap. Holding Shift makes them run, which drains a stamina bar that refills as soon as they slow down. A title screen, a game-over screen and a victory screen with a “Play again” button frame the game, handled by a CardLayout, and both the hero and the enemies are animated from sprite sheets."
+  },
+  {
+    "objectID": "works/project3.html#architecture",
+    "href": "works/project3.html#architecture",
+    "title": "Dungeon Explorer: 2D adventure game in Java",
     "section": "Architecture",
-    "text": "Architecture\n\n\n\n\n\nflowchart LR\n    ENC_G[Left encoder] --&gt; DEC_X[Decoder X]\n    ENC_D[Right encoder] --&gt; DEC_Y[Decoder Y]\n    DEC_X -- \"pen x\" --&gt; A[Port A&lt;br/&gt;write]\n    DEC_Y -- \"pen y\" --&gt; A\n    BTN[Left button] --&gt; CLR[Clear logic]\n    CLR --&gt; A\n    A --&gt; RAM[(Dual-port memory&lt;br/&gt;720 × 480)]\n    CTRL[HDMI controller] -- \"pixel address\" --&gt; B[Port B&lt;br/&gt;read]\n    B --&gt; RAM\n    RAM -- \"colour\" --&gt; ADV[ADV7513 HDMI chip]\n    CTRL -- \"HS / VS / DE\" --&gt; ADV\n    ADV --&gt; SCREEN([Screen])"
+    "text": "Architecture\nThe game runs on three independent engines, each ticked every 50 ms by its own Swing Timer. RenderEngine draws every displayable object. PhysicEngine handles movement and collisions, telling a SolidSprite, which blocks the way, from a plain Sprite, which can be walked through. Finally, GameEngine reads the keyboard and tracks the state of the game until victory or defeat.\n\n\n\n\n\nclassDiagram\n    class Engine {\n        &lt;&lt;interface&gt;&gt;\n    }\n    class Displayable {\n        &lt;&lt;interface&gt;&gt;\n    }\n\n    class GameEngine\n    class PhysicEngine\n    class RenderEngine\n\n    Engine &lt;|.. GameEngine\n    Engine &lt;|.. PhysicEngine\n    Engine &lt;|.. RenderEngine\n\n    class Sprite\n    class SolidSprite\n    class PortalSprite\n    class TrapSprite\n    class DynamicSprite\n    class EnemySprite\n    class MovingTrapSprite\n\n    Displayable &lt;|.. Sprite\n\n    Sprite &lt;|-- SolidSprite\n    Sprite &lt;|-- PortalSprite\n    Sprite &lt;|-- TrapSprite\n\n    SolidSprite &lt;|-- DynamicSprite\n    DynamicSprite &lt;|-- EnemySprite\n    EnemySprite &lt;|-- MovingTrapSprite\n\n    class Playground\n    class Main"
   },
   {
-    "objectID": "works/project4.html#rotary-encoders",
-    "href": "works/project4.html#rotary-encoders",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "1. Rotary encoders",
-    "text": "1. Rotary encoders\nA rotary encoder outputs two signals, A and B, shifted by a quarter period: the order in which they change gives the direction of rotation. The decoder detects edges on A and B and increments or decrements a counter of configurable width.\n\nSynchronisation: A and B are not synchronised to the FPGA clock, so they go through two flip-flops before any edge detection, to avoid metastability.\nDebouncing: on the board, a single notch sometimes moved the counter by several steps. The mechanical contacts bounce for a few milliseconds, and at 50 MHz each bounce looks like a real edge. A G_TICK_DIV generic subsamples A and B every 1 ms, which removes the bounce without missing any notch.\nValidation: the counter is first wired to the 10 LEDs to read its value in binary on the board.\n\n\n\n\nEdge detection and counter increment logic\n\n\n\n\n\nEncoder simulation, clockwise then counter-clockwise rotation (Surfer)"
+    "objectID": "works/project3.html#object-oriented-concepts-applied",
+    "href": "works/project3.html#object-oriented-concepts-applied",
+    "title": "Dungeon Explorer: 2D adventure game in Java",
+    "section": "Object-oriented concepts applied",
+    "text": "Object-oriented concepts applied\nThis project had me working with the core ideas of object-oriented programming. Two interfaces structure the code: Displayable requires a draw method and Engine an update method, so the engines can loop over lists of objects without knowing their exact type. Inheritance builds the sprites layer by layer: Sprite holds a position and an image, SolidSprite adds a hitbox, DynamicSprite adds movement, and EnemySprite then MovingTrapSprite specialise that movement. Thanks to polymorphism, each sprite type overrides its own drawing, for example to animate its sprite sheet. And since rendering, physics and game logic are kept apart, each one can change without touching the others.\n\n  Back to projects"
   },
   {
-    "objectID": "works/project4.html#hdmi-controller",
-    "href": "works/project4.html#hdmi-controller",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "2. HDMI controller",
-    "text": "2. HDMI controller\nThe controller produces no colour: it scans the screen pixel by pixel and reports at each clock cycle where it is. It relies on two counters, a horizontal one (858 cycles per line) and a vertical one (525 lines per frame). The scanned area is larger than the 720×480 image: the invisible blanking areas are part of the standard and let the screen recognise the 480p mode.\nA frame is 858 × 525 = 450,450 cycles, i.e. 16.7 ms at 27 MHz: 60 frames per second.\n\n\n\nHorizontal sync: o_hdmi_hs pulse and r_h_active visible area over two lines\n\n\n\n\n\nZoom on the start of the visible area: the x coordinate starts at 0, with its one-cycle delay compensated\n\n\nThe frame memory is stored row by row: the address of pixel (x, y) is x + y × 720, from 0 to 345,599.\n\n\n\nGeneration of o_pixel_en and o_pixel_address over a full frame\n\n\nTo test the controller on the board, its counters are wired straight to the colours: red follows x and green follows y. On 8 bits the value wraps every 256 pixels, hence the tiles.\n\n\n\nGradient displayed in VLC from the board’s HDMI output"
+    "objectID": "works/project5.html",
+    "href": "works/project5.html",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "",
+    "text": "Note\n\n\n\nWork in progress. This page covers the scope and the first steps; it will be updated as the project moves forward.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
   },
   {
-    "objectID": "works/project4.html#moving-a-pixel",
-    "href": "works/project4.html#moving-a-pixel",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "3. Moving a pixel",
-    "text": "3. Moving a pixel\nA single white pixel is displayed at the encoders’ position. A register had to be added so that the colour arrives in the same cycle as the Data Enable signal, and the encoders were moved to the 27 MHz pixel clock so that the whole design runs on a single clock."
+    "objectID": "works/project5.html#at-a-glance",
+    "href": "works/project5.html#at-a-glance",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\n\n\n\n\nContext\nSecond-year multidisciplinary project, ENSEA, 2026–2027\n\n\nTeam\n6 students, supervised by a faculty advisor\n\n\nMy role\nBoard schematics, design of the prototype A daughterboard, validation of the IMU and the Wi-Fi module\n\n\nSensors\nST VL53L9CX multizone LiDAR, ST LSM6DSV16X IMU\n\n\nTools\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
   },
   {
-    "objectID": "works/project4.html#persistent-drawing",
-    "href": "works/project4.html#persistent-drawing",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "4. Persistent drawing",
-    "text": "4. Persistent drawing\nFor the pen to leave a trail, the image is stored in a dual-port memory with one cell per pixel:\n\nport A writes white at the cursor position;\nport B reads, in parallel, the cell of the pixel being scanned and directly gives the colour sent to the screen.\n\nAt 24 bits per pixel (about 8.3 Mbit), the image would not fit in the FPGA’s memory blocks (about 5.5 Mbit), so each cell uses 8 bits. The memory’s one-cycle read latency replaces the register of the previous step and keeps the image aligned.\n\n\n\nLUT view of the design in Quartus: 219 ALUTs used for logic"
+    "objectID": "works/project5.html#goal",
+    "href": "works/project5.html#goal",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "Goal",
+    "text": "Goal\nWe are designing a portable, self-contained 3D and 2D scanner that can measure a room and display its geometry in real time. The scenario we have in mind is an architecture firm or a real estate agency that wants to survey a room in a few minutes, then get a 2D floor plan and a 3D model out of it.\nThe project covers the whole chain. On the electronics side, we need a custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up. The C firmware configures the sensors, acquires depth data in real time and manages communication. An AI part has to recognise the elements of the room, such as walls, doors, windows or obstacles, either on the device itself or on the computer. An application receives the data over USB, Bluetooth or Wi-Fi and displays the 2D floor plan and the 3D point cloud. Finally, an ergonomic enclosure is designed in CAD and 3D-printed.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
   },
   {
-    "objectID": "works/project4.html#clearing-the-screen",
-    "href": "works/project4.html#clearing-the-screen",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "5. Clearing the screen",
-    "text": "5. Clearing the screen\nPressing the left encoder’s button clears the screen. Since port B is reserved for display, clearing goes through port A, which then has two masters: the encoders in normal operation, and a counter that sweeps every address during clearing. A s_clearing signal selects between them by switching the address, data and write-enable together.\nClearing takes 345,600 / 27 MHz ≈ 12.8 ms, less than one frame, so it looks instantaneous. The pen stays where it is and drawing can resume immediately."
+    "objectID": "works/project5.html#constraints",
+    "href": "works/project5.html#constraints",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "Constraints",
+    "text": "Constraints\nThe specification requires STMicroelectronics components only and a budget of about €150 for the whole project. The device runs on battery, which calls for a power-efficient design, and since it is held in the hand, it has to stay light and easy to use.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
   },
   {
-    "objectID": "works/project4.html#takeaways",
-    "href": "works/project4.html#takeaways",
-    "title": "Etch A Sketch on FPGA (VHDL)",
-    "section": "Takeaways",
-    "text": "Takeaways\n\nAny signal coming from outside must go through flip-flops before being used.\nA signal assigned in a process changes on the next clock edge, which explains the one-cycle offsets that must be compensated.\nA passing simulation does not guarantee real-world behaviour: encoder bounce only showed up on the actual board.\n\n\n  Back to projects"
+    "objectID": "works/project5.html#chosen-architecture",
+    "href": "works/project5.html#chosen-architecture",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "Chosen architecture",
+    "text": "Chosen architecture\nThe first prototype is built on ST’s STM32N6570-DK kit, which provides the computing power (an STM32N6 with an AI accelerator), a camera and a display. We are designing a daughterboard that plugs in underneath and carries the sensors and the Wi-Fi.\n\n\n\n\n\ngraph LR\n    subgraph CF [Daughterboard]\n        LIDAR[VL53L9CX LiDAR]\n        IMU[LSM6DSV16X IMU]\n        WIFI[ST67W611M1 Wi-Fi module]\n    end\n    subgraph DK [STM32N6570-DK kit]\n        N6[STM32N6 + NPU]\n        CAM[IMX335 camera]\n        LCD[5-inch display]\n    end\n    LIDAR -- \"I3C\" --&gt; N6\n    IMU -- \"I2C\" --&gt; N6\n    N6 -- \"SPI\" --&gt; WIFI\n    CAM -- \"MIPI CSI-2\" --&gt; N6\n    N6 --&gt; LCD\n    WIFI -. \"Wi-Fi\" .-&gt; PC[PC: 3D model]\n\n\n\n\n\n\nProcessing is shared between the two devices. On the kit, the AI detects objects in the camera image and matches them with the depth measured by the LiDAR and the orientation given by the IMU, while the display shows the result live during the scan. The PC then receives this data over Wi-Fi and assembles the full 3D model of the room, a step too heavy for a microcontroller.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project5.html#approach",
+    "href": "works/project5.html#approach",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "Approach",
+    "text": "Approach\nThe team works in agile sprints and keeps a lab notebook recording decisions, their justifications and the analysis of failures. To limit risk, we are aiming first for a minimum viable product, 2D mapping and raw transmission of the LiDAR data, before tackling AI and 3D rendering. Each module is validated on a development board before it joins a PCB.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/project5.html#explore-the-project",
+    "href": "works/project5.html#explore-the-project",
+    "title": "Handheld 3D LiDAR scanner (in progress)",
+    "section": "Explore the project",
+    "text": "Explore the project\nThe details are in the sidebar tabs. Prototypes and daughterboard tells how the architecture evolved and how the daughterboard was designed, from schematic to layout. Module tests covers the validation of the IMU and the Wi-Fi module, with a demo that simulates the scanner. Progress sums up the milestones reached and what comes next, and References gathers links to the kit, test boards and components used.\n📁 Project GitHub repository\n\n  \n     Back to projects\n  \n  \n    Prototypes and daughterboard",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html",
+    "href": "works/pcbot/firmware.html",
+    "title": "PC_BOT: firmware",
+    "section": "",
+    "text": "When we started development, the final board had not been made yet. So we validated each peripheral on its own, on a Nucleo-L476RG development board (STM32L476) programmed with STM32CubeIDE and ST’s HAL library. Results show up in a serial terminal (PuTTY), thanks to printf being redirected to UART2, which the Nucleo’s USB cable connects to the PC.\n\n\n\n\n\ngraph LR\n    A[\"Standalone test&lt;br/&gt;on the Nucleo\"] --&gt; B[\"Result checked&lt;br/&gt;in PuTTY\"] --&gt; C[\"Port to the&lt;br/&gt;final board (STM32G431)\"]\n\n\n\n\n\n\nThe point of this approach is to keep problems apart. If a sensor that worked on the Nucleo stops responding on the final board, the hardware is the suspect (a solder joint, a trace), not the code.\n\n\n\nTest board\nNucleo-L476RG (STM32L476RG)\n\n\nEnvironment\nSTM32CubeIDE, STM32CubeMX, HAL, C\n\n\nDebugging\nST-LINK, printf over UART2 at 115,200 baud, PuTTY",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html#the-approach-one-peripheral-at-a-time",
+    "href": "works/pcbot/firmware.html#the-approach-one-peripheral-at-a-time",
+    "title": "PC_BOT: firmware",
+    "section": "",
+    "text": "When we started development, the final board had not been made yet. So we validated each peripheral on its own, on a Nucleo-L476RG development board (STM32L476) programmed with STM32CubeIDE and ST’s HAL library. Results show up in a serial terminal (PuTTY), thanks to printf being redirected to UART2, which the Nucleo’s USB cable connects to the PC.\n\n\n\n\n\ngraph LR\n    A[\"Standalone test&lt;br/&gt;on the Nucleo\"] --&gt; B[\"Result checked&lt;br/&gt;in PuTTY\"] --&gt; C[\"Port to the&lt;br/&gt;final board (STM32G431)\"]\n\n\n\n\n\n\nThe point of this approach is to keep problems apart. If a sensor that worked on the Nucleo stops responding on the final board, the hardware is the suspect (a solder joint, a trace), not the code.\n\n\n\nTest board\nNucleo-L476RG (STM32L476RG)\n\n\nEnvironment\nSTM32CubeIDE, STM32CubeMX, HAL, C\n\n\nDebugging\nST-LINK, printf over UART2 at 115,200 baud, PuTTY",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html#tof-distance-sensor-vl53l0x",
+    "href": "works/pcbot/firmware.html#tof-distance-sensor-vl53l0x",
+    "title": "PC_BOT: firmware",
+    "section": "ToF distance sensor (VL53L0X)",
+    "text": "ToF distance sensor (VL53L0X)\nThe VL53L0X measures distance by timing the round trip of an infrared laser pulse. It talks over I2C at address 0x52, here on the Nucleo’s I2C1 (PB8 for SCL, PB9 for SDA).\nIn a first version, I wrote the initialisation by hand, register by register, using the values found in the documentation. The program did check the sensor’s ID (0xEE), but the full sequence, calibration included, is long and easy to get wrong.\nSo I ended up integrating the VL53L0X API provided by ST, which takes care of calibration. The initialisation follows the manufacturer’s steps and each one prints its error code, so a failing step shows up immediately.\ndev.I2cDevAddr = 0x52;\ndev.I2cHandle  = &hi2c1;\n\nVL53L0X_DataInit(&dev);                                // internal data\nVL53L0X_StaticInit(&dev);                              // basic config\nVL53L0X_PerformRefCalibration(&dev, &vhv, &phase);     // calibration\nVL53L0X_PerformRefSpadManagement(&dev, &spads, &type); // SPAD selection\nVL53L0X_SetDeviceMode(&dev, VL53L0X_DEVICEMODE_SINGLE_RANGING);\n\nwhile (1) {\n    VL53L0X_PerformSingleRangingMeasurement(&dev, &measure);\n    if (measure.RangeStatus == 0)                      // valid reading\n        printf(\"Distance: %d mm\\r\\n\", measure.RangeMilliMeter);\n    HAL_Delay(100);                                    // 10 readings/s\n}\nThe sensor then detects obstacles from about 3 cm to just under one metre, at 10 readings per second. Its range depends heavily on ambient light and becomes much longer in the dark.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html#radio-link-nrf24l01",
+    "href": "works/pcbot/firmware.html#radio-link-nrf24l01",
+    "title": "PC_BOT: firmware",
+    "section": "Radio link (nRF24L01+)",
+    "text": "Radio link (nRF24L01+)\nThe nRF24L01+ is a 2.4 GHz transceiver controlled over SPI. To test it, we fitted two Nucleo boards with one module each: pressing the button on the first one turns the LED on the second one on or off, remotely.\nBefore dealing with the radio, each board checks the SPI link: at start-up, it reads back a register of the module (SETUP_RETR) and prints its value. Reading back 0x1A, the value written during initialisation, means the wiring is fine; otherwise there is no point looking further.\nBoth boards share the same configuration.\n\n\n\n\n\n\n\nParameter\nValue\n\n\n\n\nChannel\n76, i.e. 2476 MHz (above the most used Wi-Fi channels)\n\n\nData rate and power\n1 Mbit/s, 0 dBm\n\n\nAddress\n5 bytes, identical on the transmitter and the receiver\n\n\nReliability\nAuto-acknowledgement, up to 10 retries 500 µs apart, 2-byte CRC\n\n\nPins\nSPI1, CE on PA10, CSN on PB10\n\n\n\n\n\n\n\n\nsequenceDiagram\n    participant U as User\n    participant E as Transmitting Nucleo\n    participant R as Receiving Nucleo\n    U-&gt;&gt;E: button press\n    E-&gt;&gt;R: command 0x01 (on)\n    R--&gt;&gt;E: acknowledgement\n    R-&gt;&gt;R: LED on\n    E-&gt;&gt;U: \"Success\" in PuTTY\n    U-&gt;&gt;E: new press\n    E-&gt;&gt;R: command 0x02 (off)\n    R--&gt;&gt;E: acknowledgement\n    R-&gt;&gt;R: LED off\n\n\n\n\n\n\nAfter each transmission, the transmitter polls the module’s status register to find out whether the message got through. The TX_DS bit means the receiver confirmed reception, the MAX_RT bit that it did not answer despite all the retries. The transmitter then prints “Success” or “Failure” in the terminal, which also makes it easy to test the range of the link.\nIn practice, commands go through reliably from one board to the other and the acknowledgement makes it all the way back to the transmitter.\n🎬 Videos of the radio test on the project’s GitHub page",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html#inertial-measurement-unit-lsm6dsox",
+    "href": "works/pcbot/firmware.html#inertial-measurement-unit-lsm6dsox",
+    "title": "PC_BOT: firmware",
+    "section": "Inertial measurement unit (LSM6DSOX)",
+    "text": "Inertial measurement unit (LSM6DSOX)\nFor the IMU, a test program is ready for the day it gets integrated. It first checks that the sensor answers on the I2C bus and that its WHO_AM_I ID register reads 0x6C, then configures it at 104 Hz, with a full scale of ±2 g for the accelerometer and ±250 °/s for the gyroscope. It then continuously prints acceleration in mg, angular rate and temperature. Lying flat on a table, the sensor should read about +1000 mg on the Z axis, which is gravity.\nThe driver is split like the VL53L0X API, into a portable layer and a microcontroller adaptation layer. Moving from the test board to the STM32G431 will only require changing the second one.",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/pcbot/firmware.html#navigation-logic",
+    "href": "works/pcbot/firmware.html#navigation-logic",
+    "title": "PC_BOT: firmware",
+    "section": "Navigation logic",
+    "text": "Navigation logic\nThe motor control module plans a first autonomous behaviour, deliberately simple and based entirely on the ToF sensor.\n\n\n\n\n\nstateDiagram-v2\n    [*] --&gt; Forward\n    Forward --&gt; Stop : obstacle closer than 30 cm\n    Stop --&gt; Turn : 200 ms\n    Turn --&gt; Forward : 90° turn to the right\n\n\n\n\n\n\nThe motors are driven by PWM from an STM32 timer. The turn duration still has to be calibrated on the robot, since it depends on wheel diameter, wheel spacing and the chosen speed.\n📁 Source code of the tests on GitHub\n\n  \n     Electronics and PCB\n  \n  \n    Results and takeaways",
+    "crumbs": [
+      "Home",
+      "PC_BOT: mobile robot",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/progress.html",
+    "href": "works/scanner3d/progress.html",
+    "title": "3D scanner: progress",
+    "section": "",
+    "text": "Date\nMilestone\n\n\n\n\nSeptember 2026\nProject kick-off, study of the VL53L9CX LiDAR and creation of the KiCad project\n\n\nOctober\nFirst expansion board schematic for the kit (LiDAR and IMU); I3C chosen for the LiDAR\n\n\n20 October\nStudy of a standalone board (STM32H563, 100% ST parts), set aside in favour of prototype C\n\n\n3 November\nPrototype A chosen; daughterboard schematic, electrical rules check with no errors\n\n\n8 November\nReview of every part against its datasheet, I3C translator replaced\n\n\n10 November\nDaughterboard routed; project schedule and risk register\n\n\nMid-November\nIMU validated on a Nucleo\n\n\n24 November\nWi-Fi module validated on the kit; scanner demo ran for 5.5 minutes without errors",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Progress"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/progress.html#milestones-reached",
+    "href": "works/scanner3d/progress.html#milestones-reached",
+    "title": "3D scanner: progress",
+    "section": "",
+    "text": "Date\nMilestone\n\n\n\n\nSeptember 2026\nProject kick-off, study of the VL53L9CX LiDAR and creation of the KiCad project\n\n\nOctober\nFirst expansion board schematic for the kit (LiDAR and IMU); I3C chosen for the LiDAR\n\n\n20 October\nStudy of a standalone board (STM32H563, 100% ST parts), set aside in favour of prototype C\n\n\n3 November\nPrototype A chosen; daughterboard schematic, electrical rules check with no errors\n\n\n8 November\nReview of every part against its datasheet, I3C translator replaced\n\n\n10 November\nDaughterboard routed; project schedule and risk register\n\n\nMid-November\nIMU validated on a Nucleo\n\n\n24 November\nWi-Fi module validated on the kit; scanner demo ran for 5.5 minutes without errors",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Progress"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/progress.html#whats-next",
+    "href": "works/scanner3d/progress.html#whats-next",
+    "title": "3D scanner: progress",
+    "section": "What’s next?",
+    "text": "What’s next?\nThe next step is to manufacture the daughterboard: prepare the fabrication files, order the specific parts and assemble it. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, whose real readings over I3C will have to be validated and compared with the simulator.\nThen comes the most interesting part: fusing the LiDAR depth, the IMU orientation and the camera image, adding an AI on the STM32N6 accelerator that can recognise walls, doors and obstacles, and finally rebuilding the room on the PC by assembling the point clouds sent over Wi-Fi.\nOn the Wi-Fi side, the latest version of the demo still has to be tested on battery, and automatic PC discovery would remove the need to hard-code its address in the firmware.",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Progress"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/progress.html#what-i-have-learned-so-far",
+    "href": "works/scanner3d/progress.html#what-i-have-learned-so-far",
+    "title": "3D scanner: progress",
+    "section": "What I have learned so far",
+    "text": "What I have learned so far\nThe parts review taught me to read the datasheet before routing. It revealed a translator incompatible with the kit’s voltages and a decoupling capacitor on the wrong rail, two mistakes that would have made a manufactured board unusable.\nThe Wi-Fi drop-outs reminded me why it pays to change one parameter at a time. There were many possible causes, from throughput to the display, task priority, memory or transfer size. By testing them one by one and logging every run, I could rule out the false leads and isolate the two real causes.\nFinally, with six people, anyone must be able to pick up someone else’s work. That is why I wrote test guides, a detailed report of the Wi-Fi session and BOMs that explain the role of each part: the design choices stay clear, even to someone who was not there.\n📁 Project GitHub repository\n\n  \n     Module tests\n  \n  \n    References",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "Progress"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html",
+    "href": "works/scanner3d/references.html",
+    "title": "3D scanner: references",
+    "section": "",
+    "text": "Reference\nRole in the project\nLink\n\n\n\n\nSTM32N6570-DK\nST Discovery kit built around the STM32N657X0 (Cortex-M55 with the Neural-ART AI accelerator), with display, camera and Arduino connectors. The base of prototype A.\nst.com\n\n\nSTM32N657X0\nThe kit’s microcontroller: computing, on-device AI, display\nst.com\n\n\nB-CAMS-IMX\nThe kit’s camera module (5 Mpx Sony IMX335 sensor, MIPI CSI-2 link), mounted next to the LiDAR on the daughterboard\nst.com",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html#prototype-a-development-kit",
+    "href": "works/scanner3d/references.html#prototype-a-development-kit",
+    "title": "3D scanner: references",
+    "section": "",
+    "text": "Reference\nRole in the project\nLink\n\n\n\n\nSTM32N6570-DK\nST Discovery kit built around the STM32N657X0 (Cortex-M55 with the Neural-ART AI accelerator), with display, camera and Arduino connectors. The base of prototype A.\nst.com\n\n\nSTM32N657X0\nThe kit’s microcontroller: computing, on-device AI, display\nst.com\n\n\nB-CAMS-IMX\nThe kit’s camera module (5 Mpx Sony IMX335 sensor, MIPI CSI-2 link), mounted next to the LiDAR on the daughterboard\nst.com",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html#test-boards",
+    "href": "works/scanner3d/references.html#test-boards",
+    "title": "3D scanner: references",
+    "section": "Test boards",
+    "text": "Test boards\n\n\n\nReference\nUsed for\nLink\n\n\n\n\nX-NUCLEO-67W61M1\nWi-Fi 6 and Bluetooth LE expansion board with the ST67W611M1 module, plugged into the kit for the Wi-Fi test\nst.com\n\n\nSTEVAL-MKI227KA\nDIL24 adapter board carrying an LSM6DSV16X, for the IMU test\nst.com\n\n\nNUCLEO-F410RB\nNucleo-64 board (STM32F410RB) used as the host for the IMU test\nst.com",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html#daughterboard-components",
+    "href": "works/scanner3d/references.html#daughterboard-components",
+    "title": "3D scanner: references",
+    "section": "Daughterboard components",
+    "text": "Daughterboard components\n\n\n\nComponent\nOrder code\nFunction\nLink\n\n\n\n\nVL53L9CX\nVL53L9CXV0VE/1\nDirect time-of-flight 3D LiDAR, up to 54 × 42 zones\nst.com\n\n\nLSM6DSV16X\nLSM6DSV16XTR\n6-axis IMU (accelerometer and gyroscope), LGA-14 package\nst.com\n\n\nST67W611M1\nST67W611M1A6B\nWi-Fi 6 and Bluetooth LE module with built-in antenna, driven over SPI\nst.com\n\n\nLD39150\nLD39150DT33-R\n3.3 V, 1.5 A LDO regulator, DPAK package\nst.com\n\n\nLDK130\nLDK130M18R, LDK130M12R\n1.8 V and 1.2 V LDO regulators, 300 mA\nst.com\n\n\nTCA39306\nTCA39306DCUR\nI2C/I3C level translator, 3.3 V ↔︎ 1.8 V, up to 12.5 MHz\nti.com\n\n\nSN74LVC1T45\nSN74LVC1T45\n1-bit level shifter for XSHUT, SYNC_IN and INTR\nti.com",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html#prototype-c-microcontroller",
+    "href": "works/scanner3d/references.html#prototype-c-microcontroller",
+    "title": "3D scanner: references",
+    "section": "Prototype C microcontroller",
+    "text": "Prototype C microcontroller\n\n\n\nReference\nRole\nLink\n\n\n\n\nSTM32H7S3Z8\nCortex-M7 up to 600 MHz in an LQFP-144 package, the heart of the future standalone board\nst.com",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
+  },
+  {
+    "objectID": "works/scanner3d/references.html#software",
+    "href": "works/scanner3d/references.html#software",
+    "title": "3D scanner: references",
+    "section": "Software",
+    "text": "Software\n\n\n\nSoftware\nUsed for\nLink\n\n\n\n\nX-CUBE-ST67W61\nST’s software pack for the Wi-Fi module; its console example was the starting point for the test and the demo\nGitHub\n\n\nSTM32CubeMX / STM32CubeIDE\nPin and peripheral configuration, building and debugging\nst.com\n\n\nKiCad 10\nBoard schematics and layout\nkicad.org\n\n\n\n📁 Project GitHub repository\n\n  \n     Progress\n  \n  \n    Back to projects",
+    "crumbs": [
+      "Home",
+      "Handheld 3D scanner",
+      "References"
+    ]
   }
 ]

@@ -3,11 +3,31 @@ title: "Handheld 3D LiDAR scanner (in progress)"
 date: 2026-11-15
 description: "Second-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation app."
 image: "scan3d/scan3d.svg"
+sidebar: scan3d-sidebar
 categories: [STM32, C, LiDAR, PCB, Embedded systems]
 ---
 
 ::: {.callout-note}
 Work in progress. This page covers the scope and the first steps; it will be updated as the project moves forward.
+:::
+
+::: {.home-facts}
+::: {.fact}
+[54 × 42 zones]{.fact-value}\
+[LiDAR depth map, up to 8.8 m]{.fact-label}
+:::
+::: {.fact}
+[2 prototypes]{.fact-value}\
+[a daughterboard, then a standalone board]{.fact-label}
+:::
+::: {.fact}
+[8.3 Mbit/s]{.fact-value}\
+[measured over Wi-Fi, nearly 4× what is needed]{.fact-label}
+:::
+::: {.fact}
+[6 students]{.fact-value}\
+[Second year at ENSEA]{.fact-label}
+:::
 :::
 
 ## At a glance
@@ -16,46 +36,63 @@ Work in progress. This page covers the scope and the first steps; it will be upd
 |:--|:--|
 | **Context** | Second-year multidisciplinary project, ENSEA, 2026–2027 |
 | **Team** | 6 students, supervised by a faculty advisor |
+| **My role** | Board schematics, design of the prototype A daughterboard, validation of the IMU and the Wi-Fi module |
 | **Sensors** | ST **VL53L9CX** multizone LiDAR, ST **LSM6DSV16X** IMU |
-| **Tools** | STM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Git/GitHub |
+| **Tools** | STM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub |
 
 ## Goal
 
-Design a **portable, self-contained 3D/2D scanner** that measures a room and displays its geometry in real time. The fictional use case is an architecture firm or real estate agency that wants to survey a room quickly and generate a 2D floor plan and a 3D model.
+We are designing a **portable, self-contained 3D and 2D scanner** that can measure a room and display its geometry in real time. The scenario we have in mind is an architecture firm or a real estate agency that wants to survey a room in a few minutes, then get a 2D floor plan and a 3D model out of it.
 
-The project covers the whole chain:
-
-* **Electronics**: custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up.
-* **Embedded software**: C firmware to configure the sensors, acquire depth data in real time and manage communication.
-* **Artificial intelligence**: recognition of room elements (walls, doors, windows, obstacles), on the device or offloaded to the computer.
-* **Application**: data reception (USB, Bluetooth or Wi-Fi) and display of the 2D floor plan and 3D point cloud.
-* **Mechanics**: ergonomic enclosure designed in CAD and 3D-printed.
+The project covers the whole chain. On the electronics side, we need a custom PCB built around an STM32 microcontroller and the VL53L9CX LiDAR, from schematic capture to board bring-up. The C firmware configures the sensors, acquires depth data in real time and manages communication. An AI part has to recognise the elements of the room, such as walls, doors, windows or obstacles, either on the device itself or on the computer. An application receives the data over USB, Bluetooth or Wi-Fi and displays the 2D floor plan and the 3D point cloud. Finally, an ergonomic enclosure is designed in CAD and 3D-printed.
 
 ## Constraints
 
-* **STMicroelectronics** components only.
-* Budget of about **€150** for the whole project.
-* **Battery-powered**, with a low-power design.
-* Handheld device: lightweight and easy to use.
+The specification requires **STMicroelectronics** components only and a budget of about **€150** for the whole project. The device runs on **battery**, which calls for a power-efficient design, and since it is held in the hand, it has to stay light and easy to use.
+
+## Chosen architecture
+
+The first prototype is built on ST's **STM32N6570-DK** kit, which provides the computing power (an STM32N6 with an AI accelerator), a camera and a display. We are designing a **daughterboard** that plugs in underneath and carries the sensors and the Wi-Fi.
+
+```{mermaid}
+graph LR
+    subgraph CF [Daughterboard]
+        LIDAR[VL53L9CX LiDAR]
+        IMU[LSM6DSV16X IMU]
+        WIFI[ST67W611M1 Wi-Fi module]
+    end
+    subgraph DK [STM32N6570-DK kit]
+        N6[STM32N6 + NPU]
+        CAM[IMX335 camera]
+        LCD[5-inch display]
+    end
+    LIDAR -- "I3C" --> N6
+    IMU -- "I2C" --> N6
+    N6 -- "SPI" --> WIFI
+    CAM -- "MIPI CSI-2" --> N6
+    N6 --> LCD
+    WIFI -. "Wi-Fi" .-> PC[PC: 3D model]
+```
+
+Processing is shared between the two devices. On the kit, the AI detects objects in the camera image and matches them with the depth measured by the LiDAR and the orientation given by the IMU, while the display shows the result live during the scan. The PC then receives this data over Wi-Fi and assembles the full 3D model of the room, a step too heavy for a microcontroller.
 
 ## Approach
 
-The team works in **agile sprints** and keeps a lab notebook (decisions, justifications, failure analysis). To limit risk, the priority is a **minimum viable product**: 2D mapping and raw LiDAR data transmission first, then AI and 3D rendering. Each sensor is validated on a Nucleo development board before the PCB is manufactured.
+The team works in **agile sprints** and keeps a lab notebook recording decisions, their justifications and the analysis of failures. To limit risk, we are aiming first for a **minimum viable product**, 2D mapping and raw transmission of the LiDAR data, before tackling AI and 3D rendering. Each module is validated on a development board before it joins a PCB.
 
-## Progress
+## Explore the project
 
-**IMU validation.** I brought up the **STEVAL-MKI227KA** evaluation board (LSM6DSV16X) on a **NUCLEO-F410RB** over I2C:
-
-* I2C bus scan and sensor identification through its `WHO_AM_I` register;
-* accelerometer and gyroscope configured at 30 Hz by reading and writing registers directly with the HAL;
-* acceleration, angular rate and temperature streamed over the serial port, with a wiring and troubleshooting guide for the team.
-
-Next steps: VL53L9CX LiDAR integration, then PCB design.
+The details are in the sidebar tabs. [Prototypes and daughterboard](scanner3d/prototypes.qmd) tells how the architecture evolved and how the daughterboard was designed, from schematic to layout. [Module tests](scanner3d/tests.qmd) covers the validation of the IMU and the Wi-Fi module, with a demo that simulates the scanner. [Progress](scanner3d/progress.qmd) sums up the milestones reached and what comes next, and [References](scanner3d/references.qmd) gathers links to the kit, test boards and components used.
 
 📁 [Project GitHub repository](https://github.com/rahim974/3Dscan2A)
 
-<div style="margin-top: 40px; text-align: center;">
-  <a href="../projects.qmd" class="btn btn-outline-secondary">
+```{=html}
+<div class="project-nav">
+  <a href="../projects.html" class="btn btn-outline-secondary">
     <i class="bi bi-arrow-left"></i> Back to projects
   </a>
+  <a href="scanner3d/prototypes.html" class="btn btn-outline-secondary">
+    Prototypes and daughterboard <i class="bi bi-arrow-right"></i>
+  </a>
 </div>
+```

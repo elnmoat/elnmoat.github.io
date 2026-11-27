@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -263,42 +263,31 @@ Note
 </section>
 <section id="context" class="level2">
 <h2 data-anchor-id="context">Context</h2>
-<p>A <strong>wave glider</strong> is a surface drone that moves without fuel. It consists of a <strong>float</strong> on the surface, connected by a tether to a submerged <strong>glider</strong> fitted with pivoting wings. As the swell lifts and lowers the float, the glider’s wings turn this vertical motion into horizontal thrust. This lets it stay at sea for months on oceanographic, environmental or surveillance missions.</p>
-<p><strong>Research question:</strong> how can the float achieve optimal hydrodynamic motion without any external energy input, given many constraining parameters (component mass, float dimensions, tether length)?</p>
+<p>A <strong>wave glider</strong> is a surface drone that moves without any fuel. It is made of a <strong>float</strong> that stays on the surface, connected by a tether to a submerged <strong>glider</strong> fitted with pivoting wings. As the swell lifts and lowers the float, the glider’s wings turn this vertical motion into horizontal thrust. That is what lets it stay at sea for months on oceanographic, environmental or surveillance missions.</p>
+<p>My research question was the following: how can the float achieve optimal hydrodynamic motion without any external energy input, when so many parameters come into play, such as component mass, float dimensions or tether length?</p>
 </section>
 <section id="objectives" class="level2">
 <h2 data-anchor-id="objectives">Objectives</h2>
-<ul>
-<li>Measure the prototype’s maximum speed under different wave conditions.</li>
-<li>Find the tether length that maximises speed.</li>
-<li>Numerically estimate the optimal glider-to-float mass ratio and the best angle of attack for the wings.</li>
-</ul>
+<p>I first wanted to measure the prototype’s maximum speed under different wave conditions, then find the tether length that maximises that speed. The last goal was to estimate numerically the optimal mass ratio between the glider and the float, along with the best angle of attack for the wings.</p>
 </section>
 <section id="experiments" class="level2">
 <h2 data-anchor-id="experiments">Experiments</h2>
-<p>I built <strong>two prototypes</strong>. The first, tested in a bathtub with a crank-driven wave maker, validated the principle. The second (43 g glider, 153.5 g float) was tested in a <strong>wave tank</strong> with a motorised wave generator and foam to damp reflected waves.</p>
-<p>The motion was filmed and analysed frame by frame with <strong>Tracker</strong>: for each run, I fitted the wave measured on the float with a sine function and computed the prototype’s average speed. I then compared three tether lengths (3.5 cm, 4.7 cm and 5.2 cm).</p>
+<p>I built <strong>two prototypes</strong>. The first one, tested in a bathtub with a crank-driven wave maker, let me validate the principle. The second, with a 43 g glider and a 153.5 g float, was tested in a <strong>wave tank</strong>, with a motorised wave generator and foam to damp the waves reflected off the sides.</p>
+<p>I filmed the motion, then analysed it frame by frame with <strong>Tracker</strong>. For each run, I fitted the wave measured on the float with a sine curve and computed the prototype’s average speed, before comparing three tether lengths: 3.5 cm, 4.7 cm and 5.2 cm.</p>
 </section>
 <section id="modelling" class="level2">
 <h2 data-anchor-id="modelling">Modelling</h2>
-<ul>
-<li><strong>Forces</strong>: lift and drag on the wings, weight and buoyancy, drag on the float.</li>
-<li><strong>Kane’s equations</strong>: this method handles each body separately without bringing in constraint forces, which simplifies the derivation for a two-body system linked by a tether. It yields two coupled differential equations, on the tether angle and on the float’s horizontal speed.</li>
-<li><strong>Numerical solving</strong>: a <strong>4th-order Runge-Kutta</strong> scheme written in Python, giving the float’s speed over time (simulated average speed of about 0.08 m/s).</li>
-</ul>
+<p>The model accounts for lift and drag on the wings, weight and buoyancy, and drag on the float. To write the equations of motion, I used <strong>Kane’s equations</strong>. This method handles each body separately without bringing in constraint forces, which greatly simplifies the derivation for two bodies linked by a tether. It yields two coupled differential equations, one on the tether angle, the other on the float’s horizontal speed.</p>
+<p>I solved them with a <strong>4th-order Runge-Kutta</strong> scheme written in Python, which gives the float’s speed over time. The simulated average speed is about 0.08 m/s.</p>
 </section>
 <section id="results" class="level2">
 <h2 data-anchor-id="results">Results</h2>
-<ul>
-<li>Maximum speed reached for a wave height of about 2 cm.</li>
-<li>Optimal tether length of about <strong>5.2 cm</strong> for prototype no. 2.</li>
-<li>Optimal mass ratio around <strong>1.5</strong> and optimal wing angle of attack between <strong>20° and 30°</strong>.</li>
-</ul>
-<p><strong>Limitations and next steps.</strong> The model assumes the float follows the swell perfectly, a constant tether angle and planar motion. Possible improvements are an on-board sensor to measure the motion directly and an adjustable tether length.</p>
+<p>The maximum speed is reached for a wave height of about 2 cm, and the optimal tether length for prototype no. 2 is around <strong>5.2 cm</strong>. The simulation gives an optimal mass ratio close to <strong>1.5</strong> and an ideal wing angle of attack between <strong>20° and 30°</strong>.</p>
+<p>The model does have its limits: it assumes the float follows the swell perfectly, that the tether angle stays constant and that the motion is planar. To go further, an on-board sensor could measure the motion directly, and the tether could be made adjustable.</p>
 </section>
 <section id="presentation-slides" class="level2">
 <h2 data-anchor-id="presentation-slides">Presentation slides</h2>
-<p><em>Use the arrows to browse (slides in French). More background in the <a href="../doc.html">wave glider overview</a>.</em></p>
+<p><em>Use the arrows to browse the slides (in French). The <a href="../doc.html">wave glider overview</a> gives more background.</em></p>
 <div id="tipeViewer" class="carousel carousel-dark slide shadow rounded-3 border" data-bs-ride="false" style="max-width: 1000px; margin: auto; background: #fff;">
   <div class="carousel-inner">
     <div class="carousel-item active">

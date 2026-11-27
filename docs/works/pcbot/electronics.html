@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A hierarchical schematic in four sheets and an 80 × 60 mm 4-layer board designed in KiCad 10 around an STM32G431.">
+
+<title>PC_BOT: electronics and PCB – El&nbsp;Nemrawi Moatsembellh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../custom.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">El&nbsp;Nemrawi Moatsembellh</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../CV_moatsembellh_en.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:moatsembellh.elnemrawi@ensea.fr"> <i class="bi bi-email" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/elnmoat"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/elnmoat/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fr/index.html"> 
+<span class="menu-text">🇫🇷 Français</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../works/project1.html">PC_BOT: mobile robot</a></li><li class="breadcrumb-item"><a href="../../works/pcbot/electronics.html">Electronics and PCB</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">PC_BOT: mobile robot</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../works/project1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../works/pcbot/electronics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Electronics and PCB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../works/pcbot/firmware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Firmware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../works/pcbot/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Results and takeaways</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../works/project1.html">PC_BOT: mobile robot</a></li><li class="breadcrumb-item"><a href="../../works/pcbot/electronics.html">Electronics and PCB</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">PC_BOT: electronics and PCB</h1>
+</div>
+
+<div>
+  <div class="description">
+    A hierarchical schematic in four sheets and an 80 × 60 mm 4-layer board designed in KiCad 10 around an STM32G431.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/pcb_top.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Top side of the board, rendered from the Gerber files sent to manufacturing"><img src="img/pcb_top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the top side of the PC_BOT PCB"></a></p>
+</figure>
+</div>
+<figcaption>Top side of the board, rendered from the Gerber files sent to manufacturing</figcaption>
+</figure>
+</div>
+<section id="the-board-in-numbers" class="level2">
+<h2 data-anchor-id="the-board-in-numbers">The board in numbers</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Software</strong></td>
+<td style="text-align: left;">KiCad 10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Size</strong></td>
+<td style="text-align: left;">80 × 60 mm, 4 M3 mounting holes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Layers</strong></td>
+<td style="text-align: left;">4 copper layers, about 1.6 mm thick in total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Components</strong></td>
+<td style="text-align: left;">52 components (32 BOM lines), 0603 and 0805 SMD packages</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Routing</strong></td>
+<td style="text-align: left;">107 vias, solid ground and power planes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Library</strong></td>
+<td style="text-align: left;">19 footprints gathered in a project-specific library</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-schematic-in-four-blocks" class="level2">
+<h2 data-anchor-id="a-schematic-in-four-blocks">A schematic in four blocks</h2>
+<p>The schematic is <strong>hierarchical</strong>: a root sheet links four sub-sheets, one per function, so each block can be reviewed and checked independently of the others.</p>
+<section id="microcontroller-stm32" class="level3">
+<h3 data-anchor-id="microcontroller-stm32">Microcontroller (STM32)</h3>
+<p>At the heart of the board sits an <strong>STM32G431KBT6</strong>, a Cortex-M4 in an LQFP-32 package, surrounded by its 100 nF decoupling capacitors. It is programmed through an <strong>STDC14</strong> connector (J3), which carries SWD (SWDIO, SWCLK, NRST) and a serial link for debug messages. Two status LEDs and push buttons round off this block.</p>
+</section>
+<section id="power-management" class="level3">
+<h3 data-anchor-id="power-management">Power management</h3>
+<p>This is the block that took me the most work. Power comes in through a <strong>USB-C</strong> connector (J6), whose CC pins are pulled to ground by two 5.1 kΩ resistors so the charger presents itself as a device that needs power. The <strong>BQ25896</strong> (U4, WQFN-24 package) then charges the 18650 cell plugged into J7. Since it is a switching charger, it comes with a 1 µH inductor and filter capacitors placed as close to the chip as possible. Finally, an <strong>AP2112K-3.3</strong> regulator (U5) supplies 3.3 V to all the logic, and two solder jumpers (JP1, JP2) make it possible to isolate parts of the circuit during testing.</p>
+</section>
+<section id="communications-and-sensors" class="level3">
+<h3 data-anchor-id="communications-and-sensors">Communications and sensors</h3>
+<p>The <strong>LSM6DSOX</strong> IMU (U1) is soldered directly on the board. In its 3 × 2.5 mm LGA-14 package, it is the smallest IC on the board. The <strong>VL53L0X</strong> ToF sensor stays on its own breakout, plugged into a 6-pin header (J1) that carries power, SCL and SDA, an interrupt output (GPIO1) and a shutdown pin (XST). The <strong>nRF24L01+</strong> radio module plugs into a 2 × 4 socket (J2) wired to the SPI bus, and 4.7 kΩ pull-ups hold up the SDA and SCL lines of the I2C bus.</p>
+</section>
+<section id="motors" class="level3">
+<h3 data-anchor-id="motors">Motors</h3>
+<p>The <strong>DRV8411A</strong> driver (U3) contains two H-bridges, one for each motor, and the motors connect to two screw terminals (J4 and J5). An electrolytic capacitor absorbs the current surges at start-up.</p>
+</section>
+</section>
+<section id="microcontroller-pin-assignment" class="level2">
+<h2 data-anchor-id="microcontroller-pin-assignment">Microcontroller pin assignment</h2>
+<p>I prepared the configuration in STM32CubeMX, so that the layout and the firmware start from the same pin plan.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">STM32G431 pins</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>I2C</strong> (sensors, charger)</td>
+<td style="text-align: left;">I2C1: PA15 (SCL), PB7 (SDA) · I2C3: PA8 (SCL), PB5 (SDA)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>SPI</strong> (nRF24L01+)</td>
+<td style="text-align: left;">SPI1: PA5 (SCK), PA6 (MISO), PA7 (MOSI) · CSN: PA4 · CE: PB0 · IRQ: PF1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>IMU</strong></td>
+<td style="text-align: left;">Interrupts INT1: PB4, INT2: PB3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ToF sensor</strong></td>
+<td style="text-align: left;">XST: PA11 · GPIO1: PA12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Motor PWM</strong></td>
+<td style="text-align: left;">TIM2, channels 1 to 4: PA0, PA1, PA9, PA10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Debug</strong></td>
+<td style="text-align: left;">SWD: PA13, PA14 · UART2: PA2 (TX), PA3 (RX)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-4-layer-pcb" class="level2">
+<h2 data-anchor-id="a-4-layer-pcb">A 4-layer PCB</h2>
+<p>With a microcontroller, a switching charger, an H-bridge and a 2.4 GHz radio on 80 × 60 mm, two layers would have left little room for routing and a fragmented ground. So we moved to <strong>4 layers</strong>.</p>
+<div class="pcb-stackup">
+  <div class="layer cu f-cu"><span>F.Cu</span><span>signals + GND pour</span></div>
+  <div class="layer prepreg"><span>FR4 prepreg</span><span>0.1 mm</span></div>
+  <div class="layer cu in1-cu"><span>In1.Cu</span><span>GND plane</span></div>
+  <div class="layer core"><span>FR4 core</span><span>1.24 mm</span></div>
+  <div class="layer cu in2-cu"><span>In2.Cu</span><span>+3.3 V plane</span></div>
+  <div class="layer prepreg"><span>FR4 prepreg</span><span>0.1 mm</span></div>
+  <div class="layer cu b-cu"><span>B.Cu</span><span>signals + GND pour</span></div>
+</div>
+<p>Right under the top layer, a continuous ground plane (In1) gives every signal a short return path, which keeps noise down, especially around the switching charger and the radio. The next layer (In2) is a +3.3 V plane, so power reaches any point through a single via, with no dedicated trace. Lastly, thermal vias under the exposed pads of the DRV8411A and the BQ25896 carry their heat to the inner planes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/pcb_couches_en.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The four copper layers, rendered from the Gerber files"><img src="img/pcb_couches_en.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="The four copper layers of the PCB: F.Cu, In1.Cu, In2.Cu and B.Cu"></a></p>
+</figure>
+</div>
+<figcaption>The four copper layers, rendered from the Gerber files</figcaption>
+</figure>
+</div>
+</section>
+<section id="component-placement" class="level2">
+<h2 data-anchor-id="component-placement">Component placement</h2>
+<p>The placement mirrors the schematic blocks. Power takes the top-left corner, close to the USB-C port and the battery, the microcontroller sits in the centre, the sensors on the right and the motor driver at the bottom, next to the terminals.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>U2</strong></td>
+<td style="text-align: left;">STM32G431KBT6 microcontroller</td>
+<td style="text-align: left;">Top, centre</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>U4, U5, J6, J7</strong></td>
+<td style="text-align: left;">BQ25896 charger, 3.3 V regulator, USB-C, battery</td>
+<td style="text-align: left;">Top, top left</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>U1</strong></td>
+<td style="text-align: left;">LSM6DSOX IMU</td>
+<td style="text-align: left;">Top, below the STM32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>U3</strong></td>
+<td style="text-align: left;">DRV8411A motor driver</td>
+<td style="text-align: left;">Top, bottom</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>J1</strong></td>
+<td style="text-align: left;">ToF sensor header</td>
+<td style="text-align: left;">Right edge</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>J2</strong></td>
+<td style="text-align: left;">nRF24L01+ radio module</td>
+<td style="text-align: left;">Bottom</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>J3</strong></td>
+<td style="text-align: left;">STDC14 programming connector</td>
+<td style="text-align: left;">Bottom</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>J4, J5</strong></td>
+<td style="text-align: left;">Terminals for the two motors</td>
+<td style="text-align: left;">Bottom</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/pcb_bottom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Bottom side: programming, radio and motor connectors, with the pinout printed on the silkscreen"><img src="img/pcb_bottom.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the bottom side of the PC_BOT PCB"></a></p>
+</figure>
+</div>
+<figcaption>Bottom side: programming, radio and motor connectors, with the pinout printed on the silkscreen</figcaption>
+</figure>
+</div>
+<p>The pinouts of the programming connector and of the radio module are <strong>printed on the silkscreen</strong>, so the board can be wired without going back to the schematic.</p>
+</section>
+<section id="designed-for-hand-assembly" class="level2">
+<h2 data-anchor-id="designed-for-hand-assembly">Designed for hand assembly</h2>
+<p>Since we had to solder the board ourselves, all resistors and capacitors use “HandSolder” footprints in 0603 and 0805, whose elongated pads make the job easier with an iron. An <strong>interactive BOM</strong> (iBOM) also helps locate each component on the board during assembly.</p>
+<p>📁 <a href="https://github.com/rahim974/2526_projet1a_pcbot1/tree/main/hardware/kicad">KiCad, Gerber and BOM files on GitHub</a></p>
+<div class="project-nav">
+  <a href="../project1.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Overview
+  </a>
+  <a href="firmware.html" class="btn btn-outline-secondary">
+    Firmware <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 El Nemrawi Moatsembellh</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/elnmoat/">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/elnmoat">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

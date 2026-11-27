@@ -1,0 +1,47 @@
+---
+title: "Scanner 3D : avancement"
+description: "Les étapes franchies depuis septembre, la suite du projet jusqu'au scan d'une pièce, et ce que j'en retiens pour l'instant."
+sidebar: scan3d-sidebar
+---
+
+## Les étapes franchies
+
+| Date | Étape |
+|:--|:--|
+| **Septembre 2026** | Lancement du projet, étude du LiDAR VL53L9CX et création du projet KiCad |
+| **Octobre** | Premier schéma de carte d'extension pour le kit (LiDAR et IMU) ; choix de l'I3C pour le LiDAR |
+| **20 octobre** | Étude d'une carte autonome (STM32H563, composants 100 % ST), non poursuivie au profit du prototype C |
+| **3 novembre** | Choix du prototype A ; schéma de la carte fille, vérification électrique sans erreur |
+| **8 novembre** | Revue de tous les composants avec leurs datasheets, remplacement du translateur I3C |
+| **10 novembre** | Carte fille routée ; planning et registre des risques du projet |
+| **Mi-novembre** | Centrale inertielle validée sur Nucleo |
+| **24 novembre** | Module Wi-Fi validé sur le kit ; démo du scanner tenue 5,5 minutes sans erreur |
+
+## Et ensuite ?
+
+La prochaine étape est de fabriquer la carte fille : préparer les fichiers de fabrication, commander les composants spécifiques et l'assembler. Nous la mettrons ensuite en service bloc par bloc, en commençant par les tensions d'alimentation, puis l'IMU, le Wi-Fi et enfin le LiDAR, dont il faudra valider les mesures réelles en I3C et les comparer au simulateur.
+
+Viendra alors la partie la plus intéressante : fusionner la profondeur du LiDAR, l'orientation de l'IMU et l'image de la caméra, ajouter sur l'accélérateur du STM32N6 une IA capable de reconnaître murs, portes et obstacles, puis reconstruire la pièce sur le PC en assemblant les nuages de points envoyés par Wi-Fi.
+
+Côté Wi-Fi, il reste à tester la dernière version de la démo sur batterie et à ajouter une découverte automatique du PC, pour ne plus avoir à inscrire son adresse dans le firmware.
+
+## Ce que j'en retiens pour l'instant
+
+La revue des composants m'a appris à lire la datasheet avant de router. Elle a révélé un translateur incompatible avec les tensions du kit et un condensateur de découplage branché sur le mauvais rail, deux erreurs qui auraient rendu une carte fabriquée inutilisable.
+
+Le décrochage du module Wi-Fi m'a rappelé l'intérêt de ne changer qu'un paramètre à la fois. Les causes possibles étaient nombreuses, du débit à l'écran en passant par la priorité des tâches, la mémoire ou la taille des envois. En les testant une par une et en notant chaque essai, j'ai pu écarter les fausses pistes et isoler les deux vraies causes.
+
+Enfin, à six, chacun doit pouvoir reprendre le travail d'un autre. C'est pour cela que j'ai rédigé des guides de test, un compte rendu détaillé de la séance Wi-Fi et des nomenclatures qui expliquent le rôle de chaque composant : les choix restent compréhensibles, même pour quelqu'un qui n'était pas là.
+
+📁 [Dépôt GitHub du projet](https://github.com/rahim974/3Dscan2A)
+
+```{=html}
+<div class="project-nav">
+  <a href="tests.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Tests des modules
+  </a>
+  <a href="references.html" class="btn btn-outline-secondary">
+    Références <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

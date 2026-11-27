@@ -452,3 +452,39 @@ main figure img {
     font-size: 1.6rem;
   }
 }
+
+/* ---------- Pages de projet en plusieurs onglets ---------- */
+
+/* Boutons « précédent / suivant » en bas de page */
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 40px;
+}
+
+/* Empilement des couches d'un PCB */
+.pcb-stackup {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+}
+.pcb-stackup .layer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: #fff;
+}
+.pcb-stackup .layer span:last-child {
+  opacity: 0.85;
+  font-size: 0.78rem;
+}
+.pcb-stackup .cu { height: 2rem; font-weight: 600; }
+.pcb-stackup .prepreg { height: 1.4rem; background: #c9b98a; color: #4a4129; }
+.pcb-stackup .core { height: 3.2rem; background: #b8a774; color: #4a4129; }
+.pcb-stackup .f-cu { background: #c83434; border-radius: 4px 4px 0 0; }
+.pcb-stackup .in1-cu { background: #9a9a00; }
+.pcb-stackup .in2-cu { background: #a845a8; }
+.pcb-stackup .b-cu { background: #4d7fc4; border-radius: 0 0 4px 4px; }

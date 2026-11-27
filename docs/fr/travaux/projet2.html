@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -264,42 +264,31 @@ Note
 </section>
 <section id="contexte" class="level2">
 <h2 data-anchor-id="contexte">Contexte</h2>
-<p>Le <strong>wave glider</strong> est un drone de surface qui avance sans carburant. Il se compose d’un <strong>flotteur</strong> en surface relié par un câble à un <strong>glider</strong> immergé équipé de pales inclinables. Quand la houle soulève et abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. Ce principe lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.</p>
-<p><strong>Problématique :</strong> comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d’énergie extérieur, avec de nombreux paramètres contraignants (masse des composants, dimensions du flotteur, longueur du câble) ?</p>
+<p>Le <strong>wave glider</strong> est un drone de surface qui avance sans carburant. Il se compose d’un <strong>flotteur</strong>, qui reste à la surface, relié par un câble à un <strong>glider</strong> immergé équipé de pales inclinables. Quand la houle soulève puis abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. C’est ce qui lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.</p>
+<p>Ma problématique était la suivante : comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d’énergie extérieur, alors que de nombreux paramètres entrent en jeu, comme la masse des composants, les dimensions du flotteur ou la longueur du câble ?</p>
 </section>
 <section id="objectifs" class="level2">
 <h2 data-anchor-id="objectifs">Objectifs</h2>
-<ul>
-<li>Mesurer la vitesse maximale du prototype selon les conditions de houle.</li>
-<li>Trouver la longueur de câble qui maximise la vitesse.</li>
-<li>Estimer numériquement le rapport de masse optimal entre glider et flotteur et le meilleur angle d’attaque des pales.</li>
-</ul>
+<p>Je voulais d’abord mesurer la vitesse maximale du prototype selon les conditions de houle, puis trouver la longueur de câble qui maximise cette vitesse. Il s’agissait enfin d’estimer numériquement le rapport de masse optimal entre le glider et le flotteur, ainsi que le meilleur angle d’attaque des pales.</p>
 </section>
 <section id="expérimentation" class="level2">
 <h2 data-anchor-id="expérimentation">Expérimentation</h2>
-<p>J’ai construit <strong>deux prototypes</strong>. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, a permis de valider le principe. Le second (glider de 43 g, flotteur de 153,5 g) a été testé dans un <strong>bassin à vagues</strong> avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie.</p>
-<p>Les mouvements ont été filmés puis analysés image par image avec <strong>Tracker</strong> : pour chaque série, j’ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype. J’ai ensuite comparé trois longueurs de câble (3,5 cm, 4,7 cm et 5,2 cm).</p>
+<p>J’ai construit <strong>deux prototypes</strong>. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, m’a permis de valider le principe. Le second, avec un glider de 43 g et un flotteur de 153,5 g, a été testé dans un <strong>bassin à vagues</strong>, avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie par les bords.</p>
+<p>J’ai filmé les mouvements, puis je les ai analysés image par image avec <strong>Tracker</strong>. Pour chaque série, j’ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype, avant de comparer trois longueurs de câble : 3,5 cm, 4,7 cm et 5,2 cm.</p>
 </section>
 <section id="modélisation" class="level2">
 <h2 data-anchor-id="modélisation">Modélisation</h2>
-<ul>
-<li><strong>Forces</strong> : portance et traînée sur les pales, poids et poussée d’Archimède, traînée du flotteur.</li>
-<li><strong>Équations de Kane</strong> : cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie le calcul pour un système à deux corps reliés par un câble. Elle donne deux équations différentielles couplées, sur l’angle du câble et sur la vitesse horizontale du flotteur.</li>
-<li><strong>Résolution numérique</strong> : schéma de <strong>Runge-Kutta d’ordre 4</strong> codé en Python, qui donne l’évolution de la vitesse du flotteur au cours du temps (vitesse moyenne simulée d’environ 0,08 m/s).</li>
-</ul>
+<p>Le modèle prend en compte la portance et la traînée sur les pales, le poids et la poussée d’Archimède, ainsi que la traînée du flotteur. Pour écrire les équations du mouvement, j’ai utilisé les <strong>équations de Kane</strong>. Cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie beaucoup le calcul pour deux corps reliés par un câble. On obtient deux équations différentielles couplées, l’une sur l’angle du câble, l’autre sur la vitesse horizontale du flotteur.</p>
+<p>Je les ai résolues avec un schéma de <strong>Runge-Kutta d’ordre 4</strong> codé en Python, qui donne l’évolution de la vitesse du flotteur au cours du temps. La vitesse moyenne simulée est d’environ 0,08 m/s.</p>
 </section>
 <section id="résultats" class="level2">
 <h2 data-anchor-id="résultats">Résultats</h2>
-<ul>
-<li>Vitesse maximale atteinte pour une hauteur de vague d’environ 2 cm.</li>
-<li>Longueur de câble optimale d’environ <strong>5,2 cm</strong> pour le prototype n°2.</li>
-<li>Rapport de masse optimal autour de <strong>1,5</strong> et angle d’attaque des pales optimal entre <strong>20° et 30°</strong>.</li>
-</ul>
-<p><strong>Limites et pistes.</strong> Le modèle suppose que le flotteur suit parfaitement la houle, que l’angle du câble reste constant et que la trajectoire est plane. Les pistes d’amélioration sont un capteur embarqué pour mesurer directement le mouvement et un câble de longueur réglable.</p>
+<p>La vitesse maximale est atteinte pour une hauteur de vague d’environ 2 cm, et la longueur de câble optimale pour le prototype n°2 se situe autour de <strong>5,2 cm</strong>. La simulation donne un rapport de masse optimal proche de <strong>1,5</strong> et un angle d’attaque des pales idéal entre <strong>20° et 30°</strong>.</p>
+<p>Le modèle a toutefois ses limites : il suppose que le flotteur suit parfaitement la houle, que l’angle du câble reste constant et que la trajectoire est plane. Pour aller plus loin, il faudrait embarquer un capteur pour mesurer directement le mouvement et utiliser un câble de longueur réglable.</p>
 </section>
 <section id="diaporama-de-présentation" class="level2">
 <h2 data-anchor-id="diaporama-de-présentation">Diaporama de présentation</h2>
-<p><em>Faire défiler à l’aide des flèches. Plus de détails dans la <a href="../doc.html">documentation</a>.</em></p>
+<p><em>Utilisez les flèches pour faire défiler les diapositives. La <a href="../doc.html">documentation</a> donne plus de détails sur le wave glider.</em></p>
 <div id="tipeViewer" class="carousel carousel-dark slide shadow rounded-3 border" data-bs-ride="false" style="max-width: 1000px; margin: auto; background: #fff;">
   <div class="carousel-inner">
     <div class="carousel-item active">

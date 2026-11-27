@@ -1,0 +1,121 @@
+---
+title: "PC_BOT: firmware"
+description: "Validating each sensor on an STM32 development board before the final board: ToF sensor over I2C, nRF24L01+ radio link over SPI, IMU and navigation logic."
+sidebar: pcbot-sidebar
+---
+
+## The approach: one peripheral at a time
+
+When we started development, the final board had not been made yet. So we validated each peripheral on its own, on a **Nucleo-L476RG** development board (STM32L476) programmed with **STM32CubeIDE** and ST's **HAL** library. Results show up in a serial terminal (PuTTY), thanks to `printf` being redirected to UART2, which the Nucleo's USB cable connects to the PC.
+
+```{mermaid}
+graph LR
+    A["Standalone test<br/>on the Nucleo"] --> B["Result checked<br/>in PuTTY"] --> C["Port to the<br/>final board (STM32G431)"]
+```
+
+The point of this approach is to keep problems apart. If a sensor that worked on the Nucleo stops responding on the final board, the hardware is the suspect (a solder joint, a trace), not the code.
+
+| | |
+|:--|:--|
+| **Test board** | Nucleo-L476RG (STM32L476RG) |
+| **Environment** | STM32CubeIDE, STM32CubeMX, HAL, C |
+| **Debugging** | ST-LINK, `printf` over UART2 at 115,200 baud, PuTTY |
+
+## ToF distance sensor (VL53L0X)
+
+The VL53L0X measures distance by timing the round trip of an infrared laser pulse. It talks over **I2C** at address `0x52`, here on the Nucleo's I2C1 (PB8 for SCL, PB9 for SDA).
+
+In a first version, I wrote the initialisation by hand, register by register, using the values found in the documentation. The program did check the sensor's ID (`0xEE`), but the full sequence, calibration included, is long and easy to get wrong.
+
+So I ended up integrating the VL53L0X API provided by ST, which takes care of calibration. The initialisation follows the manufacturer's steps and each one prints its error code, so a failing step shows up immediately.
+
+```c
+dev.I2cDevAddr = 0x52;
+dev.I2cHandle  = &hi2c1;
+
+VL53L0X_DataInit(&dev);                                // internal data
+VL53L0X_StaticInit(&dev);                              // basic config
+VL53L0X_PerformRefCalibration(&dev, &vhv, &phase);     // calibration
+VL53L0X_PerformRefSpadManagement(&dev, &spads, &type); // SPAD selection
+VL53L0X_SetDeviceMode(&dev, VL53L0X_DEVICEMODE_SINGLE_RANGING);
+
+while (1) {
+    VL53L0X_PerformSingleRangingMeasurement(&dev, &measure);
+    if (measure.RangeStatus == 0)                      // valid reading
+        printf("Distance: %d mm\r\n", measure.RangeMilliMeter);
+    HAL_Delay(100);                                    // 10 readings/s
+}
+```
+
+The sensor then detects obstacles from about **3 cm to just under one metre**, at 10 readings per second. Its range depends heavily on ambient light and becomes much longer in the dark.
+
+## Radio link (nRF24L01+)
+
+The nRF24L01+ is a 2.4 GHz transceiver controlled over **SPI**. To test it, we fitted two Nucleo boards with one module each: pressing the button on the first one turns the LED on the second one on or off, remotely.
+
+Before dealing with the radio, each board checks the SPI link: at start-up, it reads back a register of the module (`SETUP_RETR`) and prints its value. Reading back `0x1A`, the value written during initialisation, means the wiring is fine; otherwise there is no point looking further.
+
+Both boards share the same configuration.
+
+| Parameter | Value |
+|:--|:--|
+| **Channel** | 76, i.e. 2476 MHz (above the most used Wi-Fi channels) |
+| **Data rate and power** | 1 Mbit/s, 0 dBm |
+| **Address** | 5 bytes, identical on the transmitter and the receiver |
+| **Reliability** | Auto-acknowledgement, up to 10 retries 500 µs apart, 2-byte CRC |
+| **Pins** | SPI1, CE on PA10, CSN on PB10 |
+
+```{mermaid}
+sequenceDiagram
+    participant U as User
+    participant E as Transmitting Nucleo
+    participant R as Receiving Nucleo
+    U->>E: button press
+    E->>R: command 0x01 (on)
+    R-->>E: acknowledgement
+    R->>R: LED on
+    E->>U: "Success" in PuTTY
+    U->>E: new press
+    E->>R: command 0x02 (off)
+    R-->>E: acknowledgement
+    R->>R: LED off
+```
+
+After each transmission, the transmitter polls the module's status register to find out whether the message got through. The `TX_DS` bit means the receiver confirmed reception, the `MAX_RT` bit that it did not answer despite all the retries. The transmitter then prints "Success" or "Failure" in the terminal, which also makes it easy to test the range of the link.
+
+In practice, commands go through reliably from one board to the other and the acknowledgement makes it all the way back to the transmitter.
+
+🎬 [Videos of the radio test on the project's GitHub page](https://github.com/rahim974/2526_projet1a_pcbot1#unit-test-of-the-nrf-module)
+
+## Inertial measurement unit (LSM6DSOX)
+
+For the IMU, a test program is ready for the day it gets integrated. It first checks that the sensor answers on the I2C bus and that its `WHO_AM_I` ID register reads `0x6C`, then configures it at **104 Hz**, with a full scale of **±2 g** for the accelerometer and **±250 °/s** for the gyroscope. It then continuously prints acceleration in mg, angular rate and temperature. Lying flat on a table, the sensor should read about +1000 mg on the Z axis, which is gravity.
+
+The driver is split like the VL53L0X API, into a portable layer and a microcontroller adaptation layer. Moving from the test board to the STM32G431 will only require changing the second one.
+
+## Navigation logic
+
+The motor control module plans a first autonomous behaviour, deliberately simple and based entirely on the ToF sensor.
+
+```{mermaid}
+stateDiagram-v2
+    [*] --> Forward
+    Forward --> Stop : obstacle closer than 30 cm
+    Stop --> Turn : 200 ms
+    Turn --> Forward : 90° turn to the right
+```
+
+The motors are driven by **PWM** from an STM32 timer. The turn duration still has to be calibrated on the robot, since it depends on wheel diameter, wheel spacing and the chosen speed.
+
+📁 [Source code of the tests on GitHub](https://github.com/rahim974/2526_projet1a_pcbot1/tree/main/firmware)
+
+```{=html}
+<div class="project-nav">
+  <a href="electronics.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Electronics and PCB
+  </a>
+  <a href="results.html" class="btn btn-outline-secondary">
+    Results and takeaways <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

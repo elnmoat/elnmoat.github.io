@@ -1,0 +1,80 @@
+---
+title: "3D scanner: module tests"
+description: "Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes."
+sidebar: scan3d-sidebar
+---
+
+## Why test before manufacturing
+
+Each module of the daughterboard is first tried on its own ST evaluation board. A problem caught at this stage costs a schematic change, whereas after manufacturing it costs a whole board. These tests also set the rules the final firmware will have to follow.
+
+| Module | Test board | Status |
+|:--|:--|:--|
+| **LSM6DSV16X IMU** | STEVAL-MKI227KA on a NUCLEO-F410RB | ✅ Validated |
+| **ST67W611M1 Wi-Fi module** | X-NUCLEO-67W61M1 on the STM32N6570-DK | ✅ Validated, scanner demo working |
+| **VL53L9CX LiDAR** | Simulated on the kit by a teammate until the real sensor is available | ⏳ In progress |
+
+## Inertial measurement unit (LSM6DSV16X)
+
+I brought up the **STEVAL-MKI227KA** evaluation board, which carries an LSM6DSV16X, on a **NUCLEO-F410RB** connected over I2C (PB8 for SCL, PB9 for SDA). The test program reads and writes the sensor's registers directly with the HAL, without any external library. It starts by scanning the I2C bus to find the sensor at address `0x6A`, with the SA0 pin tied to ground, then identifies it through its `WHO_AM_I` register, which must read `0x70`. It then configures the accelerometer and gyroscope at 30 Hz and continuously streams acceleration, angular rate and temperature over the serial port.
+
+I also wrote a wiring and troubleshooting guide for the team. It covers the pinout of the DIL24 socket, the pull-up resistors to add since the Nucleo has none, how to set up the project in STM32CubeMX, and the first thing to try when the scan finds nothing: swapping SDA and SCL.
+
+## Wi-Fi module (ST67W611M1)
+
+This is the same module as on the daughterboard, and the test had to answer one precise question: **can Wi-Fi carry the LiDAR data stream?** The team had set itself a throughput of at least twice that stream, estimated at about **2.2 Mbit/s** for 54 × 42 zones measured 30 times per second.
+
+### Porting ST's example to the kit
+
+ST provides a test program for the module, a command console, but it is written for another board, the NUCLEO-N657X0-Q, whose Arduino connectors are not wired to the same STM32N6 pins for three signals. I wrote a **Python script** that copies ST's project and fixes those pins, then compiled, signed and flashed the program into the kit's external Flash memory.
+
+### Results
+
+| Test | Result |
+|:--|:--|
+| **Module response** | Firmware version read, no faults |
+| **Connection** | Network scan, WPA2 connection at 2.4 GHz, address obtained over DHCP, ping to the Internet |
+| **Measured throughput** | **8.3 Mbit/s** sustained for 60 s, nearly 4 times the LiDAR stream |
+| **Other protocols** | UDP echo and MQTT working |
+
+The criterion is met with plenty to spare.
+
+### A demo that simulates the scanner
+
+To go beyond a throughput measurement, I wrote a standalone demo. The kit, which can run on an external battery, connects to Wi-Fi on its own, opens a TCP connection to the PC and sends it **30 simulated LiDAR frames per second** in the sensor's real format (54 × 42 zones, about 9 KB per frame). Meanwhile, its display shows a colour depth map and the link status, and a Python receiver on the PC counts frames, measures throughput and spots losses.
+
+![The demo running: link status on the left, simulated depth map on the right](img/demo_wifi.jpg){width=70% fig-align="center" fig-alt="STM32N6570-DK display showing the Wi-Fi link status and a simulated depth map"}
+
+I wrote the display module so it can be **reused as is** in the scanner, with a background layer meant for the camera image and a transparent layer on top for the information.
+
+### Finding out why the module dropped out
+
+The first versions of the demo stopped after a few seconds. To find out why, I ran test after test, changing a single parameter each time.
+
+| Test | Observation |
+|:--|:--|
+| **Sending a whole frame at once (9 KB)** | Some frames arrive filled with zeros, drop-out after 3 to 8 s |
+| **Splitting into 1,520-byte blocks** | No more corrupted frames, but drop-out after about 25 s |
+| **Without the display, or with a higher task priority** | No change |
+| **Continuous sending, no pause between frames** | **333 s without a single error**: 10,225 frames, 93 MB |
+
+Two causes came out of it. The first is transfer size: above 1,520 bytes, the maximum size of an SPI transfer to the module, the data arrived corrupted. The second is the pauses between bursts: with one frame every 33 ms, the module eventually drops out, whereas with continuous sending it holds. I believe the module's power-saving mode kicks in during these pauses and wakes up badly, but that hypothesis still has to be verified.
+
+I also added an automatic restart: if the module stops answering three times in a row, the board briefly powers it down and restarts it, and the stream resumes without any intervention. These three rules, 1,520-byte blocks, continuous sending and automatic restart, are kept for the prototype A firmware.
+
+## LiDAR
+
+Until the real sensor is available, a teammate developed a **LiDAR simulator** on the kit that produces depth maps in the VL53L9CX format, as well as the camera acquisition. Since the Wi-Fi demo sends frames of the same size (54 × 42 zones), bringing both parts together should be straightforward.
+
+📁 [Test code and report on GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK)
+
+```{=html}
+<div class="project-nav">
+  <a href="prototypes.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Prototypes and daughterboard
+  </a>
+  <a href="progress.html" class="btn btn-outline-secondary">
+    Progress <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

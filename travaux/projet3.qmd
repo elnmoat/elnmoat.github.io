@@ -18,21 +18,13 @@ image: "titlepanel.png"
 
 ## Le jeu
 
-Le joueur dirige un héros dans un donjon vu de dessus. Il doit atteindre le **portail de sortie** en évitant les **ennemis** et les **pièges**, dont certains se déplacent.
+Le joueur dirige un héros dans un donjon vu de dessus. Son but est d'atteindre le **portail de sortie** en évitant les **ennemis** et les **pièges**, dont certains se déplacent.
 
-* **Niveaux en fichiers texte** : chaque caractère d'un fichier `level.txt` correspond à une tuile (mur, rocher, piège, portail…). On crée un nouveau niveau sans toucher au code.
-* **Vies** : une barre de cœurs animée perd une vie à chaque contact avec un ennemi ou un piège.
-* **Sprint** : la touche Maj fait courir le héros et vide une barre d'endurance, qui se recharge dès qu'il arrête de courir.
-* **Écrans** : écran titre, écran de défaite et écran de victoire avec bouton « Rejouer », gérés par un `CardLayout`.
-* **Animations** : le héros et les ennemis sont animés à partir de planches de sprites.
+Les niveaux sont décrits dans de simples fichiers texte : chaque caractère d'un fichier `level.txt` correspond à une tuile, qu'il s'agisse d'un mur, d'un rocher, d'un piège ou du portail. On peut donc créer un nouveau niveau sans toucher au code. Le héros dispose d'une barre de cœurs animée qui perd une vie à chaque contact avec un ennemi ou un piège. En maintenant la touche Maj, il se met à courir, ce qui vide une barre d'endurance qui se recharge dès qu'il ralentit. Un écran titre, un écran de défaite et un écran de victoire avec un bouton « Rejouer » encadrent la partie, gérés par un `CardLayout`, et le héros comme les ennemis sont animés à partir de planches de sprites.
 
 ## Architecture
 
-Le jeu repose sur **trois moteurs indépendants**, chacun cadencé par son propre `Timer` Swing (toutes les 50 ms) :
-
-* **`RenderEngine`** dessine tous les objets affichables.
-* **`PhysicEngine`** gère les déplacements et les collisions : un `SolidSprite` bloque le passage, un `Sprite` simple se traverse.
-* **`GameEngine`** lit le clavier et gère l'état de la partie (victoire, défaite).
+Le jeu repose sur **trois moteurs indépendants**, chacun cadencé toutes les 50 ms par son propre `Timer` Swing. `RenderEngine` dessine tous les objets affichables. `PhysicEngine` gère les déplacements et les collisions, en distinguant un `SolidSprite`, qui bloque le passage, d'un `Sprite` simple, que l'on traverse. `GameEngine`, enfin, lit le clavier et suit l'état de la partie jusqu'à la victoire ou la défaite.
 
 ```{mermaid}
 classDiagram
@@ -75,10 +67,7 @@ classDiagram
 
 ## Notions de POO mises en œuvre
 
-* **Interfaces** : `Displayable` impose une méthode d'affichage et `Engine` une méthode de mise à jour, ce qui permet aux moteurs de traiter des listes d'objets sans connaître leur type exact.
-* **Héritage** : `Sprite` porte une position et une image ; `SolidSprite` ajoute une hitbox ; `DynamicSprite` ajoute le mouvement ; `EnemySprite` et `MovingTrapSprite` spécialisent ce mouvement.
-* **Polymorphisme** : chaque type de sprite redéfinit son affichage, par exemple pour animer une planche de sprites.
-* **Séparation des responsabilités** : affichage, physique et logique de jeu évoluent indépendamment.
+Le projet m'a fait manipuler les grandes notions de la programmation orientée objet. Deux interfaces structurent le code : `Displayable` impose une méthode d'affichage et `Engine` une méthode de mise à jour, si bien que les moteurs peuvent parcourir des listes d'objets sans connaître leur type exact. L'héritage construit les sprites par couches successives : `Sprite` porte une position et une image, `SolidSprite` y ajoute une hitbox, `DynamicSprite` le mouvement, et `EnemySprite` puis `MovingTrapSprite` spécialisent ce mouvement. Grâce au polymorphisme, chaque type de sprite redéfinit son propre affichage, par exemple pour animer sa planche de sprites. Et comme l'affichage, la physique et la logique de jeu sont séparés, chacun peut évoluer sans toucher aux autres.
 
 <div style="margin-top: 40px; text-align: center;">
   <a href="../projets.qmd" class="btn btn-outline-secondary">

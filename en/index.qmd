@@ -6,7 +6,7 @@ format:
     page-layout: full
 listing:
   id: my-projects
-  contents: works
+  contents: works/*.qmd
   type: grid
   sort: "date desc"
   categories: false

@@ -1,122 +1,496 @@
 [
   {
-    "objectID": "travaux/projet5.html",
-    "href": "travaux/projet5.html",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "objectID": "travaux/scanner3d/tests.html",
+    "href": "travaux/scanner3d/tests.html",
+    "title": "Scanner 3D : tests des modules",
     "section": "",
-    "text": "Note\n\n\n\nProjet en cours. Cette page présente le cadrage et les premières étapes ; elle sera complétée au fil de l’avancement."
+    "text": "Chaque module de la carte fille est d’abord essayé sur sa propre carte d’évaluation ST. Un problème repéré à ce stade coûte une modification de schéma, alors qu’après la fabrication il coûte une carte entière. Ces essais servent aussi à fixer les règles que devra respecter le firmware final.\n\n\n\n\n\n\n\n\nModule\nCarte de test\nÉtat\n\n\n\n\nCentrale inertielle LSM6DSV16X\nSTEVAL-MKI227KA sur NUCLEO-F410RB\n✅ Validée\n\n\nModule Wi-Fi ST67W611M1\nX-NUCLEO-67W61M1 sur STM32N6570-DK\n✅ Validé, démo du scanner fonctionnelle\n\n\nLiDAR VL53L9CX\nSimulé sur le kit par un coéquipier, en attendant le capteur réel\n⏳ En cours",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Tests des modules"
+    ]
   },
   {
-    "objectID": "travaux/projet5.html#en-bref",
-    "href": "travaux/projet5.html#en-bref",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
-    "section": "En bref",
-    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet pluridisciplinaire de 2ᵉ année, ENSEA, 2026–2027\n\n\nÉquipe\n6 étudiants, encadrés par un enseignant\n\n\nCapteurs\nLiDAR multizone ST VL53L9CX, centrale inertielle ST LSM6DSV16X\n\n\nOutils\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Git/GitHub"
+    "objectID": "travaux/scanner3d/tests.html#pourquoi-tester-avant-de-fabriquer",
+    "href": "travaux/scanner3d/tests.html#pourquoi-tester-avant-de-fabriquer",
+    "title": "Scanner 3D : tests des modules",
+    "section": "",
+    "text": "Chaque module de la carte fille est d’abord essayé sur sa propre carte d’évaluation ST. Un problème repéré à ce stade coûte une modification de schéma, alors qu’après la fabrication il coûte une carte entière. Ces essais servent aussi à fixer les règles que devra respecter le firmware final.\n\n\n\n\n\n\n\n\nModule\nCarte de test\nÉtat\n\n\n\n\nCentrale inertielle LSM6DSV16X\nSTEVAL-MKI227KA sur NUCLEO-F410RB\n✅ Validée\n\n\nModule Wi-Fi ST67W611M1\nX-NUCLEO-67W61M1 sur STM32N6570-DK\n✅ Validé, démo du scanner fonctionnelle\n\n\nLiDAR VL53L9CX\nSimulé sur le kit par un coéquipier, en attendant le capteur réel\n⏳ En cours",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Tests des modules"
+    ]
   },
   {
-    "objectID": "travaux/projet5.html#objectif",
-    "href": "travaux/projet5.html#objectif",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
-    "section": "Objectif",
-    "text": "Objectif\nConcevoir un scanner 3D/2D portable et autonome, capable de mesurer une pièce et d’afficher sa géométrie en temps réel. Le scénario fictif est celui d’un cabinet d’architectes ou d’une agence immobilière qui veut relever rapidement une pièce, générer un plan 2D et un modèle 3D.\nLe projet couvre toute la chaîne :\n\nÉlectronique : PCB sur mesure autour d’un microcontrôleur STM32 et du LiDAR VL53L9CX, de la saisie du schéma au test de la carte.\nLogiciel embarqué : firmware C pour configurer les capteurs, acquérir les profondeurs en temps réel et gérer la communication.\nIntelligence artificielle : reconnaissance des éléments de la pièce (murs, portes, fenêtres, obstacles), embarquée ou déportée sur l’ordinateur.\nApplication : réception des données (USB, Bluetooth ou Wi-Fi) et affichage du plan 2D et du nuage de points 3D.\nMécanique : boîtier ergonomique conçu en CAO et imprimé en 3D."
+    "objectID": "travaux/scanner3d/tests.html#centrale-inertielle-lsm6dsv16x",
+    "href": "travaux/scanner3d/tests.html#centrale-inertielle-lsm6dsv16x",
+    "title": "Scanner 3D : tests des modules",
+    "section": "Centrale inertielle (LSM6DSV16X)",
+    "text": "Centrale inertielle (LSM6DSV16X)\nJ’ai mis en service la carte d’évaluation STEVAL-MKI227KA, qui porte un LSM6DSV16X, sur une NUCLEO-F410RB reliée en I2C (PB8 pour SCL, PB9 pour SDA). Le programme de test lit et écrit directement les registres du capteur avec la HAL, sans aucune bibliothèque externe. Il commence par scanner le bus I2C pour trouver le capteur à l’adresse 0x6A, la broche SA0 étant reliée à la masse, puis l’identifie grâce à son registre WHO_AM_I, qui doit valoir 0x70. Il configure ensuite l’accéléromètre et le gyroscope à 30 Hz et affiche en continu sur le port série les accélérations, les vitesses angulaires et la température.\nJ’ai aussi rédigé pour l’équipe un guide de câblage et de dépannage. On y trouve le brochage du support DIL24, les résistances de pull-up à ajouter puisque la Nucleo n’en a pas, la création du projet dans STM32CubeMX, et le premier réflexe à avoir quand le scan ne trouve rien : inverser SDA et SCL.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Tests des modules"
+    ]
   },
   {
-    "objectID": "travaux/projet5.html#contraintes",
-    "href": "travaux/projet5.html#contraintes",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
-    "section": "Contraintes",
-    "text": "Contraintes\n\nComposants exclusivement STMicroelectronics.\nBudget d’environ 150 € pour l’ensemble du projet.\nFonctionnement sur batterie, avec une conception basse consommation.\nAppareil tenu à la main : léger et simple à utiliser."
+    "objectID": "travaux/scanner3d/tests.html#module-wi-fi-st67w611m1",
+    "href": "travaux/scanner3d/tests.html#module-wi-fi-st67w611m1",
+    "title": "Scanner 3D : tests des modules",
+    "section": "Module Wi-Fi (ST67W611M1)",
+    "text": "Module Wi-Fi (ST67W611M1)\nIl s’agit du même module que sur la carte fille, et le test devait répondre à une question précise : le Wi-Fi peut-il transporter le flux du LiDAR ? L’équipe s’était fixé comme critère un débit au moins deux fois supérieur à ce flux, estimé à environ 2,2 Mbit/s pour 54 × 42 zones mesurées 30 fois par seconde.\n\nPorter l’exemple de ST sur le kit\nST fournit un programme de test du module, une console de commandes, mais il est prévu pour une autre carte, la NUCLEO-N657X0-Q, dont les connecteurs Arduino ne sont pas reliés aux mêmes broches du STM32N6 pour trois signaux. J’ai écrit un script Python qui copie le projet de ST et corrige ces broches, puis j’ai compilé, signé et flashé le programme dans la mémoire Flash externe du kit.\n\n\nRésultats\n\n\n\n\n\n\n\nTest\nRésultat\n\n\n\n\nRéponse du module\nVersion de firmware lue, aucun défaut\n\n\nConnexion\nScan des réseaux, connexion WPA2 à 2,4 GHz, adresse obtenue par DHCP, ping vers Internet\n\n\nDébit mesuré\n8,3 Mbit/s stables pendant 60 s, soit près de 4 fois le flux du LiDAR\n\n\nAutres protocoles\nÉcho UDP et MQTT fonctionnels\n\n\n\nLe critère est donc largement rempli.\n\n\nUne démo qui simule le scanner\nPour aller plus loin qu’une mesure de débit, j’ai écrit une démo autonome. Le kit, qui peut fonctionner sur une batterie externe, se connecte seul au Wi-Fi, ouvre une connexion TCP vers le PC et lui envoie 30 trames LiDAR simulées par seconde, au format réel du capteur (54 × 42 zones, soit environ 9 Ko par trame). Pendant ce temps, son écran affiche une carte de profondeur colorée et l’état de la liaison, et un récepteur en Python, côté PC, compte les trames, mesure le débit et repère les pertes.\n\n\n\n\n\n\n\nLa démo en fonctionnement : état de la liaison à gauche, carte de profondeur simulée à droite\n\n\nJ’ai écrit le module d’affichage pour qu’il puisse être réutilisé tel quel dans le scanner, avec une couche de fond destinée à l’image de la caméra et une couche transparente par-dessus pour les informations.\n\n\nTrouver pourquoi le module décrochait\nLes premières versions de la démo s’arrêtaient au bout de quelques secondes. Pour comprendre pourquoi, j’ai enchaîné les essais en ne changeant qu’un paramètre à la fois.\n\n\n\n\n\n\n\nEssai\nObservation\n\n\n\n\nEnvoi d’une trame entière d’un coup (9 Ko)\nDes trames arrivent remplies de zéros, décrochage en 3 à 8 s\n\n\nDécoupage en blocs de 1 520 octets\nPlus aucune trame corrompue, mais décrochage après environ 25 s\n\n\nSans écran, ou avec une priorité de tâche plus haute\nAucun changement\n\n\nEnvoi continu, sans pause entre les trames\n333 s sans aucune erreur : 10 225 trames, 93 Mo\n\n\n\nDeux causes en ressortent. La première tient à la taille des envois : au-delà de 1 520 octets, la taille maximale d’un transfert SPI vers le module, les données arrivaient corrompues. La seconde tient aux pauses entre les rafales : avec une trame toutes les 33 ms, le module finit par décrocher, alors qu’en envoi continu il tient. Je pense que le mode d’économie d’énergie du module se déclenche pendant ces pauses et se réveille mal, mais cette hypothèse reste à vérifier.\nJ’ai aussi ajouté une relance automatique : si le module ne répond plus trois fois de suite, la carte le coupe brièvement puis le redémarre, et le flux reprend sans intervention. Ces trois règles, des blocs de 1 520 octets, un envoi continu et la relance automatique, sont retenues pour le firmware du prototype A.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Tests des modules"
+    ]
   },
   {
-    "objectID": "travaux/projet5.html#démarche",
-    "href": "travaux/projet5.html#démarche",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
-    "section": "Démarche",
-    "text": "Démarche\nL’équipe travaille en sprints agiles et tient un cahier de laboratoire (décisions, justifications, analyse des échecs). Pour limiter les risques, la priorité est donnée à un produit minimum : cartographie 2D et transmission brute des données LiDAR d’abord, puis l’IA et le rendu 3D. Chaque capteur est validé sur une carte de développement Nucleo avant la fabrication du PCB."
+    "objectID": "travaux/scanner3d/tests.html#lidar",
+    "href": "travaux/scanner3d/tests.html#lidar",
+    "title": "Scanner 3D : tests des modules",
+    "section": "LiDAR",
+    "text": "LiDAR\nEn attendant le capteur réel, un coéquipier a développé sur le kit un simulateur de LiDAR qui produit des cartes de profondeur au format du VL53L9CX, ainsi que l’acquisition de la caméra. Comme la démo Wi-Fi envoie des trames de la même taille (54 × 42 zones), il sera plus simple de réunir les deux parties.\n📁 Code et compte rendu des tests sur GitHub\n\n  \n     Prototypes et carte fille\n  \n  \n    Avancement",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Tests des modules"
+    ]
   },
   {
-    "objectID": "travaux/projet5.html#avancement",
-    "href": "travaux/projet5.html#avancement",
-    "title": "Scanner 3D portable à LiDAR (en cours)",
-    "section": "Avancement",
-    "text": "Avancement\nValidation de la centrale inertielle. J’ai mis en service la carte d’évaluation STEVAL-MKI227KA (LSM6DSV16X) sur une NUCLEO-F410RB en I2C :\n\nscan du bus I2C et identification du capteur par son registre WHO_AM_I ;\nconfiguration de l’accéléromètre et du gyroscope à 30 Hz par lecture et écriture directe des registres avec la HAL ;\naffichage des accélérations, vitesses angulaires et température sur le port série, avec un guide de câblage et de dépannage pour l’équipe.\n\nProchaines étapes : intégration du LiDAR VL53L9CX, puis conception du PCB.\n📁 Dépôt GitHub du projet\n\n  Retour aux projets"
+    "objectID": "travaux/scanner3d/prototypes.html",
+    "href": "travaux/scanner3d/prototypes.html",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "",
+    "text": "Face avant de la carte fille du prototype A, rendue à partir du fichier KiCad routé",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet3.html#en-bref",
-    "href": "travaux/projet3.html#en-bref",
-    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
-    "section": "En bref",
-    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet de programmation orientée objet, ENSEA, 2025–2026\n\n\nLangage\nJava (Swing, AWT)\n\n\nTaille\nEnviron 1 000 lignes réparties en une vingtaine de classes"
+    "objectID": "travaux/scanner3d/prototypes.html#deux-prototypes-pour-limiter-les-risques",
+    "href": "travaux/scanner3d/prototypes.html#deux-prototypes-pour-limiter-les-risques",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Deux prototypes pour limiter les risques",
+    "text": "Deux prototypes pour limiter les risques\nLe LiDAR VL53L9CX est un composant récent, livré en boîtier LGA et piloté en I3C, un bus encore peu répandu. Plutôt que de tout miser sur une carte complète dès le départ, nous avons choisi d’avancer en deux prototypes.\n\n\n\n\n\n\n\n\nPrototype\nPrincipe\nÉtat\n\n\n\n\nA\nCarte fille enfichée sur le kit STM32N6570-DK, qui fournit le calcul, la caméra et l’écran\nSchéma et routage faits\n\n\nC\nCarte autonome sur batterie autour d’un STM32H7S3 (LQFP-144), qui reprendra les blocs LiDAR, IMU et Wi-Fi validés sur A\nÀ venir\n\n\n\nTout a commencé fin septembre, quand j’ai créé le projet KiCad et saisi un premier schéma de carte d’extension pour le kit, avec le LiDAR et la centrale inertielle. Un choix important date de cette étape : piloter le LiDAR en I3C, pour laisser le connecteur caméra du kit (MIPI CSI-2) à la caméra couleur.\nEn octobre, j’ai aussi étudié une carte autonome autour d’un STM32H563, avec 89 composants. La règle « uniquement des composants ST » m’a obligé à revoir toute l’alimentation, car le chargeur de batterie et le convertisseur prévus au départ venaient de Texas Instruments. Le chargeur ST retenu, le STC4054, n’a pas de gestion de l’alimentation intégrée : je l’ai donc reconstruite avec une diode Schottky et un MOSFET canal P, pour que l’USB alimente le système quand il est branché et la batterie le reste du temps. Cette étude n’est pas poursuivie telle quelle, puisque la carte autonome sera le prototype C.\nDébut novembre, l’équipe a décidé de commencer par la carte fille. Le kit fournit déjà le microcontrôleur, la mémoire, la caméra et l’écran, ce qui écarte les parties les plus risquées comme le BGA ou la mémoire externe, et permet de tester le LiDAR, l’IMU et le Wi-Fi le plus tôt possible.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet3.html#le-jeu",
-    "href": "travaux/projet3.html#le-jeu",
-    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
-    "section": "Le jeu",
-    "text": "Le jeu\nLe joueur dirige un héros dans un donjon vu de dessus. Il doit atteindre le portail de sortie en évitant les ennemis et les pièges, dont certains se déplacent.\n\nNiveaux en fichiers texte : chaque caractère d’un fichier level.txt correspond à une tuile (mur, rocher, piège, portail…). On crée un nouveau niveau sans toucher au code.\nVies : une barre de cœurs animée perd une vie à chaque contact avec un ennemi ou un piège.\nSprint : la touche Maj fait courir le héros et vide une barre d’endurance, qui se recharge dès qu’il arrête de courir.\nÉcrans : écran titre, écran de défaite et écran de victoire avec bouton « Rejouer », gérés par un CardLayout.\nAnimations : le héros et les ennemis sont animés à partir de planches de sprites."
+    "objectID": "travaux/scanner3d/prototypes.html#la-carte-fille-en-chiffres",
+    "href": "travaux/scanner3d/prototypes.html#la-carte-fille-en-chiffres",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "La carte fille en chiffres",
+    "text": "La carte fille en chiffres\n\n\n\n\n\n\n\nFormat\nShield Arduino Uno R3, 68,6 × 53,3 mm, enfiché sous le kit\n\n\nCouches\n2 couches, plans de masse sur les deux faces\n\n\nComposants\n75 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805\n\n\nRoutage\n866 segments de piste et 120 vias\n\n\nSchéma\n6 feuilles, vérification électrique (ERC) sans erreur\n\n\nLogiciel\nKiCad 10, avec un générateur en Python pour le schéma et le placement initial",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet3.html#architecture",
-    "href": "travaux/projet3.html#architecture",
-    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
-    "section": "Architecture",
-    "text": "Architecture\nLe jeu repose sur trois moteurs indépendants, chacun cadencé par son propre Timer Swing (toutes les 50 ms) :\n\nRenderEngine dessine tous les objets affichables.\nPhysicEngine gère les déplacements et les collisions : un SolidSprite bloque le passage, un Sprite simple se traverse.\nGameEngine lit le clavier et gère l’état de la partie (victoire, défaite).\n\n\n\n\n\n\nclassDiagram\n    class Engine {\n        &lt;&lt;interface&gt;&gt;\n    }\n    class Displayable {\n        &lt;&lt;interface&gt;&gt;\n    }\n\n    class GameEngine\n    class PhysicEngine\n    class RenderEngine\n\n    Engine &lt;|.. GameEngine\n    Engine &lt;|.. PhysicEngine\n    Engine &lt;|.. RenderEngine\n\n    class Sprite\n    class SolidSprite\n    class PortalSprite\n    class TrapSprite\n    class DynamicSprite\n    class EnemySprite\n    class MovingTrapSprite\n\n    Displayable &lt;|.. Sprite\n\n    Sprite &lt;|-- SolidSprite\n    Sprite &lt;|-- PortalSprite\n    Sprite &lt;|-- TrapSprite\n\n    SolidSprite &lt;|-- DynamicSprite\n    DynamicSprite &lt;|-- EnemySprite\n    EnemySprite &lt;|-- MovingTrapSprite\n\n    class Playground\n    class Main"
+    "objectID": "travaux/scanner3d/prototypes.html#un-schéma-en-six-feuilles",
+    "href": "travaux/scanner3d/prototypes.html#un-schéma-en-six-feuilles",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Un schéma en six feuilles",
+    "text": "Un schéma en six feuilles\n\n\n\n\n\n\n\nFeuille\nContenu\n\n\n\n\nConnecteurs\nLes 4 barrettes Arduino qui s’enfichent dans le kit, un point de test pour vérifier sa tension d’entrées-sorties\n\n\nAlimentation\nTrois régulateurs ST à partir du 5 V du kit : LD39150 (3,3 V, 1,5 A), LDK130 (1,8 V et 1,2 V)\n\n\nLiDAR\nVL53L9CX, son oscillateur 24 MHz, un translateur I3C et trois translateurs de niveau pour ses signaux de commande\n\n\nIMU\nLSM6DSV16X sur le bus I2C du kit, avec ses deux interruptions\n\n\nWi-Fi\nModule ST67W611M1 (Wi-Fi 6 et Bluetooth LE) relié en SPI, avec un connecteur de service pour mettre à jour son firmware\n\n\nMécanique\nDeux trous pour fixer le module caméra à côté du LiDAR\n\n\n\n\nTrois tensions pour un seul capteur\nLe VL53L9CX réclame à lui seul trois alimentations : 3,3 V pour sa partie analogique et son laser, 1,8 V pour ses entrées-sorties et 1,2 V pour son cœur numérique. Comme son laser tire des pointes d’environ 0,75 A, le rail 3,3 V dispose de condensateurs de 22 µF placés au plus près du capteur, et le régulateur LD39150, en boîtier DPAK, repose sur une large zone de cuivre qui l’aide à dissiper sa chaleur.\n\n\nFaire dialoguer 3,3 V et 1,8 V\nLe kit travaille en 3,3 V et le LiDAR en 1,8 V, si bien que chaque signal qui passe de l’un à l’autre doit traverser un translateur. Le bus I3C (horloge et données) passe par un TCA39306, compatible jusqu’à 12,5 MHz, et les trois signaux de commande du capteur, XSHUT pour l’allumer, SYNC_IN pour déclencher les mesures et INTR pour signaler qu’une mesure est prête, passent chacun par un SN74LVC1T45.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet3.html#notions-de-poo-mises-en-œuvre",
-    "href": "travaux/projet3.html#notions-de-poo-mises-en-œuvre",
-    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
-    "section": "Notions de POO mises en œuvre",
-    "text": "Notions de POO mises en œuvre\n\nInterfaces : Displayable impose une méthode d’affichage et Engine une méthode de mise à jour, ce qui permet aux moteurs de traiter des listes d’objets sans connaître leur type exact.\nHéritage : Sprite porte une position et une image ; SolidSprite ajoute une hitbox ; DynamicSprite ajoute le mouvement ; EnemySprite et MovingTrapSprite spécialisent ce mouvement.\nPolymorphisme : chaque type de sprite redéfinit son affichage, par exemple pour animer une planche de sprites.\nSéparation des responsabilités : affichage, physique et logique de jeu évoluent indépendamment.\n\n\n  Retour aux projets"
+    "objectID": "travaux/scanner3d/prototypes.html#vérifier-chaque-composant-dans-sa-datasheet",
+    "href": "travaux/scanner3d/prototypes.html#vérifier-chaque-composant-dans-sa-datasheet",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Vérifier chaque composant dans sa datasheet",
+    "text": "Vérifier chaque composant dans sa datasheet\nAvant le routage, j’ai relu chaque composant actif datasheet en main, et cette revue a évité plusieurs erreurs qui auraient rendu la carte inutilisable. Le translateur I3C prévu au départ était limité à 1,98 V de chaque côté, donc incompatible avec le 3,3 V du kit : je l’ai remplacé par le TCA39306, câblé selon le schéma d’application de sa datasheet. Le condensateur de découplage de l’oscillateur était relié au 3,3 V, alors que l’oscillateur est alimenté en 1,8 V. Une broche du LiDAR est notée VSS (la masse) dans la datasheet mais VPP sur les cartes d’évaluation de ST ; elle passe donc par une résistance de 0 Ω qu’on pourra retirer si ST confirme qu’il s’agit bien de VPP. Enfin, les empreintes du LiDAR, du module Wi-Fi et de l’IMU, récupérées sur des bibliothèques en ligne, ont été comparées aux dessins des datasheets ST, ce qui m’a permis de corriger le contour d’encombrement mal formé de celle de l’IMU.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#en-bref",
-    "href": "travaux/projet1.html#en-bref",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
-    "section": "En bref",
-    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet de 1ʳᵉ année, ENSEA, 2025–2026\n\n\nÉquipe\n5 étudiants\n\n\nMon rôle\nSchéma et routage du PCB, firmware et tests du capteur ToF et du module radio\n\n\nOutils\nKiCad, STM32CubeIDE (HAL), C, PuTTY, Onshape, Git/GitHub"
+    "objectID": "travaux/scanner3d/prototypes.html#affectation-des-broches",
+    "href": "travaux/scanner3d/prototypes.html#affectation-des-broches",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Affectation des broches",
+    "text": "Affectation des broches\nTous les signaux passent par les connecteurs Arduino du kit. J’ai vérifié chaque broche dans STM32CubeMX et sur le schéma du kit, pour éviter les conflits avec ses propres périphériques.\n\n\n\nBroche Arduino\nPort du STM32N6\nSignal\n\n\n\n\nD0 / D1\nPF6 / PD5\nUART du module Wi-Fi\n\n\nD2\nPD0\nWi-Fi prêt (SPI_RDY, interruption)\n\n\nD3 / D4\nPE9 / PH5\nDéclenchement et interruption du LiDAR\n\n\nD5 / D9\nPE10 / PE14\nInterruptions INT1 et INT2 de l’IMU\n\n\nD7\nPD6\nActivation du module Wi-Fi\n\n\nD8\nPE7\nAllumage du LiDAR (XSHUT)\n\n\nD10 à D13\nPA3, PG2, PH8, PE15\nSPI5 vers le module Wi-Fi\n\n\nD14 / D15\nPC1 / PH9\nBus I3C du LiDAR et de l’IMU\n\n\n\nCette vérification a évité au moins un conflit : INT2 de l’IMU devait aller sur D6, mais sa ligne d’interruption est déjà utilisée par un bouton du kit, alors je l’ai déplacée sur D9.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#objectif",
-    "href": "travaux/projet1.html#objectif",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
-    "section": "Objectif",
-    "text": "Objectif\nPC_BOT est un petit robot à roues destiné à cartographier une pièce. Plusieurs robots se placent sur le périmètre, se déplacent de façon autonome en évitant les obstacles et échangent leurs positions par radio. Chaque robot transmet en continu à une station de base ses distances aux obstacles, son orientation, sa vitesse et son accélération, pour reconstruire une représentation 2D de la pièce."
+    "objectID": "travaux/scanner3d/prototypes.html#placement-et-routage",
+    "href": "travaux/scanner3d/prototypes.html#placement-et-routage",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Placement et routage",
+    "text": "Placement et routage\nLe placement découle de la façon dont on tient le scanner, comme un appareil photo, écran tourné vers soi. Le LiDAR et la caméra regardent donc tous les deux vers la scène : le module caméra se fixe sur la carte fille juste à côté du LiDAR, ce qui les garde alignés et simplifie l’étalonnage. L’IMU est placée près du LiDAR, sur la même carte rigide, pour que leur position relative ne change jamais. L’antenne du module Wi-Fi se trouve en bord de carte, entourée d’une zone sans cuivre sur les deux faces comme le demande sa datasheet, et les barrettes Arduino sont sur la face arrière pour s’enficher dans le kit.\n\n\n\n\n\n\n\nFace arrière : les quatre barrettes Arduino qui s’enfichent dans le kit et le plan de masse",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#cahier-des-charges",
-    "href": "travaux/projet1.html#cahier-des-charges",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
-    "section": "Cahier des charges",
-    "text": "Cahier des charges\n\n\n\n\n\n\n\nFonction\nSolution retenue\n\n\n\n\nMobilité autonome\n2 motoréducteurs CC pilotés en PWM par un driver DRV8411A\n\n\nPerception des obstacles\nCapteur temps de vol VL53L0X (I2C)\n\n\nOrientation et mouvement\nCentrale inertielle LSM6DSOX (I2C)\n\n\nCommunication\nModule radio nRF24L01+ à 2,4 GHz (SPI)\n\n\nÉnergie\nBatterie Li-ion 18650 (3400 mAh), chargeur BQ25896 via USB-C, régulateur 3,3 V\n\n\nUnité centrale\nMicrocontrôleur STM32G431KBT6"
+    "objectID": "travaux/scanner3d/prototypes.html#un-schéma-généré-par-un-script",
+    "href": "travaux/scanner3d/prototypes.html#un-schéma-généré-par-un-script",
+    "title": "Scanner 3D : prototypes et carte fille",
+    "section": "Un schéma généré par un script",
+    "text": "Un schéma généré par un script\nLe schéma et le placement initial n’ont pas été dessinés à la main. Ils sont produits par des scripts Python qui écrivent directement les fichiers KiCad, avec les composants, leurs liaisons et la position des empreintes bloc par bloc. Quand la liste des composants change, la modification se répercute dans tout le projet, ce qui limite les erreurs de recopie. Une fois les retouches manuelles commencées dans KiCad, en revanche, on ne relance plus les scripts.\n📁 Fichiers KiCad de la carte fille sur GitHub\n\n  \n     Présentation\n  \n  \n    Tests des modules",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Prototypes et carte fille"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#architecture-matérielle",
-    "href": "travaux/projet1.html#architecture-matérielle",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
-    "section": "Architecture matérielle",
-    "text": "Architecture matérielle\n\n\n\n\n\ngraph LR\n    MCU[STM32G431KBT6]\n\n    subgraph BUS_I2C [Bus I2C]\n        TOF[Capteur ToF VL53L0X]\n        IMU[IMU LSM6DSOX]\n        BQ[Chargeur BQ25896]\n    end\n\n    subgraph BUS_SPI [Bus SPI]\n        NRF[Module nRF24L01+]\n    end\n\n    subgraph POWER [Alimentation]\n        BAT[Batterie 18650]\n        USB[Prise USB-C]\n    end\n\n    subgraph MOTORS [Motorisation]\n        DRV[Driver DRV8411A]\n        M1[Moteurs CC]\n    end\n\n    MCU -- \"SDA / SCL\" --- BUS_I2C\n    MCU -- \"MOSI / MISO / SCK\" --- BUS_SPI\n    MCU -- \"PWM\" --- DRV\n    DRV --- M1\n\n    USB -- \"Charge\" --- BQ\n    BAT -- \"Énergie\" --- BQ\n    BQ -- \"VCC\" --- MCU\n\n    NRF -. \"Radio 2,4 GHz\" .-&gt; Station[Station de base]\n\n\n\n\n\n\nLes capteurs (ToF, IMU, chargeur) partagent un bus I2C avec des pull-up de 4,7 kΩ. Le module radio est sur un bus SPI, plus rapide et full-duplex, pour envoyer les données en continu. Le STM32 se programme et se débogue par un connecteur ST-LINK (SWD)."
+    "objectID": "travaux/pcbot/firmware.html",
+    "href": "travaux/pcbot/firmware.html",
+    "title": "PC_BOT : firmware",
+    "section": "",
+    "text": "Quand nous avons commencé le développement, la carte finale n’était pas encore fabriquée. Nous avons donc validé chaque périphérique seul, sur une carte de développement Nucleo-L476RG (STM32L476) programmée avec STM32CubeIDE et la bibliothèque HAL de ST. Les résultats s’affichent dans un terminal série (PuTTY), grâce à la fonction printf redirigée vers l’UART2 que le câble USB de la Nucleo relie au PC.\n\n\n\n\n\ngraph LR\n    A[\"Test seul&lt;br/&gt;sur Nucleo\"] --&gt; B[\"Résultat validé&lt;br/&gt;dans PuTTY\"] --&gt; C[\"Portage sur la&lt;br/&gt;carte finale (STM32G431)\"]\n\n\n\n\n\n\nL’intérêt de cette démarche est de séparer les problèmes. Si un capteur qui fonctionnait sur la Nucleo ne répond plus sur la carte finale, c’est le matériel qu’il faut soupçonner (une soudure, une piste), pas le code.\n\n\n\nCarte de test\nNucleo-L476RG (STM32L476RG)\n\n\nEnvironnement\nSTM32CubeIDE, STM32CubeMX, HAL, C\n\n\nDébogage\nST-LINK, printf sur UART2 à 115 200 bauds, PuTTY",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#ce-que-jai-fait",
-    "href": "travaux/projet1.html#ce-que-jai-fait",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
-    "section": "Ce que j’ai fait",
-    "text": "Ce que j’ai fait\nConception du PCB (KiCad). Schéma complet puis routage d’une carte 4 couches en composants CMS : microcontrôleur, chaîne de charge Li-ion (BQ25896 avec son inductance de 1 µH, connecteur USB-C), régulation 3,3 V, driver moteur, connecteurs des capteurs et du module radio, LED d’état et boutons. Chaque choix de composant a été vérifié dans sa datasheet.\nFirmware C (STM32CubeIDE). Avant d’avoir la carte finale, chaque capteur a été validé sur une carte de développement STM32 :\n\nCapteur ToF : lecture des distances en I2C. Le capteur détecte les obstacles d’environ 3 cm à un peu moins d’un mètre, avec une portée qui varie selon la lumière ambiante.\nLiaison radio : communication entre deux cartes STM32 équipées chacune d’un nRF24L01+, en émission et en réception, avec affichage des trames reçues dans PuTTY.\n\nAssemblage et mise en service. Soudure des composants CMS, puis tests capteur par capteur sur la carte finale."
+    "objectID": "travaux/pcbot/firmware.html#la-démarche-un-périphérique-à-la-fois",
+    "href": "travaux/pcbot/firmware.html#la-démarche-un-périphérique-à-la-fois",
+    "title": "PC_BOT : firmware",
+    "section": "",
+    "text": "Quand nous avons commencé le développement, la carte finale n’était pas encore fabriquée. Nous avons donc validé chaque périphérique seul, sur une carte de développement Nucleo-L476RG (STM32L476) programmée avec STM32CubeIDE et la bibliothèque HAL de ST. Les résultats s’affichent dans un terminal série (PuTTY), grâce à la fonction printf redirigée vers l’UART2 que le câble USB de la Nucleo relie au PC.\n\n\n\n\n\ngraph LR\n    A[\"Test seul&lt;br/&gt;sur Nucleo\"] --&gt; B[\"Résultat validé&lt;br/&gt;dans PuTTY\"] --&gt; C[\"Portage sur la&lt;br/&gt;carte finale (STM32G431)\"]\n\n\n\n\n\n\nL’intérêt de cette démarche est de séparer les problèmes. Si un capteur qui fonctionnait sur la Nucleo ne répond plus sur la carte finale, c’est le matériel qu’il faut soupçonner (une soudure, une piste), pas le code.\n\n\n\nCarte de test\nNucleo-L476RG (STM32L476RG)\n\n\nEnvironnement\nSTM32CubeIDE, STM32CubeMX, HAL, C\n\n\nDébogage\nST-LINK, printf sur UART2 à 115 200 bauds, PuTTY",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
   },
   {
-    "objectID": "travaux/projet1.html#ce-que-jen-retiens",
-    "href": "travaux/projet1.html#ce-que-jen-retiens",
-    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "objectID": "travaux/pcbot/firmware.html#capteur-de-distance-tof-vl53l0x",
+    "href": "travaux/pcbot/firmware.html#capteur-de-distance-tof-vl53l0x",
+    "title": "PC_BOT : firmware",
+    "section": "Capteur de distance ToF (VL53L0X)",
+    "text": "Capteur de distance ToF (VL53L0X)\nLe VL53L0X mesure une distance en chronométrant l’aller-retour d’une impulsion laser infrarouge. Il communique en I2C à l’adresse 0x52, ici sur l’I2C1 de la Nucleo (PB8 pour SCL, PB9 pour SDA).\nDans une première version, j’ai écrit l’initialisation à la main, registre par registre, avec les valeurs trouvées dans la documentation. Le programme vérifiait bien l’identifiant du capteur (0xEE), mais la séquence complète, calibration comprise, est longue et il est facile de s’y tromper.\nJ’ai donc fini par intégrer l’API VL53L0X fournie par ST, qui s’occupe de la calibration. L’initialisation suit les étapes prévues par le constructeur et chacune affiche son code d’erreur, ce qui permet de voir tout de suite laquelle échoue.\ndev.I2cDevAddr = 0x52;\ndev.I2cHandle  = &hi2c1;\n\nVL53L0X_DataInit(&dev);                                // données internes\nVL53L0X_StaticInit(&dev);                              // config de base\nVL53L0X_PerformRefCalibration(&dev, &vhv, &phase);     // calibration\nVL53L0X_PerformRefSpadManagement(&dev, &spads, &type); // choix des SPAD\nVL53L0X_SetDeviceMode(&dev, VL53L0X_DEVICEMODE_SINGLE_RANGING);\n\nwhile (1) {\n    VL53L0X_PerformSingleRangingMeasurement(&dev, &measure);\n    if (measure.RangeStatus == 0)                      // mesure valide\n        printf(\"Distance: %d mm\\r\\n\", measure.RangeMilliMeter);\n    HAL_Delay(100);                                    // 10 mesures/s\n}\nLe capteur détecte ainsi les obstacles d’environ 3 cm à un peu moins d’un mètre, à raison de 10 mesures par seconde. Sa portée dépend beaucoup de la lumière ambiante et devient nettement plus grande dans le noir.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/firmware.html#liaison-radio-nrf24l01",
+    "href": "travaux/pcbot/firmware.html#liaison-radio-nrf24l01",
+    "title": "PC_BOT : firmware",
+    "section": "Liaison radio (nRF24L01+)",
+    "text": "Liaison radio (nRF24L01+)\nLe nRF24L01+ est un émetteur-récepteur à 2,4 GHz piloté en SPI. Pour le tester, nous avons équipé deux Nucleo d’un module chacune : un appui sur le bouton de la première allume ou éteint, à distance, la LED de la seconde.\nAvant de s’occuper de la radio, chaque carte vérifie le SPI : au démarrage, elle relit un registre du module (SETUP_RETR) et affiche sa valeur. Si l’on retrouve 0x1A, la valeur écrite à l’initialisation, le câblage est bon ; sinon, inutile de chercher plus loin.\nLes deux cartes partagent la même configuration.\n\n\n\n\n\n\n\nParamètre\nValeur\n\n\n\n\nCanal\n76, soit 2476 MHz (au-dessus des canaux Wi-Fi les plus utilisés)\n\n\nDébit et puissance\n1 Mbit/s, 0 dBm\n\n\nAdresse\n5 octets, identique sur l’émetteur et le récepteur\n\n\nFiabilité\nAccusé de réception automatique, jusqu’à 10 renvois espacés de 500 µs, CRC sur 2 octets\n\n\nBroches\nSPI1, CE sur PA10, CSN sur PB10\n\n\n\n\n\n\n\n\nsequenceDiagram\n    participant U as Utilisateur\n    participant E as Nucleo émettrice\n    participant R as Nucleo réceptrice\n    U-&gt;&gt;E: appui sur le bouton\n    E-&gt;&gt;R: commande 0x01 (allumer)\n    R--&gt;&gt;E: accusé de réception\n    R-&gt;&gt;R: LED allumée\n    E-&gt;&gt;U: « Succès » dans PuTTY\n    U-&gt;&gt;E: nouvel appui\n    E-&gt;&gt;R: commande 0x02 (éteindre)\n    R--&gt;&gt;E: accusé de réception\n    R-&gt;&gt;R: LED éteinte\n\n\n\n\n\n\nAprès chaque envoi, l’émetteur surveille le registre d’état du module pour savoir si le message est bien arrivé. Le bit TX_DS indique que le récepteur a confirmé la réception, le bit MAX_RT qu’il n’a pas répondu malgré tous les renvois. L’émetteur affiche alors « Succès » ou « Échec » dans le terminal, ce qui permet aussi d’éprouver la portée de la liaison.\nEn pratique, la commande passe de façon fiable d’une carte à l’autre et l’accusé de réception remonte bien jusqu’à l’émetteur.\n🎬 Vidéos du test radio sur la page GitHub du projet",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/firmware.html#centrale-inertielle-lsm6dsox",
+    "href": "travaux/pcbot/firmware.html#centrale-inertielle-lsm6dsox",
+    "title": "PC_BOT : firmware",
+    "section": "Centrale inertielle (LSM6DSOX)",
+    "text": "Centrale inertielle (LSM6DSOX)\nPour la centrale inertielle, un programme de test est prêt pour le jour de son intégration. Il vérifie d’abord que le capteur répond sur le bus I2C et que son registre d’identification WHO_AM_I vaut bien 0x6C, puis le configure à 104 Hz, avec une pleine échelle de ±2 g pour l’accéléromètre et de ±250 °/s pour le gyroscope. Il affiche ensuite en continu l’accélération en mg, la vitesse angulaire et la température. Posé à plat sur une table, le capteur doit indiquer environ +1000 mg sur l’axe Z, ce qui correspond à la gravité.\nLe driver est découpé comme l’API du VL53L0X, en une couche portable et une couche d’adaptation au microcontrôleur. Pour passer de la carte de test au STM32G431, il suffira de changer la seconde.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/firmware.html#logique-de-navigation",
+    "href": "travaux/pcbot/firmware.html#logique-de-navigation",
+    "title": "PC_BOT : firmware",
+    "section": "Logique de navigation",
+    "text": "Logique de navigation\nLe module de contrôle des moteurs prévoit un premier comportement autonome, volontairement simple et entièrement fondé sur le capteur ToF.\n\n\n\n\n\nstateDiagram-v2\n    [*] --&gt; Avance\n    Avance --&gt; Arret : obstacle à moins de 30 cm\n    Arret --&gt; Virage : 200 ms\n    Virage --&gt; Avance : virage de 90° à droite\n\n\n\n\n\n\nLes moteurs sont commandés en PWM par un timer du STM32. La durée du virage reste à calibrer sur le robot, puisqu’elle dépend du diamètre des roues, de leur écartement et de la vitesse choisie.\n📁 Code source des tests sur GitHub\n\n  \n     Électronique et PCB\n  \n  \n    Résultats et bilan",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Firmware"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/bilan.html",
+    "href": "travaux/pcbot/bilan.html",
+    "title": "PC_BOT : résultats et bilan",
+    "section": "",
+    "text": "Étape\nÉtat\n\n\n\n\nSchéma, PCB et BOM sous KiCad\n✅ Terminé\n\n\nModèle 3D (Onshape)\n✅ Terminé\n\n\nTest du capteur ToF\n✅ Validé sur carte de développement\n\n\nTest de la liaison radio entre deux cartes\n✅ Validé sur carte de développement\n\n\nCommunication entre robots (réseau nRF)\n⏳ À faire\n\n\nCarte 2D de la pièce à partir du ToF et de l’IMU\n⏳ À faire\n\n\nStockage des données et représentation de la pièce\n⏳ À faire\n\n\n\nLa partie matérielle et les briques de base du firmware sont en place. Ce qui reste relève surtout du logiciel à l’échelle du système : faire coopérer plusieurs robots et exploiter leurs mesures.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Résultats et bilan"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/bilan.html#avancement",
+    "href": "travaux/pcbot/bilan.html#avancement",
+    "title": "PC_BOT : résultats et bilan",
+    "section": "",
+    "text": "Étape\nÉtat\n\n\n\n\nSchéma, PCB et BOM sous KiCad\n✅ Terminé\n\n\nModèle 3D (Onshape)\n✅ Terminé\n\n\nTest du capteur ToF\n✅ Validé sur carte de développement\n\n\nTest de la liaison radio entre deux cartes\n✅ Validé sur carte de développement\n\n\nCommunication entre robots (réseau nRF)\n⏳ À faire\n\n\nCarte 2D de la pièce à partir du ToF et de l’IMU\n⏳ À faire\n\n\nStockage des données et représentation de la pièce\n⏳ À faire\n\n\n\nLa partie matérielle et les briques de base du firmware sont en place. Ce qui reste relève surtout du logiciel à l’échelle du système : faire coopérer plusieurs robots et exploiter leurs mesures.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Résultats et bilan"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/bilan.html#difficultés-rencontrées",
+    "href": "travaux/pcbot/bilan.html#difficultés-rencontrées",
+    "title": "PC_BOT : résultats et bilan",
+    "section": "Difficultés rencontrées",
+    "text": "Difficultés rencontrées\nLa première difficulté a été de tout faire tenir sur 80 × 60 mm : un chargeur à découpage, un pont en H, un microcontrôleur et une radio. Il a fallu reprendre le placement de nombreuses fois, et le choix d’un PCB 4 couches, avec des plans de masse et d’alimentation dédiés, a libéré les couches extérieures pour les signaux.\nLa soudure a été la deuxième. Les boîtiers sans pattes visibles, comme le LGA-14 de la centrale inertielle ou le WQFN-24 du chargeur, sont difficiles à souder au fer, et une seule erreur de routage ou de soudure peut provoquer un court-circuit qui abîme la carte et ses capteurs. C’est pour cela que nous avons testé chaque bloc séparément.\nCertains capteurs se sont aussi révélés plus compliqués que prévu. Le VL53L0X, par exemple, ne se configure pas en écrivant simplement quelques registres, et il a fallu passer par l’API de ST pour obtenir des mesures fiables.\nEnfin, travailler à cinq sur un même dépôt n’a pas été simple. Avec plusieurs branches ouvertes en parallèle, une partie du code n’avait jamais rejoint la branche principale. En fin de projet, j’ai donc réorganisé le dépôt GitHub : j’ai regroupé le code utile sur main, archivé les anciennes branches, supprimé les fichiers de compilation et rangé le tout en dossiers firmware/, hardware/ et docs/.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Résultats et bilan"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/bilan.html#ce-que-jen-retiens",
+    "href": "travaux/pcbot/bilan.html#ce-que-jen-retiens",
+    "title": "PC_BOT : résultats et bilan",
     "section": "Ce que j’en retiens",
-    "text": "Ce que j’en retiens\nLa conception du PCB a été la partie la plus longue et la plus formatrice : partir d’un cahier des charges réel pour aboutir à une carte fabriquée. Le projet m’a aussi appris qu’une erreur de routage ou de soudure peut vite provoquer un court-circuit et endommager la carte et ses capteurs, d’où l’importance de tester chaque bloc séparément.\n📁 Dépôt GitHub du projet (schémas KiCad, BOM, firmware de test)\n\n  Retour aux projets"
+    "text": "Ce que j’en retiens\nLa conception du PCB a été la partie la plus longue, mais aussi la plus formatrice : partir d’un vrai cahier des charges pour arriver à une carte fabriquée. J’y ai appris à lire une datasheet pour choisir un composant et dimensionner ce qui l’entoure, à organiser un schéma en blocs, et à penser le routage en fonction du bruit, de la chaleur et du montage à la main.\nCôté firmware, valider chaque capteur seul avant de l’intégrer s’est révélé indispensable. Quand quelque chose ne marche pas, on sait tout de suite si le problème vient du code ou du matériel.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Résultats et bilan"
+    ]
   },
   {
-    "objectID": "contact.html",
-    "href": "contact.html",
-    "title": "Contact",
+    "objectID": "travaux/pcbot/bilan.html#et-ensuite",
+    "href": "travaux/pcbot/bilan.html#et-ensuite",
+    "title": "PC_BOT : résultats et bilan",
+    "section": "Et ensuite ?",
+    "text": "Et ensuite ?\nLa prochaine étape consiste à porter les programmes de test sur la carte finale, en les adaptant au STM32G431 et à son plan de broches. Il faudra ensuite combiner les capteurs, l’IMU pour suivre l’orientation et le déplacement du robot, le ToF pour repérer les murs et les obstacles. Une fois que chaque robot saura où il est, un réseau radio lui permettra de partager sa position avec les autres et avec la station de base, qui pourra alors stocker les mesures et en tirer un plan 2D de la pièce.\n📁 Dépôt GitHub du projet (schémas KiCad, BOM, Gerber, firmware de test)\n\n  \n     Firmware\n  \n  \n    Retour aux projets",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Résultats et bilan"
+    ]
+  },
+  {
+    "objectID": "travaux/projet4.html",
+    "href": "travaux/projet4.html",
+    "title": "Écran magique sur FPGA (VHDL)",
     "section": "",
-    "text": "E-mailelnmoat@gmail.com\n  E-mail ENSEAmoatsembellh.elnemrawi@ensea.fr\n  LinkedInlinkedin.com/in/elnmoat\n  GitHubgithub.com/elnmoat\n\n Télécharger mon CV"
+    "text": "Cadre\nProjet de TP FPGA, ENSEA, 2026–2027\n\n\nÉquipe\nBinôme\n\n\nMatériel\nCarte DE10-Nano (FPGA Intel Cyclone V SoC 5CSEBA6U23I7), carte mezzanine avec 2 encodeurs rotatifs et 10 LED\n\n\nOutils\nVHDL, Quartus Prime, NVC et Surfer (simulation), VLC avec un adaptateur HDMI vers USB\n\n\nRésultat\nÉcran magique complet : dessin en 720×480 par HDMI, trait mémorisé, effacement par bouton"
+  },
+  {
+    "objectID": "travaux/projet4.html#en-bref",
+    "href": "travaux/projet4.html#en-bref",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "",
+    "text": "Cadre\nProjet de TP FPGA, ENSEA, 2026–2027\n\n\nÉquipe\nBinôme\n\n\nMatériel\nCarte DE10-Nano (FPGA Intel Cyclone V SoC 5CSEBA6U23I7), carte mezzanine avec 2 encodeurs rotatifs et 10 LED\n\n\nOutils\nVHDL, Quartus Prime, NVC et Surfer (simulation), VLC avec un adaptateur HDMI vers USB\n\n\nRésultat\nÉcran magique complet : dessin en 720×480 par HDMI, trait mémorisé, effacement par bouton"
+  },
+  {
+    "objectID": "travaux/projet4.html#objectif",
+    "href": "travaux/projet4.html#objectif",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "Objectif",
+    "text": "Objectif\nLe but était de recréer en numérique l’écran magique, ce jouet où deux boutons rotatifs déplacent un stylet qui dessine sur l’écran. Ici, les boutons sont deux encodeurs rotatifs et le dessin s’affiche par la sortie HDMI de la carte.\nNous avons avancé brique par brique, toujours avec la même démarche : un schéma, le code VHDL, une simulation, puis le test sur la carte."
+  },
+  {
+    "objectID": "travaux/projet4.html#architecture",
+    "href": "travaux/projet4.html#architecture",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "Architecture",
+    "text": "Architecture\n\n\n\n\n\nflowchart LR\n    ENC_G[Encodeur gauche] --&gt; DEC_X[Décodeur X]\n    ENC_D[Encodeur droit] --&gt; DEC_Y[Décodeur Y]\n    DEC_X -- \"x stylet\" --&gt; A[Port A&lt;br/&gt;écriture]\n    DEC_Y -- \"y stylet\" --&gt; A\n    BTN[Bouton gauche] --&gt; CLR[Effacement]\n    CLR --&gt; A\n    A --&gt; RAM[(Mémoire dual-port&lt;br/&gt;720 × 480)]\n    CTRL[Contrôleur HDMI] -- \"adresse pixel\" --&gt; B[Port B&lt;br/&gt;lecture]\n    B --&gt; RAM\n    RAM -- \"couleur\" --&gt; ADV[Puce HDMI ADV7513]\n    CTRL -- \"HS / VS / DE\" --&gt; ADV\n    ADV --&gt; ECRAN([Écran])"
+  },
+  {
+    "objectID": "travaux/projet4.html#gestion-des-encodeurs",
+    "href": "travaux/projet4.html#gestion-des-encodeurs",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "1. Gestion des encodeurs",
+    "text": "1. Gestion des encodeurs\nUn encodeur rotatif fournit deux signaux A et B décalés d’un quart de période, et c’est l’ordre dans lequel ils changent qui donne le sens de rotation. Le décodeur détecte les fronts de A et de B, puis incrémente ou décrémente un compteur dont la taille est configurable.\nComme A et B ne sont pas synchronisés sur l’horloge du FPGA, ils passent d’abord par deux bascules, ce qui évite la métastabilité avant toute détection de front. Sur la carte, un problème inattendu est apparu : un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre G_TICK_DIV sous-échantillonne donc A et B toutes les millisecondes, ce qui supprime les rebonds sans faire rater de cran. Pour valider le tout, nous avons d’abord relié le compteur aux 10 LED de la carte, afin de lire sa valeur en binaire.\n\n\n\nStructure de détection de front et d’incrémentation du compteur\n\n\n\n\n\nSimulation de l’encodeur en rotation horaire puis anti-horaire (Surfer)"
+  },
+  {
+    "objectID": "travaux/projet4.html#contrôleur-hdmi",
+    "href": "travaux/projet4.html#contrôleur-hdmi",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "2. Contrôleur HDMI",
+    "text": "2. Contrôleur HDMI\nLe contrôleur ne produit lui-même aucune couleur. Il balaie l’écran pixel par pixel et indique, à chaque coup d’horloge, où il en est. Il s’appuie pour cela sur deux compteurs, l’un horizontal (858 coups par ligne), l’autre vertical (525 lignes par image). La zone parcourue est plus grande que l’image de 720×480 pixels, car les zones invisibles, le blanking, font partie de la norme et permettent à l’écran de reconnaître le mode 480p.\nUne image représente donc 858 × 525 = 450 450 coups d’horloge, soit 16,7 ms à 27 MHz, ce qui donne bien 60 images par seconde.\n\n\n\nSynchronisation horizontale : impulsion o_hdmi_hs et zone visible r_h_active sur deux lignes\n\n\n\n\n\nZoom sur le début de la zone visible : la coordonnée x démarre à 0 avec un cycle de retard compensé\n\n\nLa mémoire d’image est rangée ligne par ligne, si bien que l’adresse du pixel (x, y) vaut x + y × 720, de 0 à 345 599.\n\n\n\nGénération de o_pixel_en et de o_pixel_address sur une image complète\n\n\nPour tester le contrôleur sur la carte, nous avons relié ses compteurs directement aux couleurs, le rouge suivant x et le vert suivant y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d’où les cases que l’on voit à l’écran.\n\n\n\nDégradé affiché dans VLC par la sortie HDMI de la carte"
+  },
+  {
+    "objectID": "travaux/projet4.html#déplacement-dun-pixel",
+    "href": "travaux/projet4.html#déplacement-dun-pixel",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "3. Déplacement d’un pixel",
+    "text": "3. Déplacement d’un pixel\nÀ cette étape, un seul pixel blanc s’affiche à la position donnée par les encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal Data Enable, et faire tourner les encodeurs sur l’horloge pixel à 27 MHz, afin que tout le design fonctionne sur une seule horloge."
+  },
+  {
+    "objectID": "travaux/projet4.html#mémorisation",
+    "href": "travaux/projet4.html#mémorisation",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "4. Mémorisation",
+    "text": "4. Mémorisation\nPour que le stylet laisse une trace, l’image est stockée dans une mémoire dual-port qui contient une case par pixel. Le port A écrit du blanc à la position du curseur, pendant que le port B relit en parallèle la case du pixel en cours de balayage et fournit directement la couleur envoyée à l’écran.\nEn 24 bits par pixel, l’image occuperait environ 8,3 Mbit et ne tiendrait pas dans les blocs mémoire du FPGA, qui en offrent environ 5,5. Chaque case est donc codée sur 8 bits. Au passage, le cycle de lecture de la mémoire remplace le registre ajouté à l’étape précédente et garde l’image bien alignée.\n\n\n\nVue des LUT du design dans Quartus : 219 ALUT utilisées pour la logique"
+  },
+  {
+    "objectID": "travaux/projet4.html#effacement",
+    "href": "travaux/projet4.html#effacement",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "5. Effacement",
+    "text": "5. Effacement\nIl suffit d’appuyer sur le bouton de l’encodeur gauche pour effacer l’écran. Comme le port B est réservé à l’affichage, l’effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l’effacement. Un signal s_clearing choisit entre les deux en basculant d’un coup l’adresse, la donnée et l’ordre d’écriture.\nL’effacement dure 345 600 / 27 MHz, soit environ 12,8 ms. C’est moins que la durée d’une image, si bien qu’il paraît instantané. Le stylet, lui, reste à sa place, et l’on peut reprendre le dessin tout de suite."
+  },
+  {
+    "objectID": "travaux/projet4.html#ce-que-jen-retiens",
+    "href": "travaux/projet4.html#ce-que-jen-retiens",
+    "title": "Écran magique sur FPGA (VHDL)",
+    "section": "Ce que j’en retiens",
+    "text": "Ce que j’en retiens\nCe projet m’a appris qu’un signal venant de l’extérieur doit toujours passer par des bascules avant d’être utilisé. J’ai aussi compris pourquoi un signal affecté dans un process ne change qu’au front d’horloge suivant, ce qui crée des décalages d’un cycle qu’il faut savoir compenser. Surtout, il m’a montré qu’une simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.\n\n  Retour aux projets"
+  },
+  {
+    "objectID": "travaux/projet2.html#en-bref",
+    "href": "travaux/projet2.html#en-bref",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "En bref",
+    "text": "En bref\n\n\n\n\n\n\n\nCadre\nTIPE, classes préparatoires, 2024–2025\n\n\nDémarche\nExpérience (2 prototypes) puis modélisation numérique\n\n\nOutils\nPython (NumPy, Matplotlib), Tracker (analyse vidéo), équations de Kane, Runge-Kutta d’ordre 4",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#contexte",
+    "href": "travaux/projet2.html#contexte",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Contexte",
+    "text": "Contexte\nLe wave glider est un drone de surface qui avance sans carburant. Il se compose d’un flotteur, qui reste à la surface, relié par un câble à un glider immergé équipé de pales inclinables. Quand la houle soulève puis abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. C’est ce qui lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.\nMa problématique était la suivante : comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d’énergie extérieur, alors que de nombreux paramètres entrent en jeu, comme la masse des composants, les dimensions du flotteur ou la longueur du câble ?",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#objectifs",
+    "href": "travaux/projet2.html#objectifs",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Objectifs",
+    "text": "Objectifs\nJe voulais d’abord mesurer la vitesse maximale du prototype selon les conditions de houle, puis trouver la longueur de câble qui maximise cette vitesse. Il s’agissait enfin d’estimer numériquement le rapport de masse optimal entre le glider et le flotteur, ainsi que le meilleur angle d’attaque des pales.",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#expérimentation",
+    "href": "travaux/projet2.html#expérimentation",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Expérimentation",
+    "text": "Expérimentation\nJ’ai construit deux prototypes. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, m’a permis de valider le principe. Le second, avec un glider de 43 g et un flotteur de 153,5 g, a été testé dans un bassin à vagues, avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie par les bords.\nJ’ai filmé les mouvements, puis je les ai analysés image par image avec Tracker. Pour chaque série, j’ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype, avant de comparer trois longueurs de câble : 3,5 cm, 4,7 cm et 5,2 cm.",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#modélisation",
+    "href": "travaux/projet2.html#modélisation",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Modélisation",
+    "text": "Modélisation\nLe modèle prend en compte la portance et la traînée sur les pales, le poids et la poussée d’Archimède, ainsi que la traînée du flotteur. Pour écrire les équations du mouvement, j’ai utilisé les équations de Kane. Cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie beaucoup le calcul pour deux corps reliés par un câble. On obtient deux équations différentielles couplées, l’une sur l’angle du câble, l’autre sur la vitesse horizontale du flotteur.\nJe les ai résolues avec un schéma de Runge-Kutta d’ordre 4 codé en Python, qui donne l’évolution de la vitesse du flotteur au cours du temps. La vitesse moyenne simulée est d’environ 0,08 m/s.",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#résultats",
+    "href": "travaux/projet2.html#résultats",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Résultats",
+    "text": "Résultats\nLa vitesse maximale est atteinte pour une hauteur de vague d’environ 2 cm, et la longueur de câble optimale pour le prototype n°2 se situe autour de 5,2 cm. La simulation donne un rapport de masse optimal proche de 1,5 et un angle d’attaque des pales idéal entre 20° et 30°.\nLe modèle a toutefois ses limites : il suppose que le flotteur suit parfaitement la houle, que l’angle du câble reste constant et que la trajectoire est plane. Pour aller plus loin, il faudrait embarquer un capteur pour mesurer directement le mouvement et utiliser un câble de longueur réglable.",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "travaux/projet2.html#diaporama-de-présentation",
+    "href": "travaux/projet2.html#diaporama-de-présentation",
+    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "section": "Diaporama de présentation",
+    "text": "Diaporama de présentation\nUtilisez les flèches pour faire défiler les diapositives. La documentation donne plus de détails sur le wave glider.\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n    \n    Précédent\n  \n  \n    \n    Suivant",
+    "crumbs": [
+      "Accueil",
+      "Mon TIPE : Waveglider",
+      "Présentation du TIPE"
+    ]
+  },
+  {
+    "objectID": "doc.html",
+    "href": "doc.html",
+    "title": "Documentation sur le wave glider",
+    "section": "",
+    "text": "Vidéo explicative sur YouTube",
+    "crumbs": [
+      "Mon TIPE : Waveglider",
+      "Documentation sur le sujet"
+    ]
+  },
+  {
+    "objectID": "doc.html#présentation",
+    "href": "doc.html#présentation",
+    "title": "Documentation sur le wave glider",
+    "section": "Présentation",
+    "text": "Présentation\nLiquid Robotics est une entreprise américaine spécialisée dans la robotique marine autonome. Elle conçoit et fabrique le Wave Glider, un drone de surface sans pilote (USV, Unmanned Surface Vehicle) alimenté par l’énergie solaire et par l’énergie des vagues, qu’il utilise pour se propulser. L’engin peut ainsi rester plusieurs mois d’affilée en mer pour collecter et transmettre des données océaniques.\nSes applications relèvent surtout de la défense, de la surveillance maritime, de l’industrie pétrolière et gazière et de la recherche scientifique. Il sert par exemple à surveiller des infrastructures pétrolières et gazières, l’atmosphère, l’activité sismique ou l’environnement. Dans le domaine de la défense, il participe à la lutte anti-sous-marine, au renseignement, à la surveillance et à la reconnaissance, tandis que la surveillance maritime l’utilise pour détecter des navires et protéger les côtes et les frontières. La recherche scientifique, enfin, s’en sert pour recueillir des données météorologiques, climatiques et sismiques en haute mer, mesurer l’acidification des océans ou suivre les écosystèmes et les populations de poissons.\nIl embarque des batteries et des capteurs atmosphériques et océanographiques utiles aux sciences du climat, des capteurs sismiques pour détecter les tremblements de terre et les tsunamis, ainsi que des caméras et des hydrophones pour la sécurité, la surveillance, la recherche ou la protection du milieu marin.\nDepuis 2007, des Wave Gliders ont été déployés de l’Arctique à l’océan Austral : pour suivre les grands requins blancs avec la chercheuse Barbara Block (Hopkins Marine Station), pour patrouiller dans des aires marines protégées contre la pêche illégale pour le compte du Foreign & Commonwealth Office britannique, ou encore pour évaluer la santé de la Grande Barrière de corail. Ils ont aussi collecté et transmis des données pendant des tempêtes extrêmes, et ont permis de détecter et de suivre un sous-marin diesel lors de l’exercice Unmanned Warrior en octobre 2016.",
+    "crumbs": [
+      "Mon TIPE : Waveglider",
+      "Documentation sur le sujet"
+    ]
+  },
+  {
+    "objectID": "doc.html#conception",
+    "href": "doc.html#conception",
+    "title": "Documentation sur le wave glider",
+    "section": "Conception",
+    "text": "Conception\nLe Wave Glider se compose de deux parties. Le flotteur, à peu près de la taille et de la forme d’une grande planche de surf, se déplace à la surface de l’océan. Sous lui, le glider (le support d’ailes) est suspendu par un câble de 4 à 8 mètres ; il porte un gouvernail pour se diriger et un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles, comme les turbulences, l’absence de courant ou un courant fort.\n \nLes ailes peuvent pivoter sur une plage d’environ 60 degrés, ce qui leur donne toujours une inclinaison favorable à la poussée du flotteur vers l’avant.\nLe Wave Glider exploite la différence de mouvement entre la surface de l’océan et l’eau plus calme en profondeur pour avancer. Plus précisément, quand la houle soulève puis abaisse le flotteur, le glider monte et descend avec lui : la portance et la traînée qui s’exercent alors sur les ailes produisent une force qui tire toujours le flotteur vers l’avant.\nAucun carburant n’est nécessaire, ce qui lui permet de rester en mer pendant de longues périodes.",
+    "crumbs": [
+      "Mon TIPE : Waveglider",
+      "Documentation sur le sujet"
+    ]
+  },
+  {
+    "objectID": "doc.html#évolutions",
+    "href": "doc.html#évolutions",
+    "title": "Documentation sur le wave glider",
+    "section": "Évolutions",
+    "text": "Évolutions\nLe 7 septembre 2017, Liquid Robotics a annoncé un Wave Glider de nouvelle génération, adapté aux mers très agitées (état de la mer 6 et plus) et aux eaux froides des hautes latitudes. Il embarque davantage de capteurs et dispose d’une plus grande capacité d’énergie et de stockage, nécessaire aux longues missions de surveillance maritime, de suivi environnemental et d’observation.",
+    "crumbs": [
+      "Mon TIPE : Waveglider",
+      "Documentation sur le sujet"
+    ]
+  },
+  {
+    "objectID": "projets.html",
+    "href": "projets.html",
+    "title": "Projets",
+    "section": "",
+    "text": "Scanner 3D portable à LiDAR (en cours)\n\n\n\nSTM32\n\nC\n\nLiDAR\n\nPCB\n\nSystèmes embarqués\n\n\n\nProjet de 2ᵉ année en équipe de 6 : un scanner portable qui cartographie une pièce en 2D et en 3D, du PCB sur mesure autour d’un STM32 et du LiDAR VL53L9CX jusqu’à…\n\n\n\n\n\n\n\n\n\n\n\n\nÉcran magique sur FPGA (VHDL)\n\n\n\nFPGA\n\nVHDL\n\nConception numérique\n\nHDMI\n\n\n\nTélécran numérique complet sur carte DE10-Nano : encodeurs rotatifs, contrôleur HDMI 720×480, mémoire d’image dual-port et effacement, conçus en VHDL, simulés puis validés…\n\n\n\n\n\n\n\n\n\n\n\n\nPC_BOT : robot mobile autonome à télémétrie sans fil\n\n\n\nPCB\n\nKiCad\n\nSTM32\n\nC\n\nSystèmes embarqués\n\n\n\nRobot mobile conçu de A à Z en équipe de 5 : PCB 4 couches sous KiCad autour d’un STM32, firmware C pour le capteur ToF (I2C) et la liaison radio nRF24L01+ (SPI), télémétrie…\n\n\n\n\n\n\n\n\n\n\n\n\nDungeon Explorer : jeu d’aventure 2D en Java\n\n\n\nJava\n\nSwing\n\nProgrammation orientée objet\n\n\n\nJeu 2D en Java/Swing conçu autour de trois moteurs (rendu, physique, logique) : niveaux chargés depuis des fichiers texte, ennemis et pièges, vies, sprint avec endurance…\n\n\n\n\n\n\n\n\n\n\n\n\nTIPE : modélisation dynamique d’un wave glider\n\n\n\nModélisation\n\nPython\n\nExpérimentation\n\nCPGE\n\n\n\nÉtude d’un drone marin propulsé uniquement par la houle : deux prototypes testés en bassin, mesures par analyse vidéo, puis modèle dynamique par les équations de Kane résolu…\n\n\n\n\n\nAucun article correspondant"
   },
   {
     "objectID": "index.html",
@@ -140,208 +514,410 @@
     "text": "Compétences\n\n  Conception numériqueVHDLFPGA (Intel Cyclone V)Quartus, SurferTestbenches\n  Embarqué et électroniqueSTM32, C bare-metalI2C, SPISchéma et PCB (KiCad)LTspice\n  ProgrammationPython, CAssembleur ARM, JavaSQLMachine learning (cours)\n  OutilsSTM32CubeIDEMatlab, SimulinkGit, GitHubTypst, LaTeX"
   },
   {
-    "objectID": "projets.html",
-    "href": "projets.html",
-    "title": "Projets",
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
     "section": "",
-    "text": "Scanner 3D portable à LiDAR (en cours)\n\n\n\nSTM32\n\nC\n\nLiDAR\n\nPCB\n\nSystèmes embarqués\n\n\n\nProjet de 2ᵉ année en équipe de 6 : un scanner portable qui cartographie une pièce en 2D et en 3D, du PCB sur mesure autour d’un STM32 et du LiDAR VL53L9CX jusqu’à…\n\n\n\n\n\n\n\n\n\n\n\n\nÉcran magique sur FPGA (VHDL)\n\n\n\nFPGA\n\nVHDL\n\nConception numérique\n\nHDMI\n\n\n\nTélécran numérique complet sur carte DE10-Nano : encodeurs rotatifs, contrôleur HDMI 720×480, mémoire d’image dual-port et effacement, conçus en VHDL, simulés puis validés…\n\n\n\n\n\n\n\n\n\n\n\n\nPC_BOT : robot mobile autonome à télémétrie sans fil\n\n\n\nPCB\n\nKiCad\n\nSTM32\n\nC\n\nSystèmes embarqués\n\n\n\nRobot mobile conçu de A à Z en équipe de 5 : PCB 4 couches sous KiCad autour d’un STM32, firmware C pour le capteur ToF (I2C) et la liaison radio nRF24L01+ (SPI), télémétrie…\n\n\n\n\n\n\n\n\n\n\n\n\nDungeon Explorer : jeu d’aventure 2D en Java\n\n\n\nJava\n\nSwing\n\nProgrammation orientée objet\n\n\n\nJeu 2D en Java/Swing conçu autour de trois moteurs (rendu, physique, logique) : niveaux chargés depuis des fichiers texte, ennemis et pièges, vies, sprint avec endurance…\n\n\n\n\n\n\n\n\n\n\n\n\nTIPE : modélisation dynamique d’un wave glider\n\n\n\nModélisation\n\nPython\n\nExpérimentation\n\nCPGE\n\n\n\nÉtude d’un drone marin propulsé uniquement par la houle : deux prototypes testés en bassin, mesures par analyse vidéo, puis modèle dynamique par les équations de Kane résolu…\n\n\n\n\n\nAucun article correspondant"
+    "text": "E-mailelnmoat@gmail.com\n  E-mail ENSEAmoatsembellh.elnemrawi@ensea.fr\n  LinkedInlinkedin.com/in/elnmoat\n  GitHubgithub.com/elnmoat\n\n Télécharger mon CV"
   },
   {
-    "objectID": "doc.html",
-    "href": "doc.html",
-    "title": "Documentation sur le wave glider",
-    "section": "",
-    "text": "Vidéo explicative sur YouTube",
-    "crumbs": [
-      "Mon TIPE : Waveglider",
-      "Documentation sur le sujet"
-    ]
-  },
-  {
-    "objectID": "doc.html#présentation",
-    "href": "doc.html#présentation",
-    "title": "Documentation sur le wave glider",
-    "section": "Présentation",
-    "text": "Présentation\nLiquid Robotics est une entreprise américaine spécialisée dans la robotique marine autonome. Elle conçoit et fabrique le Wave Glider, un drone de surface sans pilote (USV, Unmanned Surface Vehicle) alimenté par l’énergie solaire et par l’énergie des vagues, qu’il utilise pour se propulser. L’engin peut ainsi rester plusieurs mois d’affilée en mer pour collecter et transmettre des données océaniques.\nSes applications relèvent surtout de la défense, de la surveillance maritime, de l’industrie pétrolière et gazière et de la recherche scientifique, par exemple :\n\nla surveillance d’infrastructures pétrolières et gazières, de l’atmosphère, de l’activité sismique et de l’environnement ;\nla défense (lutte anti-sous-marine, renseignement, surveillance et reconnaissance) ;\nla surveillance maritime (détection de navires pour la sécurité des côtes et des frontières) ;\nla recherche scientifique (données météorologiques, climatiques et sismiques en haute mer, mesure de l’acidification des océans, suivi des écosystèmes et des populations de poissons).\n\nIl embarque des batteries et des capteurs atmosphériques et océanographiques utiles aux sciences du climat, des capteurs sismiques pour détecter les tremblements de terre et les tsunamis, ainsi que des caméras et des hydrophones pour la sécurité, la surveillance, la recherche ou la protection du milieu marin.\nDepuis 2007, des Wave Gliders ont été déployés de l’Arctique à l’océan Austral : pour suivre les grands requins blancs avec la chercheuse Barbara Block (Hopkins Marine Station), pour patrouiller dans des aires marines protégées contre la pêche illégale pour le compte du Foreign & Commonwealth Office britannique, ou encore pour évaluer la santé de la Grande Barrière de corail. Ils ont aussi collecté et transmis des données pendant des tempêtes extrêmes, et ont permis de détecter et de suivre un sous-marin diesel lors de l’exercice Unmanned Warrior en octobre 2016.",
-    "crumbs": [
-      "Mon TIPE : Waveglider",
-      "Documentation sur le sujet"
-    ]
-  },
-  {
-    "objectID": "doc.html#conception",
-    "href": "doc.html#conception",
-    "title": "Documentation sur le wave glider",
-    "section": "Conception",
-    "text": "Conception\nLe Wave Glider se compose de deux parties :\n\nle flotteur, à peu près de la taille et de la forme d’une grande planche de surf, qui se déplace à la surface de l’océan ;\nle glider (support d’ailes), suspendu sous le flotteur par un câble de 4 à 8 mètres, équipé d’un gouvernail pour se diriger et d’un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles (turbulences, absence de courant ou courant fort).\n\n \nLes ailes peuvent pivoter sur une plage d’environ 60 degrés, ce qui leur donne toujours une inclinaison favorable à la poussée du flotteur vers l’avant.\nLe Wave Glider exploite la différence de mouvement entre la surface de l’océan et l’eau plus calme en profondeur pour avancer. Plus précisément, quand la houle soulève puis abaisse le flotteur, le glider monte et descend avec lui : la portance et la traînée qui s’exercent alors sur les ailes produisent une force qui tire toujours le flotteur vers l’avant.\nAucun carburant n’est nécessaire, ce qui lui permet de rester en mer pendant de longues périodes.",
-    "crumbs": [
-      "Mon TIPE : Waveglider",
-      "Documentation sur le sujet"
-    ]
-  },
-  {
-    "objectID": "doc.html#évolutions",
-    "href": "doc.html#évolutions",
-    "title": "Documentation sur le wave glider",
-    "section": "Évolutions",
-    "text": "Évolutions\nLe 7 septembre 2017, Liquid Robotics a annoncé un Wave Glider de nouvelle génération, adapté aux mers très agitées (état de la mer 6 et plus) et aux eaux froides des hautes latitudes. Il embarque davantage de capteurs et dispose d’une plus grande capacité d’énergie et de stockage, nécessaire aux longues missions de surveillance maritime, de suivi environnemental et d’observation.",
-    "crumbs": [
-      "Mon TIPE : Waveglider",
-      "Documentation sur le sujet"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#en-bref",
-    "href": "travaux/projet2.html#en-bref",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
+    "objectID": "travaux/projet1.html#en-bref",
+    "href": "travaux/projet1.html#en-bref",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
     "section": "En bref",
-    "text": "En bref\n\n\n\n\n\n\n\nCadre\nTIPE, classes préparatoires, 2024–2025\n\n\nDémarche\nExpérience (2 prototypes) puis modélisation numérique\n\n\nOutils\nPython (NumPy, Matplotlib), Tracker (analyse vidéo), équations de Kane, Runge-Kutta d’ordre 4",
+    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet de 1ʳᵉ année, ENSEA, 2025–2026\n\n\nÉquipe\n5 étudiants\n\n\nMon rôle\nSchéma et routage du PCB, firmware et tests du capteur ToF et du module radio\n\n\nOutils\nKiCad, STM32CubeIDE (HAL), C, PuTTY, Onshape, Git/GitHub",
     "crumbs": [
       "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
+      "PC_BOT : robot mobile",
+      "Présentation"
     ]
   },
   {
-    "objectID": "travaux/projet2.html#contexte",
-    "href": "travaux/projet2.html#contexte",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Contexte",
-    "text": "Contexte\nLe wave glider est un drone de surface qui avance sans carburant. Il se compose d’un flotteur en surface relié par un câble à un glider immergé équipé de pales inclinables. Quand la houle soulève et abaisse le flotteur, les pales du glider transforment ce mouvement vertical en une poussée horizontale. Ce principe lui permet de rester des mois en mer pour des missions océanographiques, environnementales ou de surveillance.\nProblématique : comment assurer un mouvement hydrodynamique optimal du flotteur sans apport d’énergie extérieur, avec de nombreux paramètres contraignants (masse des composants, dimensions du flotteur, longueur du câble) ?",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#objectifs",
-    "href": "travaux/projet2.html#objectifs",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Objectifs",
-    "text": "Objectifs\n\nMesurer la vitesse maximale du prototype selon les conditions de houle.\nTrouver la longueur de câble qui maximise la vitesse.\nEstimer numériquement le rapport de masse optimal entre glider et flotteur et le meilleur angle d’attaque des pales.",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#expérimentation",
-    "href": "travaux/projet2.html#expérimentation",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Expérimentation",
-    "text": "Expérimentation\nJ’ai construit deux prototypes. Le premier, testé dans une baignoire avec un générateur de houle à bielle-manivelle, a permis de valider le principe. Le second (glider de 43 g, flotteur de 153,5 g) a été testé dans un bassin à vagues avec un générateur motorisé et de la mousse pour atténuer la houle réfléchie.\nLes mouvements ont été filmés puis analysés image par image avec Tracker : pour chaque série, j’ai ajusté la houle mesurée sur le flotteur par une sinusoïde et calculé la vitesse moyenne du prototype. J’ai ensuite comparé trois longueurs de câble (3,5 cm, 4,7 cm et 5,2 cm).",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#modélisation",
-    "href": "travaux/projet2.html#modélisation",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Modélisation",
-    "text": "Modélisation\n\nForces : portance et traînée sur les pales, poids et poussée d’Archimède, traînée du flotteur.\nÉquations de Kane : cette méthode traite chaque corps séparément sans faire apparaître les forces de liaison, ce qui simplifie le calcul pour un système à deux corps reliés par un câble. Elle donne deux équations différentielles couplées, sur l’angle du câble et sur la vitesse horizontale du flotteur.\nRésolution numérique : schéma de Runge-Kutta d’ordre 4 codé en Python, qui donne l’évolution de la vitesse du flotteur au cours du temps (vitesse moyenne simulée d’environ 0,08 m/s).",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#résultats",
-    "href": "travaux/projet2.html#résultats",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Résultats",
-    "text": "Résultats\n\nVitesse maximale atteinte pour une hauteur de vague d’environ 2 cm.\nLongueur de câble optimale d’environ 5,2 cm pour le prototype n°2.\nRapport de masse optimal autour de 1,5 et angle d’attaque des pales optimal entre 20° et 30°.\n\nLimites et pistes. Le modèle suppose que le flotteur suit parfaitement la houle, que l’angle du câble reste constant et que la trajectoire est plane. Les pistes d’amélioration sont un capteur embarqué pour mesurer directement le mouvement et un câble de longueur réglable.",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet2.html#diaporama-de-présentation",
-    "href": "travaux/projet2.html#diaporama-de-présentation",
-    "title": "TIPE : modélisation dynamique d’un wave glider",
-    "section": "Diaporama de présentation",
-    "text": "Diaporama de présentation\nFaire défiler à l’aide des flèches. Plus de détails dans la documentation.\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n    \n    Précédent\n  \n  \n    \n    Suivant",
-    "crumbs": [
-      "Accueil",
-      "Mon TIPE : Waveglider",
-      "Présentation du TIPE"
-    ]
-  },
-  {
-    "objectID": "travaux/projet4.html",
-    "href": "travaux/projet4.html",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "",
-    "text": "Cadre\nProjet de TP FPGA, ENSEA, 2026–2027\n\n\nÉquipe\nBinôme\n\n\nMatériel\nCarte DE10-Nano (FPGA Intel Cyclone V SoC 5CSEBA6U23I7), carte mezzanine avec 2 encodeurs rotatifs et 10 LED\n\n\nOutils\nVHDL, Quartus Prime, NVC et Surfer (simulation), VLC avec un adaptateur HDMI vers USB\n\n\nRésultat\nÉcran magique complet : dessin en 720×480 par HDMI, trait mémorisé, effacement par bouton"
-  },
-  {
-    "objectID": "travaux/projet4.html#en-bref",
-    "href": "travaux/projet4.html#en-bref",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "",
-    "text": "Cadre\nProjet de TP FPGA, ENSEA, 2026–2027\n\n\nÉquipe\nBinôme\n\n\nMatériel\nCarte DE10-Nano (FPGA Intel Cyclone V SoC 5CSEBA6U23I7), carte mezzanine avec 2 encodeurs rotatifs et 10 LED\n\n\nOutils\nVHDL, Quartus Prime, NVC et Surfer (simulation), VLC avec un adaptateur HDMI vers USB\n\n\nRésultat\nÉcran magique complet : dessin en 720×480 par HDMI, trait mémorisé, effacement par bouton"
-  },
-  {
-    "objectID": "travaux/projet4.html#objectif",
-    "href": "travaux/projet4.html#objectif",
-    "title": "Écran magique sur FPGA (VHDL)",
+    "objectID": "travaux/projet1.html#objectif",
+    "href": "travaux/projet1.html#objectif",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
     "section": "Objectif",
-    "text": "Objectif\nRecréer en numérique l’écran magique (le « télécran ») : deux boutons rotatifs déplacent un stylet qui dessine sur un écran. Ici, les boutons sont deux encodeurs rotatifs et le dessin s’affiche par la sortie HDMI de la carte.\nLe projet a avancé brique par brique, en suivant à chaque fois la même démarche : schéma, VHDL, simulation, puis test sur la carte."
+    "text": "Objectif\nPC_BOT est un petit robot à roues pensé pour cartographier une pièce. L’idée est d’en disposer plusieurs le long des murs : chacun avance seul en contournant les obstacles, partage sa position avec les autres par radio et envoie en continu à une station de base ce qu’il mesure, c’est-à-dire la distance aux obstacles, son orientation, sa vitesse et son accélération. À partir de ces données, la station reconstruit un plan 2D de la pièce.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
   },
   {
-    "objectID": "travaux/projet4.html#architecture",
-    "href": "travaux/projet4.html#architecture",
-    "title": "Écran magique sur FPGA (VHDL)",
+    "objectID": "travaux/projet1.html#cahier-des-charges",
+    "href": "travaux/projet1.html#cahier-des-charges",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "section": "Cahier des charges",
+    "text": "Cahier des charges\n\n\n\n\n\n\n\nFonction\nSolution retenue\n\n\n\n\nMobilité autonome\n2 motoréducteurs CC pilotés en PWM par un driver DRV8411A\n\n\nPerception des obstacles\nCapteur temps de vol VL53L0X (I2C)\n\n\nOrientation et mouvement\nCentrale inertielle LSM6DSOX (I2C)\n\n\nCommunication\nModule radio nRF24L01+ à 2,4 GHz (SPI)\n\n\nÉnergie\nBatterie Li-ion 18650 (3400 mAh), chargeur BQ25896 via USB-C, régulateur 3,3 V\n\n\nUnité centrale\nMicrocontrôleur STM32G431KBT6",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet1.html#architecture-matérielle",
+    "href": "travaux/projet1.html#architecture-matérielle",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "section": "Architecture matérielle",
+    "text": "Architecture matérielle\n\n\n\n\n\ngraph LR\n    MCU[STM32G431KBT6]\n\n    subgraph BUS_I2C [Bus I2C]\n        TOF[Capteur ToF VL53L0X]\n        IMU[IMU LSM6DSOX]\n        BQ[Chargeur BQ25896]\n    end\n\n    subgraph BUS_SPI [Bus SPI]\n        NRF[Module nRF24L01+]\n    end\n\n    subgraph POWER [Alimentation]\n        BAT[Batterie 18650]\n        USB[Prise USB-C]\n    end\n\n    subgraph MOTORS [Motorisation]\n        DRV[Driver DRV8411A]\n        M1[Moteurs CC]\n    end\n\n    MCU -- \"SDA / SCL\" --- BUS_I2C\n    MCU -- \"MOSI / MISO / SCK\" --- BUS_SPI\n    MCU -- \"PWM\" --- DRV\n    DRV --- M1\n\n    USB -- \"Charge\" --- BQ\n    BAT -- \"Énergie\" --- BQ\n    BQ -- \"VCC\" --- MCU\n\n    NRF -. \"Radio 2,4 GHz\" .-&gt; Station[Station de base]\n\n\n\n\n\n\nLes capteurs (ToF, IMU) et le chargeur partagent un bus I2C, avec des résistances de pull-up de 4,7 kΩ. Le module radio, lui, est sur un bus SPI, plus rapide et full-duplex, ce qui convient à un envoi de données en continu. On programme et on débogue le STM32 par un connecteur ST-LINK (SWD).",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet1.html#ce-que-jai-fait",
+    "href": "travaux/projet1.html#ce-que-jai-fait",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "section": "Ce que j’ai fait",
+    "text": "Ce que j’ai fait\nJ’ai pris en charge la conception de la carte sous KiCad, du schéma jusqu’au routage. C’est une carte 4 couches en composants CMS qui réunit le microcontrôleur, la chaîne de charge de la batterie Li-ion (le BQ25896, son inductance de 1 µH et le connecteur USB-C), la régulation 3,3 V, le driver moteur, les connecteurs des capteurs et du module radio, ainsi que les LED d’état et les boutons. Chaque composant a été choisi datasheet en main.\nComme la carte finale n’était pas encore fabriquée, j’ai validé les capteurs un par un sur une carte de développement STM32, en C avec STM32CubeIDE. Le capteur ToF lit les distances en I2C et repère les obstacles d’environ 3 cm à un peu moins d’un mètre, avec une portée qui dépend de la lumière ambiante. Pour la radio, deux cartes STM32 équipées chacune d’un nRF24L01+ échangent des messages, et les trames reçues s’affichent dans PuTTY.\nUne fois la carte reçue, nous avons soudé les composants CMS puis testé chaque capteur séparément sur la carte finale.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet1.html#châssis-et-motorisation",
+    "href": "travaux/projet1.html#châssis-et-motorisation",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "section": "Châssis et motorisation",
+    "text": "Châssis et motorisation\nLa carte se visse par 4 trous M3 sur un châssis à deux roues motrices. Avant de fabriquer quoi que ce soit, nous avons modélisé l’ensemble sous Onshape pour vérifier que tout tenait en place.\n\n\n\n\n\n\n\nChâssis\nPlateau à 2 roues motrices (modèle libre « Arduino 2WD robot chassis »)\n\n\nMoteurs\n2 motoréducteurs N20 à courant continu\n\n\nRoues\nRoues de 40 mm adaptées à l’axe des N20\n\n\nBatterie\nCellule Li-ion 18650 Samsung INR18650-35E\n\n\n\n🔗 Modèle 3D sur Onshape",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet1.html#explorer-le-projet",
+    "href": "travaux/projet1.html#explorer-le-projet",
+    "title": "PC_BOT : robot mobile autonome à télémétrie sans fil",
+    "section": "Explorer le projet",
+    "text": "Explorer le projet\nLe reste du projet est détaillé dans les onglets de la barre latérale. Électronique et PCB présente les quatre feuilles du schéma, l’empilement des couches et des rendus de la carte. Firmware revient sur la validation du capteur ToF, de la liaison radio et de la centrale inertielle. Enfin, Résultats et bilan fait le point sur l’avancement, sur ce que j’en retiens et sur la suite.\n\n  \n     Retour aux projets\n  \n  \n    Électronique et PCB",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet3.html#en-bref",
+    "href": "travaux/projet3.html#en-bref",
+    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
+    "section": "En bref",
+    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet de programmation orientée objet, ENSEA, 2025–2026\n\n\nLangage\nJava (Swing, AWT)\n\n\nTaille\nEnviron 1 000 lignes réparties en une vingtaine de classes"
+  },
+  {
+    "objectID": "travaux/projet3.html#le-jeu",
+    "href": "travaux/projet3.html#le-jeu",
+    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
+    "section": "Le jeu",
+    "text": "Le jeu\nLe joueur dirige un héros dans un donjon vu de dessus. Son but est d’atteindre le portail de sortie en évitant les ennemis et les pièges, dont certains se déplacent.\nLes niveaux sont décrits dans de simples fichiers texte : chaque caractère d’un fichier level.txt correspond à une tuile, qu’il s’agisse d’un mur, d’un rocher, d’un piège ou du portail. On peut donc créer un nouveau niveau sans toucher au code. Le héros dispose d’une barre de cœurs animée qui perd une vie à chaque contact avec un ennemi ou un piège. En maintenant la touche Maj, il se met à courir, ce qui vide une barre d’endurance qui se recharge dès qu’il ralentit. Un écran titre, un écran de défaite et un écran de victoire avec un bouton « Rejouer » encadrent la partie, gérés par un CardLayout, et le héros comme les ennemis sont animés à partir de planches de sprites."
+  },
+  {
+    "objectID": "travaux/projet3.html#architecture",
+    "href": "travaux/projet3.html#architecture",
+    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
     "section": "Architecture",
-    "text": "Architecture\n\n\n\n\n\nflowchart LR\n    ENC_G[Encodeur gauche] --&gt; DEC_X[Décodeur X]\n    ENC_D[Encodeur droit] --&gt; DEC_Y[Décodeur Y]\n    DEC_X -- \"x stylet\" --&gt; A[Port A&lt;br/&gt;écriture]\n    DEC_Y -- \"y stylet\" --&gt; A\n    BTN[Bouton gauche] --&gt; CLR[Effacement]\n    CLR --&gt; A\n    A --&gt; RAM[(Mémoire dual-port&lt;br/&gt;720 × 480)]\n    CTRL[Contrôleur HDMI] -- \"adresse pixel\" --&gt; B[Port B&lt;br/&gt;lecture]\n    B --&gt; RAM\n    RAM -- \"couleur\" --&gt; ADV[Puce HDMI ADV7513]\n    CTRL -- \"HS / VS / DE\" --&gt; ADV\n    ADV --&gt; ECRAN([Écran])"
+    "text": "Architecture\nLe jeu repose sur trois moteurs indépendants, chacun cadencé toutes les 50 ms par son propre Timer Swing. RenderEngine dessine tous les objets affichables. PhysicEngine gère les déplacements et les collisions, en distinguant un SolidSprite, qui bloque le passage, d’un Sprite simple, que l’on traverse. GameEngine, enfin, lit le clavier et suit l’état de la partie jusqu’à la victoire ou la défaite.\n\n\n\n\n\nclassDiagram\n    class Engine {\n        &lt;&lt;interface&gt;&gt;\n    }\n    class Displayable {\n        &lt;&lt;interface&gt;&gt;\n    }\n\n    class GameEngine\n    class PhysicEngine\n    class RenderEngine\n\n    Engine &lt;|.. GameEngine\n    Engine &lt;|.. PhysicEngine\n    Engine &lt;|.. RenderEngine\n\n    class Sprite\n    class SolidSprite\n    class PortalSprite\n    class TrapSprite\n    class DynamicSprite\n    class EnemySprite\n    class MovingTrapSprite\n\n    Displayable &lt;|.. Sprite\n\n    Sprite &lt;|-- SolidSprite\n    Sprite &lt;|-- PortalSprite\n    Sprite &lt;|-- TrapSprite\n\n    SolidSprite &lt;|-- DynamicSprite\n    DynamicSprite &lt;|-- EnemySprite\n    EnemySprite &lt;|-- MovingTrapSprite\n\n    class Playground\n    class Main"
   },
   {
-    "objectID": "travaux/projet4.html#gestion-des-encodeurs",
-    "href": "travaux/projet4.html#gestion-des-encodeurs",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "1. Gestion des encodeurs",
-    "text": "1. Gestion des encodeurs\nUn encodeur rotatif fournit deux signaux A et B décalés d’un quart de période : l’ordre dans lequel ils changent donne le sens de rotation. Le décodeur détecte les fronts de A et B et incrémente ou décrémente un compteur de taille configurable.\n\nSynchronisation : A et B ne sont pas synchronisés sur l’horloge du FPGA. Ils passent donc par deux bascules avant toute détection de front, pour éviter la métastabilité.\nAnti-rebond : sur la carte, un seul cran faisait parfois bouger le compteur de plusieurs unités. Les contacts mécaniques rebondissent pendant quelques millisecondes, et à 50 MHz chaque rebond est vu comme un vrai front. Un paramètre G_TICK_DIV sous-échantillonne A et B toutes les 1 ms, ce qui supprime les rebonds sans rater de cran.\nValidation : le compteur est d’abord relié aux 10 LED pour lire sa valeur en binaire sur la carte.\n\n\n\n\nStructure de détection de front et d’incrémentation du compteur\n\n\n\n\n\nSimulation de l’encodeur en rotation horaire puis anti-horaire (Surfer)"
+    "objectID": "travaux/projet3.html#notions-de-poo-mises-en-œuvre",
+    "href": "travaux/projet3.html#notions-de-poo-mises-en-œuvre",
+    "title": "Dungeon Explorer : jeu d’aventure 2D en Java",
+    "section": "Notions de POO mises en œuvre",
+    "text": "Notions de POO mises en œuvre\nLe projet m’a fait manipuler les grandes notions de la programmation orientée objet. Deux interfaces structurent le code : Displayable impose une méthode d’affichage et Engine une méthode de mise à jour, si bien que les moteurs peuvent parcourir des listes d’objets sans connaître leur type exact. L’héritage construit les sprites par couches successives : Sprite porte une position et une image, SolidSprite y ajoute une hitbox, DynamicSprite le mouvement, et EnemySprite puis MovingTrapSprite spécialisent ce mouvement. Grâce au polymorphisme, chaque type de sprite redéfinit son propre affichage, par exemple pour animer sa planche de sprites. Et comme l’affichage, la physique et la logique de jeu sont séparés, chacun peut évoluer sans toucher aux autres.\n\n  Retour aux projets"
   },
   {
-    "objectID": "travaux/projet4.html#contrôleur-hdmi",
-    "href": "travaux/projet4.html#contrôleur-hdmi",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "2. Contrôleur HDMI",
-    "text": "2. Contrôleur HDMI\nLe contrôleur ne produit aucune couleur : il balaie l’écran pixel par pixel et indique à chaque coup d’horloge où il en est. Il repose sur deux compteurs, un horizontal (858 coups par ligne) et un vertical (525 lignes par image). La zone parcourue est plus grande que l’image 720×480 : les zones invisibles (blanking) font partie de la norme et permettent à l’écran de reconnaître le mode 480p.\nUne image fait 858 × 525 = 450 450 coups, soit 16,7 ms à 27 MHz : 60 images par seconde.\n\n\n\nSynchronisation horizontale : impulsion o_hdmi_hs et zone visible r_h_active sur deux lignes\n\n\n\n\n\nZoom sur le début de la zone visible : la coordonnée x démarre à 0 avec un cycle de retard compensé\n\n\nLa mémoire d’image est rangée ligne par ligne : l’adresse du pixel (x, y) vaut x + y × 720, de 0 à 345 599.\n\n\n\nGénération de o_pixel_en et de o_pixel_address sur une image complète\n\n\nPour tester le contrôleur sur la carte, ses compteurs sont reliés directement aux couleurs : le rouge suit x, le vert suit y. Sur 8 bits, la valeur repart à 0 tous les 256 pixels, d’où les cases.\n\n\n\nDégradé affiché dans VLC par la sortie HDMI de la carte"
+    "objectID": "travaux/projet5.html",
+    "href": "travaux/projet5.html",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "",
+    "text": "Note\n\n\n\nProjet en cours. Cette page présente le cadrage et les premières étapes ; elle sera complétée au fil de l’avancement.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
   },
   {
-    "objectID": "travaux/projet4.html#déplacement-dun-pixel",
-    "href": "travaux/projet4.html#déplacement-dun-pixel",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "3. Déplacement d’un pixel",
-    "text": "3. Déplacement d’un pixel\nUn seul pixel blanc est affiché à la position des encodeurs. Il a fallu ajouter un registre pour que la couleur arrive au même cycle que le signal Data Enable, et passer les encodeurs sur l’horloge pixel à 27 MHz pour que tout tourne sur une seule horloge."
+    "objectID": "travaux/projet5.html#en-bref",
+    "href": "travaux/projet5.html#en-bref",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "En bref",
+    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet pluridisciplinaire de 2ᵉ année, ENSEA, 2026–2027\n\n\nÉquipe\n6 étudiants, encadrés par un enseignant\n\n\nMon rôle\nSchémas des cartes électroniques, conception de la carte fille du prototype A, validation de la centrale inertielle et du module Wi-Fi\n\n\nCapteurs\nLiDAR multizone ST VL53L9CX, centrale inertielle ST LSM6DSV16X\n\n\nOutils\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
   },
   {
-    "objectID": "travaux/projet4.html#mémorisation",
-    "href": "travaux/projet4.html#mémorisation",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "4. Mémorisation",
-    "text": "4. Mémorisation\nPour que le stylet laisse une trace, l’image est stockée dans une mémoire dual-port avec une case par pixel :\n\nle port A écrit du blanc à la position du curseur ;\nle port B relit en parallèle la case du pixel en cours de balayage et donne directement la couleur envoyée à l’écran.\n\nEn 24 bits par pixel (environ 8,3 Mbit), l’image ne tiendrait pas dans les blocs mémoire du FPGA (environ 5,5 Mbit) : chaque case est donc codée sur 8 bits. Le cycle de lecture de la mémoire remplace le registre de l’étape précédente et garde l’image alignée.\n\n\n\nVue des LUT du design dans Quartus : 219 ALUT utilisées pour la logique"
+    "objectID": "travaux/projet5.html#objectif",
+    "href": "travaux/projet5.html#objectif",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "Objectif",
+    "text": "Objectif\nNous concevons un scanner 3D et 2D portable et autonome, capable de mesurer une pièce et d’afficher sa géométrie en temps réel. Le scénario imaginé est celui d’un cabinet d’architectes ou d’une agence immobilière qui voudrait relever une pièce en quelques minutes, puis en tirer un plan 2D et un modèle 3D.\nLe projet couvre toute la chaîne. Côté électronique, il faut concevoir un PCB sur mesure autour d’un microcontrôleur STM32 et du LiDAR VL53L9CX, de la saisie du schéma jusqu’au test de la carte. Le firmware en C configure les capteurs, acquiert les profondeurs en temps réel et gère la communication. Une partie intelligence artificielle doit reconnaître les éléments de la pièce, murs, portes, fenêtres ou obstacles, soit directement sur l’appareil, soit sur l’ordinateur. Une application reçoit les données par USB, Bluetooth ou Wi-Fi et affiche le plan 2D et le nuage de points 3D. Enfin, un boîtier ergonomique est dessiné en CAO puis imprimé en 3D.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
   },
   {
-    "objectID": "travaux/projet4.html#effacement",
-    "href": "travaux/projet4.html#effacement",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "5. Effacement",
-    "text": "5. Effacement\nUn appui sur le bouton de l’encodeur gauche efface l’écran. Le port B étant réservé à l’affichage, l’effacement passe par le port A, qui a alors deux maîtres : les encodeurs en temps normal, et un compteur qui parcourt toutes les adresses pendant l’effacement. Un signal s_clearing choisit entre les deux en basculant ensemble l’adresse, la donnée et l’écriture.\nL’effacement dure 345 600 / 27 MHz ≈ 12,8 ms, moins qu’une image : il paraît instantané. Le stylet reste à sa place et le dessin peut reprendre tout de suite."
+    "objectID": "travaux/projet5.html#contraintes",
+    "href": "travaux/projet5.html#contraintes",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "Contraintes",
+    "text": "Contraintes\nLe cahier des charges impose des composants exclusivement STMicroelectronics et un budget d’environ 150 € pour l’ensemble du projet. L’appareil fonctionne sur batterie, ce qui demande une conception économe en énergie, et comme il se tient à la main, il doit rester léger et simple à utiliser.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
   },
   {
-    "objectID": "travaux/projet4.html#ce-que-jen-retiens",
-    "href": "travaux/projet4.html#ce-que-jen-retiens",
-    "title": "Écran magique sur FPGA (VHDL)",
-    "section": "Ce que j’en retiens",
-    "text": "Ce que j’en retiens\n\nUn signal venant de l’extérieur doit passer par des bascules avant d’être utilisé.\nUn signal affecté dans un process change au front suivant, ce qui explique les décalages d’un cycle qu’il faut compenser.\nUne simulation correcte ne garantit pas le fonctionnement réel : les rebonds des encodeurs ne sont apparus que sur la carte.\n\n\n  Retour aux projets"
+    "objectID": "travaux/projet5.html#architecture-retenue",
+    "href": "travaux/projet5.html#architecture-retenue",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "Architecture retenue",
+    "text": "Architecture retenue\nLe premier prototype s’appuie sur le kit STM32N6570-DK de ST, qui apporte la puissance de calcul (un STM32N6 doté d’un accélérateur d’IA), une caméra et un écran. Nous concevons une carte fille qui s’enfiche dessous et porte les capteurs et le Wi-Fi.\n\n\n\n\n\ngraph LR\n    subgraph CF [Carte fille]\n        LIDAR[LiDAR VL53L9CX]\n        IMU[IMU LSM6DSV16X]\n        WIFI[Module Wi-Fi ST67W611M1]\n    end\n    subgraph DK [Kit STM32N6570-DK]\n        N6[STM32N6 + NPU]\n        CAM[Caméra IMX335]\n        LCD[Écran 5 pouces]\n    end\n    LIDAR -- \"I3C\" --&gt; N6\n    IMU -- \"I2C\" --&gt; N6\n    N6 -- \"SPI\" --&gt; WIFI\n    CAM -- \"MIPI CSI-2\" --&gt; N6\n    N6 --&gt; LCD\n    WIFI -. \"Wi-Fi\" .-&gt; PC[PC : modèle 3D]\n\n\n\n\n\n\nLe traitement se partage entre les deux appareils. Sur le kit, l’IA détecte les objets dans l’image de la caméra et les associe à la profondeur mesurée par le LiDAR et à l’orientation donnée par l’IMU, tandis que l’écran affiche le résultat en direct pendant le scan. Le PC reçoit ensuite ces données par Wi-Fi et assemble le modèle 3D complet de la pièce, une étape trop lourde pour un microcontrôleur.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet5.html#démarche",
+    "href": "travaux/projet5.html#démarche",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "Démarche",
+    "text": "Démarche\nL’équipe avance en sprints agiles et tient un cahier de laboratoire où sont notés les décisions, leurs justifications et l’analyse des échecs. Pour limiter les risques, nous visons d’abord un produit minimum, la cartographie 2D et la transmission brute des données du LiDAR, avant de nous attaquer à l’IA et au rendu 3D. Chaque module est validé sur une carte de développement avant de rejoindre un PCB.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/projet5.html#explorer-le-projet",
+    "href": "travaux/projet5.html#explorer-le-projet",
+    "title": "Scanner 3D portable à LiDAR (en cours)",
+    "section": "Explorer le projet",
+    "text": "Explorer le projet\nLe détail du projet se trouve dans les onglets de la barre latérale. Prototypes et carte fille raconte l’évolution de l’architecture et la conception de la carte fille, du schéma au routage. Tests des modules présente la validation de la centrale inertielle et du module Wi-Fi, avec une démo qui simule le scanner. Avancement fait le point sur les étapes franchies et sur la suite, et Références rassemble les liens vers le kit, les cartes d’essai et les composants utilisés.\n📁 Dépôt GitHub du projet\n\n  \n     Retour aux projets\n  \n  \n    Prototypes et carte fille",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Présentation"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html",
+    "href": "travaux/pcbot/electronique.html",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "",
+    "text": "Face avant de la carte, rendue à partir des fichiers Gerber envoyés en fabrication",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#la-carte-en-chiffres",
+    "href": "travaux/pcbot/electronique.html#la-carte-en-chiffres",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "La carte en chiffres",
+    "text": "La carte en chiffres\n\n\n\n\n\n\n\nLogiciel\nKiCad 10\n\n\nDimensions\n80 × 60 mm, 4 trous de fixation M3\n\n\nCouches\n4 couches de cuivre, épaisseur totale d’environ 1,6 mm\n\n\nComposants\n52 composants (32 lignes de BOM), boîtiers CMS 0603 et 0805\n\n\nRoutage\n107 vias, plans de masse et d’alimentation pleins\n\n\nBibliothèque\n19 empreintes regroupées dans une bibliothèque propre au projet",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#un-schéma-en-quatre-blocs",
+    "href": "travaux/pcbot/electronique.html#un-schéma-en-quatre-blocs",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "Un schéma en quatre blocs",
+    "text": "Un schéma en quatre blocs\nLe schéma est hiérarchique : une feuille racine relie quatre sous-feuilles, une par fonction, ce qui permet de relire et de vérifier chaque bloc indépendamment des autres.\n\nMicrocontrôleur (STM32)\nAu cœur de la carte se trouve un STM32G431KBT6, un Cortex-M4 en boîtier LQFP-32, entouré de ses condensateurs de découplage de 100 nF. On le programme par un connecteur STDC14 (J3), qui regroupe le SWD (SWDIO, SWCLK, NRST) et une liaison série pour les messages de débogage. Deux LED d’état et des boutons poussoirs complètent ce bloc.\n\n\nGestion de l’énergie\nC’est le bloc qui m’a demandé le plus de travail. L’énergie arrive par un connecteur USB-C (J6), dont les broches CC sont tirées à la masse par deux résistances de 5,1 kΩ pour que le chargeur se présente comme un appareil à alimenter. Le BQ25896 (U4, boîtier WQFN-24) charge ensuite la cellule 18650 branchée sur J7. Comme c’est un chargeur à découpage, il est accompagné d’une inductance de 1 µH et de condensateurs de filtrage placés au plus près du circuit. Un régulateur AP2112K-3.3 (U5) fournit enfin le 3,3 V de toute la logique, et deux ponts de soudure (JP1, JP2) permettent d’isoler des parties du circuit pendant les tests.\n\n\nCommunications et capteurs\nLa centrale inertielle LSM6DSOX (U1) est soudée directement sur la carte. Avec son boîtier LGA-14 de 3 × 2,5 mm, c’est le plus petit circuit intégré de la carte. Le capteur ToF VL53L0X, lui, reste sur son propre module, branché sur un connecteur 6 broches (J1) qui amène l’alimentation, SCL et SDA, une sortie d’interruption (GPIO1) et une broche de mise en veille (XST). Le module radio nRF24L01+ s’enfiche sur un connecteur 2 × 4 (J2) relié au bus SPI, et des pull-up de 4,7 kΩ tirent les lignes SDA et SCL du bus I2C.\n\n\nMotorisation\nLe driver DRV8411A (U3) contient deux ponts en H, un pour chaque moteur, et les moteurs se branchent sur deux borniers à vis (J4 et J5). Un condensateur électrolytique encaisse les appels de courant au démarrage.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#affectation-des-broches-du-microcontrôleur",
+    "href": "travaux/pcbot/electronique.html#affectation-des-broches-du-microcontrôleur",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "Affectation des broches du microcontrôleur",
+    "text": "Affectation des broches du microcontrôleur\nJ’ai préparé la configuration dans STM32CubeMX, de sorte que le routage et le firmware partent du même plan de broches.\n\n\n\n\n\n\n\nFonction\nBroches du STM32G431\n\n\n\n\nI2C (capteurs, chargeur)\nI2C1 : PA15 (SCL), PB7 (SDA) · I2C3 : PA8 (SCL), PB5 (SDA)\n\n\nSPI (nRF24L01+)\nSPI1 : PA5 (SCK), PA6 (MISO), PA7 (MOSI) · CSN : PA4 · CE : PB0 · IRQ : PF1\n\n\nIMU\nInterruptions INT1 : PB4, INT2 : PB3\n\n\nCapteur ToF\nXST : PA11 · GPIO1 : PA12\n\n\nPWM moteurs\nTIM2, canaux 1 à 4 : PA0, PA1, PA9, PA10\n\n\nDébogage\nSWD : PA13, PA14 · UART2 : PA2 (TX), PA3 (RX)",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#un-pcb-4-couches",
+    "href": "travaux/pcbot/electronique.html#un-pcb-4-couches",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "Un PCB 4 couches",
+    "text": "Un PCB 4 couches\nAvec un microcontrôleur, un chargeur à découpage, un pont en H et une radio à 2,4 GHz sur 80 × 60 mm, deux couches auraient laissé peu de place au routage et une masse morcelée. Nous sommes donc passés à 4 couches.\n\n  F.Cusignaux + plan GND\n  Prepreg FR40,1 mm\n  In1.Cuplan de masse GND\n  Cœur FR41,24 mm\n  In2.Cuplan +3,3 V\n  Prepreg FR40,1 mm\n  B.Cusignaux + plan GND\n\nJuste sous la couche du dessus, un plan de masse continu (In1) offre à chaque signal un chemin de retour court, ce qui limite le bruit, en particulier autour du chargeur à découpage et de la radio. La couche suivante (In2) est un plan +3,3 V : l’alimentation arrive partout par un simple via, sans piste dédiée. Enfin, des vias thermiques placés sous les pads exposés du DRV8411A et du BQ25896 évacuent leur chaleur vers les plans internes.\n\n\n\n\n\n\n\nLes quatre couches de cuivre, rendues à partir des fichiers Gerber",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#placement-des-composants",
+    "href": "travaux/pcbot/electronique.html#placement-des-composants",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "Placement des composants",
+    "text": "Placement des composants\nLe placement reprend le découpage du schéma. L’énergie occupe le coin supérieur gauche, près de l’USB-C et de la batterie, le microcontrôleur est au centre, les capteurs sur la droite et la motorisation en bas, à côté des borniers.\n\n\n\n\n\n\n\n\nRepère\nComposant\nFace\n\n\n\n\nU2\nMicrocontrôleur STM32G431KBT6\nDessus, centre\n\n\nU4, U5, J6, J7\nChargeur BQ25896, régulateur 3,3 V, USB-C, batterie\nDessus, haut à gauche\n\n\nU1\nCentrale inertielle LSM6DSOX\nDessus, sous le STM32\n\n\nU3\nDriver moteur DRV8411A\nDessus, bas\n\n\nJ1\nConnecteur du capteur ToF\nBord droit\n\n\nJ2\nModule radio nRF24L01+\nDessous\n\n\nJ3\nConnecteur de programmation STDC14\nDessous\n\n\nJ4, J5\nBorniers des deux moteurs\nDessous\n\n\n\n\n\n\n\n\n\n\nFace arrière : connecteurs de programmation, de la radio et des moteurs, avec le brochage sérigraphié\n\n\nLe brochage du connecteur de programmation et celui du module radio sont sérigraphiés directement sur la carte : on peut câbler sans avoir à rouvrir le schéma.",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/pcbot/electronique.html#choix-pour-lassemblage-à-la-main",
+    "href": "travaux/pcbot/electronique.html#choix-pour-lassemblage-à-la-main",
+    "title": "PC_BOT : électronique et PCB",
+    "section": "Choix pour l’assemblage à la main",
+    "text": "Choix pour l’assemblage à la main\nComme nous devions souder la carte nous-mêmes, toutes les résistances et tous les condensateurs utilisent des empreintes « HandSolder » en 0603 et 0805, dont les pads allongés facilitent le travail au fer. Une BOM interactive (iBOM) aide aussi à repérer chaque composant sur la carte pendant le montage.\n📁 Fichiers KiCad, Gerber et BOM sur GitHub\n\n  \n     Présentation\n  \n  \n    Firmware",
+    "crumbs": [
+      "Accueil",
+      "PC_BOT : robot mobile",
+      "Électronique et PCB"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/avancement.html",
+    "href": "travaux/scanner3d/avancement.html",
+    "title": "Scanner 3D : avancement",
+    "section": "",
+    "text": "Date\nÉtape\n\n\n\n\nSeptembre 2026\nLancement du projet, étude du LiDAR VL53L9CX et création du projet KiCad\n\n\nOctobre\nPremier schéma de carte d’extension pour le kit (LiDAR et IMU) ; choix de l’I3C pour le LiDAR\n\n\n20 octobre\nÉtude d’une carte autonome (STM32H563, composants 100 % ST), non poursuivie au profit du prototype C\n\n\n3 novembre\nChoix du prototype A ; schéma de la carte fille, vérification électrique sans erreur\n\n\n8 novembre\nRevue de tous les composants avec leurs datasheets, remplacement du translateur I3C\n\n\n10 novembre\nCarte fille routée ; planning et registre des risques du projet\n\n\nMi-novembre\nCentrale inertielle validée sur Nucleo\n\n\n24 novembre\nModule Wi-Fi validé sur le kit ; démo du scanner tenue 5,5 minutes sans erreur",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Avancement"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/avancement.html#les-étapes-franchies",
+    "href": "travaux/scanner3d/avancement.html#les-étapes-franchies",
+    "title": "Scanner 3D : avancement",
+    "section": "",
+    "text": "Date\nÉtape\n\n\n\n\nSeptembre 2026\nLancement du projet, étude du LiDAR VL53L9CX et création du projet KiCad\n\n\nOctobre\nPremier schéma de carte d’extension pour le kit (LiDAR et IMU) ; choix de l’I3C pour le LiDAR\n\n\n20 octobre\nÉtude d’une carte autonome (STM32H563, composants 100 % ST), non poursuivie au profit du prototype C\n\n\n3 novembre\nChoix du prototype A ; schéma de la carte fille, vérification électrique sans erreur\n\n\n8 novembre\nRevue de tous les composants avec leurs datasheets, remplacement du translateur I3C\n\n\n10 novembre\nCarte fille routée ; planning et registre des risques du projet\n\n\nMi-novembre\nCentrale inertielle validée sur Nucleo\n\n\n24 novembre\nModule Wi-Fi validé sur le kit ; démo du scanner tenue 5,5 minutes sans erreur",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Avancement"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/avancement.html#et-ensuite",
+    "href": "travaux/scanner3d/avancement.html#et-ensuite",
+    "title": "Scanner 3D : avancement",
+    "section": "Et ensuite ?",
+    "text": "Et ensuite ?\nLa prochaine étape est de fabriquer la carte fille : préparer les fichiers de fabrication, commander les composants spécifiques et l’assembler. Nous la mettrons ensuite en service bloc par bloc, en commençant par les tensions d’alimentation, puis l’IMU, le Wi-Fi et enfin le LiDAR, dont il faudra valider les mesures réelles en I3C et les comparer au simulateur.\nViendra alors la partie la plus intéressante : fusionner la profondeur du LiDAR, l’orientation de l’IMU et l’image de la caméra, ajouter sur l’accélérateur du STM32N6 une IA capable de reconnaître murs, portes et obstacles, puis reconstruire la pièce sur le PC en assemblant les nuages de points envoyés par Wi-Fi.\nCôté Wi-Fi, il reste à tester la dernière version de la démo sur batterie et à ajouter une découverte automatique du PC, pour ne plus avoir à inscrire son adresse dans le firmware.",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Avancement"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/avancement.html#ce-que-jen-retiens-pour-linstant",
+    "href": "travaux/scanner3d/avancement.html#ce-que-jen-retiens-pour-linstant",
+    "title": "Scanner 3D : avancement",
+    "section": "Ce que j’en retiens pour l’instant",
+    "text": "Ce que j’en retiens pour l’instant\nLa revue des composants m’a appris à lire la datasheet avant de router. Elle a révélé un translateur incompatible avec les tensions du kit et un condensateur de découplage branché sur le mauvais rail, deux erreurs qui auraient rendu une carte fabriquée inutilisable.\nLe décrochage du module Wi-Fi m’a rappelé l’intérêt de ne changer qu’un paramètre à la fois. Les causes possibles étaient nombreuses, du débit à l’écran en passant par la priorité des tâches, la mémoire ou la taille des envois. En les testant une par une et en notant chaque essai, j’ai pu écarter les fausses pistes et isoler les deux vraies causes.\nEnfin, à six, chacun doit pouvoir reprendre le travail d’un autre. C’est pour cela que j’ai rédigé des guides de test, un compte rendu détaillé de la séance Wi-Fi et des nomenclatures qui expliquent le rôle de chaque composant : les choix restent compréhensibles, même pour quelqu’un qui n’était pas là.\n📁 Dépôt GitHub du projet\n\n  \n     Tests des modules\n  \n  \n    Références",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Avancement"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html",
+    "href": "travaux/scanner3d/references.html",
+    "title": "Scanner 3D : références",
+    "section": "",
+    "text": "Référence\nRôle dans le projet\nLien\n\n\n\n\nSTM32N6570-DK\nKit Discovery de ST autour du STM32N657X0 (Cortex-M55 et accélérateur d’IA Neural-ART), avec écran, caméra et connecteurs Arduino. Base du prototype A.\nst.com\n\n\nSTM32N657X0\nMicrocontrôleur du kit : calcul, IA embarquée, affichage\nst.com\n\n\nB-CAMS-IMX\nModule caméra du kit (capteur Sony IMX335 de 5 Mpx, liaison MIPI CSI-2), fixé à côté du LiDAR sur la carte fille\nst.com",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html#kit-de-développement-du-prototype-a",
+    "href": "travaux/scanner3d/references.html#kit-de-développement-du-prototype-a",
+    "title": "Scanner 3D : références",
+    "section": "",
+    "text": "Référence\nRôle dans le projet\nLien\n\n\n\n\nSTM32N6570-DK\nKit Discovery de ST autour du STM32N657X0 (Cortex-M55 et accélérateur d’IA Neural-ART), avec écran, caméra et connecteurs Arduino. Base du prototype A.\nst.com\n\n\nSTM32N657X0\nMicrocontrôleur du kit : calcul, IA embarquée, affichage\nst.com\n\n\nB-CAMS-IMX\nModule caméra du kit (capteur Sony IMX335 de 5 Mpx, liaison MIPI CSI-2), fixé à côté du LiDAR sur la carte fille\nst.com",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html#cartes-dessai",
+    "href": "travaux/scanner3d/references.html#cartes-dessai",
+    "title": "Scanner 3D : références",
+    "section": "Cartes d’essai",
+    "text": "Cartes d’essai\n\n\n\nRéférence\nUtilisation\nLien\n\n\n\n\nX-NUCLEO-67W61M1\nCarte d’extension Wi-Fi 6 et Bluetooth LE avec le module ST67W611M1, enfichée sur le kit pour le test Wi-Fi\nst.com\n\n\nSTEVAL-MKI227KA\nCarte adaptatrice DIL24 qui porte un LSM6DSV16X, pour le test de la centrale inertielle\nst.com\n\n\nNUCLEO-F410RB\nCarte Nucleo-64 (STM32F410RB) utilisée comme hôte pour le test de la centrale inertielle\nst.com",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html#composants-de-la-carte-fille",
+    "href": "travaux/scanner3d/references.html#composants-de-la-carte-fille",
+    "title": "Scanner 3D : références",
+    "section": "Composants de la carte fille",
+    "text": "Composants de la carte fille\n\n\n\nComposant\nRéférence de commande\nFonction\nLien\n\n\n\n\nVL53L9CX\nVL53L9CXV0VE/1\nLiDAR 3D à temps de vol direct, jusqu’à 54 × 42 zones\nst.com\n\n\nLSM6DSV16X\nLSM6DSV16XTR\nCentrale inertielle 6 axes (accéléromètre et gyroscope), boîtier LGA-14\nst.com\n\n\nST67W611M1\nST67W611M1A6B\nModule Wi-Fi 6 et Bluetooth LE avec antenne intégrée, piloté en SPI\nst.com\n\n\nLD39150\nLD39150DT33-R\nRégulateur LDO 3,3 V, 1,5 A, boîtier DPAK\nst.com\n\n\nLDK130\nLDK130M18R, LDK130M12R\nRégulateurs LDO 1,8 V et 1,2 V, 300 mA\nst.com\n\n\nTCA39306\nTCA39306DCUR\nTranslateur de niveau I2C/I3C 3,3 V ↔︎ 1,8 V, jusqu’à 12,5 MHz\nti.com\n\n\nSN74LVC1T45\nSN74LVC1T45\nTranslateur de niveau 1 bit pour XSHUT, SYNC_IN et INTR\nti.com",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html#microcontrôleur-du-prototype-c",
+    "href": "travaux/scanner3d/references.html#microcontrôleur-du-prototype-c",
+    "title": "Scanner 3D : références",
+    "section": "Microcontrôleur du prototype C",
+    "text": "Microcontrôleur du prototype C\n\n\n\nRéférence\nRôle\nLien\n\n\n\n\nSTM32H7S3Z8\nCortex-M7 jusqu’à 600 MHz en boîtier LQFP-144, cœur de la future carte autonome\nst.com",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
+  },
+  {
+    "objectID": "travaux/scanner3d/references.html#logiciels",
+    "href": "travaux/scanner3d/references.html#logiciels",
+    "title": "Scanner 3D : références",
+    "section": "Logiciels",
+    "text": "Logiciels\n\n\n\nLogiciel\nUtilisation\nLien\n\n\n\n\nX-CUBE-ST67W61\nPack logiciel de ST pour piloter le module Wi-Fi ; son exemple de console a servi de base au test et à la démo\nGitHub\n\n\nSTM32CubeMX / STM32CubeIDE\nConfiguration des broches et des périphériques, compilation et débogage\nst.com\n\n\nKiCad 10\nSchémas et routage des cartes\nkicad.org\n\n\n\n📁 Dépôt GitHub du projet\n\n  \n     Avancement\n  \n  \n    Retour aux projets",
+    "crumbs": [
+      "Accueil",
+      "Scanner 3D portable",
+      "Références"
+    ]
   }
 ]

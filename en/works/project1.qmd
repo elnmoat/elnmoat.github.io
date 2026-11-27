@@ -3,10 +3,30 @@ title: "PC_BOT: autonomous mobile robot with wireless telemetry"
 date: 2026-05-01
 description: "Mobile robot designed from scratch in a team of 5: custom 4-layer PCB in KiCad around an STM32, C firmware for the ToF sensor (I2C) and the nRF24L01+ radio link (SPI), telemetry to a base station."
 image: "PCBOTcarte.jpg"
+sidebar: pcbot-sidebar
 categories: [PCB, KiCad, STM32, C, Embedded systems]
 ---
 
 ![](PCBOTcarte2.jpg){.project-cover .nolightbox}
+
+::: {.home-facts}
+::: {.fact}
+[4 layers]{.fact-value}\
+[80 × 60 mm PCB]{.fact-label}
+:::
+::: {.fact}
+[52 components]{.fact-value}\
+[Hand-soldered SMD]{.fact-label}
+:::
+::: {.fact}
+[5 sensors and modules]{.fact-value}\
+[ToF, IMU, radio, charger, motors]{.fact-label}
+:::
+::: {.fact}
+[5 students]{.fact-value}\
+[First year at ENSEA]{.fact-label}
+:::
+:::
 
 ## At a glance
 
@@ -19,7 +39,7 @@ categories: [PCB, KiCad, STM32, C, Embedded systems]
 
 ## Goal
 
-PC_BOT is a small wheeled robot designed to **map a room**. Several robots position themselves along the walls, move autonomously while avoiding obstacles and share their positions over radio. Each robot continuously sends its distances to obstacles, orientation, speed and acceleration to a base station, which builds a 2D map of the room.
+PC_BOT is a small wheeled robot designed to **map a room**. The idea is to place several of them along the walls: each one moves on its own around obstacles, shares its position with the others over radio and continuously sends what it measures to a base station, namely the distance to obstacles, its orientation, speed and acceleration. From this data, the station builds a 2D map of the room.
 
 ## Requirements
 
@@ -70,27 +90,40 @@ graph LR
     NRF -. "2.4 GHz radio" .-> Station[Base station]
 ```
 
-The sensors (ToF, IMU, charger) share an **I2C bus** with 4.7 kΩ pull-ups. The radio module sits on a faster, full-duplex **SPI bus** to stream data continuously. The STM32 is programmed and debugged through an **ST-LINK** (SWD) connector.
+The sensors (ToF, IMU) and the charger share an **I2C bus** with 4.7 kΩ pull-up resistors. The radio module sits on an **SPI bus** instead, which is faster and full-duplex, a good fit for streaming data. The STM32 is programmed and debugged through an **ST-LINK** (SWD) connector.
 
 ## What I did
 
-**PCB design (KiCad).** Full schematic and layout of a **4-layer** SMD board: microcontroller, Li-ion charging chain (BQ25896 with its 1 µH inductor, USB-C connector), 3.3 V regulation, motor driver, sensor and radio connectors, status LEDs and buttons. Each component choice was checked against its datasheet.
+I was in charge of the board design in KiCad, from schematic to layout. It is a **4-layer** SMD board that brings together the microcontroller, the Li-ion charging chain (the BQ25896, its 1 µH inductor and the USB-C connector), the 3.3 V regulation, the motor driver, the sensor and radio connectors, and the status LEDs and buttons. Every component was chosen with its datasheet at hand.
 
-**C firmware (STM32CubeIDE).** Before the final board was ready, each sensor was validated on an STM32 development board:
+Since the final board had not been made yet, I validated the sensors one at a time on an STM32 development board, in C with STM32CubeIDE. The ToF sensor reads distances over I2C and detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light. For the radio, two STM32 boards, each fitted with an nRF24L01+, exchange messages and the received frames show up in PuTTY.
 
-* **ToF sensor**: distance readings over I2C. The sensor detects obstacles from about 3 cm to just under one metre, with a range that depends on ambient light.
-* **Radio link**: communication between two STM32 boards, each fitted with an nRF24L01+, in transmit and receive mode, with received frames displayed in PuTTY.
+Once the board arrived, we soldered the SMD components and tested each sensor separately on the final board.
 
-**Assembly and bring-up.** Soldering of the SMD components, then sensor-by-sensor testing on the final board.
+## Chassis and motors
 
-## Takeaways
+The board screws onto a two-wheel-drive chassis through 4 M3 holes. Before building anything, we modelled the whole assembly in **Onshape** to make sure everything fit.
 
-PCB design was the longest and most rewarding part: going from a real specification to a manufactured board. The project also taught me that a single layout or soldering mistake can quickly cause a short circuit and damage the board and its sensors, which is why testing each block separately matters.
+| | |
+|:--|:--|
+| **Chassis** | Two-wheel-drive plate (open "Arduino 2WD robot chassis" model) |
+| **Motors** | 2 **N20** DC gear motors |
+| **Wheels** | 40 mm wheels for the N20 shaft |
+| **Battery** | Samsung INR18650-35E 18650 Li-ion cell |
 
-📁 [Project GitHub repository](https://github.com/rahim974/2526_projet1a_pcbot1) (KiCad files, BOM, test firmware)
+🔗 [3D model on Onshape](https://cad.onshape.com/documents/e505b045361e9674a6c78442/w/5afe70fb4d167ecf5afd27e4/e/144ee00e31075047748e348d)
 
-<div style="margin-top: 40px; text-align: center;">
-  <a href="../projects.qmd" class="btn btn-outline-secondary">
+## Explore the project
+
+The rest of the project is covered in the sidebar tabs. [Electronics and PCB](pcbot/electronics.qmd) walks through the four schematic sheets, the layer stack-up and renders of the board. [Firmware](pcbot/firmware.qmd) covers how the ToF sensor, the radio link and the IMU were validated. Finally, [Results and takeaways](pcbot/results.qmd) looks at where the project stands, what I learned and what comes next.
+
+```{=html}
+<div class="project-nav">
+  <a href="../projects.html" class="btn btn-outline-secondary">
     <i class="bi bi-arrow-left"></i> Back to projects
   </a>
+  <a href="pcbot/electronics.html" class="btn btn-outline-secondary">
+    Electronics and PCB <i class="bi bi-arrow-right"></i>
+  </a>
 </div>
+```

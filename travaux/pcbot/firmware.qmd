@@ -1,0 +1,121 @@
+---
+title: "PC_BOT : firmware"
+description: "Validation de chaque capteur sur carte de développement STM32 avant la carte finale : capteur ToF en I2C, liaison radio nRF24L01+ en SPI, centrale inertielle et logique de navigation."
+sidebar: pcbot-sidebar
+---
+
+## La démarche : un périphérique à la fois
+
+Quand nous avons commencé le développement, la carte finale n'était pas encore fabriquée. Nous avons donc validé chaque périphérique seul, sur une carte de développement **Nucleo-L476RG** (STM32L476) programmée avec **STM32CubeIDE** et la bibliothèque **HAL** de ST. Les résultats s'affichent dans un terminal série (PuTTY), grâce à la fonction `printf` redirigée vers l'UART2 que le câble USB de la Nucleo relie au PC.
+
+```{mermaid}
+graph LR
+    A["Test seul<br/>sur Nucleo"] --> B["Résultat validé<br/>dans PuTTY"] --> C["Portage sur la<br/>carte finale (STM32G431)"]
+```
+
+L'intérêt de cette démarche est de séparer les problèmes. Si un capteur qui fonctionnait sur la Nucleo ne répond plus sur la carte finale, c'est le matériel qu'il faut soupçonner (une soudure, une piste), pas le code.
+
+| | |
+|:--|:--|
+| **Carte de test** | Nucleo-L476RG (STM32L476RG) |
+| **Environnement** | STM32CubeIDE, STM32CubeMX, HAL, C |
+| **Débogage** | ST-LINK, `printf` sur UART2 à 115 200 bauds, PuTTY |
+
+## Capteur de distance ToF (VL53L0X)
+
+Le VL53L0X mesure une distance en chronométrant l'aller-retour d'une impulsion laser infrarouge. Il communique en **I2C** à l'adresse `0x52`, ici sur l'I2C1 de la Nucleo (PB8 pour SCL, PB9 pour SDA).
+
+Dans une première version, j'ai écrit l'initialisation à la main, registre par registre, avec les valeurs trouvées dans la documentation. Le programme vérifiait bien l'identifiant du capteur (`0xEE`), mais la séquence complète, calibration comprise, est longue et il est facile de s'y tromper.
+
+J'ai donc fini par intégrer l'API VL53L0X fournie par ST, qui s'occupe de la calibration. L'initialisation suit les étapes prévues par le constructeur et chacune affiche son code d'erreur, ce qui permet de voir tout de suite laquelle échoue.
+
+```c
+dev.I2cDevAddr = 0x52;
+dev.I2cHandle  = &hi2c1;
+
+VL53L0X_DataInit(&dev);                                // données internes
+VL53L0X_StaticInit(&dev);                              // config de base
+VL53L0X_PerformRefCalibration(&dev, &vhv, &phase);     // calibration
+VL53L0X_PerformRefSpadManagement(&dev, &spads, &type); // choix des SPAD
+VL53L0X_SetDeviceMode(&dev, VL53L0X_DEVICEMODE_SINGLE_RANGING);
+
+while (1) {
+    VL53L0X_PerformSingleRangingMeasurement(&dev, &measure);
+    if (measure.RangeStatus == 0)                      // mesure valide
+        printf("Distance: %d mm\r\n", measure.RangeMilliMeter);
+    HAL_Delay(100);                                    // 10 mesures/s
+}
+```
+
+Le capteur détecte ainsi les obstacles d'environ **3 cm à un peu moins d'un mètre**, à raison de 10 mesures par seconde. Sa portée dépend beaucoup de la lumière ambiante et devient nettement plus grande dans le noir.
+
+## Liaison radio (nRF24L01+)
+
+Le nRF24L01+ est un émetteur-récepteur à 2,4 GHz piloté en **SPI**. Pour le tester, nous avons équipé deux Nucleo d'un module chacune : un appui sur le bouton de la première allume ou éteint, à distance, la LED de la seconde.
+
+Avant de s'occuper de la radio, chaque carte vérifie le SPI : au démarrage, elle relit un registre du module (`SETUP_RETR`) et affiche sa valeur. Si l'on retrouve `0x1A`, la valeur écrite à l'initialisation, le câblage est bon ; sinon, inutile de chercher plus loin.
+
+Les deux cartes partagent la même configuration.
+
+| Paramètre | Valeur |
+|:--|:--|
+| **Canal** | 76, soit 2476 MHz (au-dessus des canaux Wi-Fi les plus utilisés) |
+| **Débit et puissance** | 1 Mbit/s, 0 dBm |
+| **Adresse** | 5 octets, identique sur l'émetteur et le récepteur |
+| **Fiabilité** | Accusé de réception automatique, jusqu'à 10 renvois espacés de 500 µs, CRC sur 2 octets |
+| **Broches** | SPI1, CE sur PA10, CSN sur PB10 |
+
+```{mermaid}
+sequenceDiagram
+    participant U as Utilisateur
+    participant E as Nucleo émettrice
+    participant R as Nucleo réceptrice
+    U->>E: appui sur le bouton
+    E->>R: commande 0x01 (allumer)
+    R-->>E: accusé de réception
+    R->>R: LED allumée
+    E->>U: « Succès » dans PuTTY
+    U->>E: nouvel appui
+    E->>R: commande 0x02 (éteindre)
+    R-->>E: accusé de réception
+    R->>R: LED éteinte
+```
+
+Après chaque envoi, l'émetteur surveille le registre d'état du module pour savoir si le message est bien arrivé. Le bit `TX_DS` indique que le récepteur a confirmé la réception, le bit `MAX_RT` qu'il n'a pas répondu malgré tous les renvois. L'émetteur affiche alors « Succès » ou « Échec » dans le terminal, ce qui permet aussi d'éprouver la portée de la liaison.
+
+En pratique, la commande passe de façon fiable d'une carte à l'autre et l'accusé de réception remonte bien jusqu'à l'émetteur.
+
+🎬 [Vidéos du test radio sur la page GitHub du projet](https://github.com/rahim974/2526_projet1a_pcbot1#unit-test-of-the-nrf-module)
+
+## Centrale inertielle (LSM6DSOX)
+
+Pour la centrale inertielle, un programme de test est prêt pour le jour de son intégration. Il vérifie d'abord que le capteur répond sur le bus I2C et que son registre d'identification `WHO_AM_I` vaut bien `0x6C`, puis le configure à **104 Hz**, avec une pleine échelle de **±2 g** pour l'accéléromètre et de **±250 °/s** pour le gyroscope. Il affiche ensuite en continu l'accélération en mg, la vitesse angulaire et la température. Posé à plat sur une table, le capteur doit indiquer environ +1000 mg sur l'axe Z, ce qui correspond à la gravité.
+
+Le driver est découpé comme l'API du VL53L0X, en une couche portable et une couche d'adaptation au microcontrôleur. Pour passer de la carte de test au STM32G431, il suffira de changer la seconde.
+
+## Logique de navigation
+
+Le module de contrôle des moteurs prévoit un premier comportement autonome, volontairement simple et entièrement fondé sur le capteur ToF.
+
+```{mermaid}
+stateDiagram-v2
+    [*] --> Avance
+    Avance --> Arret : obstacle à moins de 30 cm
+    Arret --> Virage : 200 ms
+    Virage --> Avance : virage de 90° à droite
+```
+
+Les moteurs sont commandés en **PWM** par un timer du STM32. La durée du virage reste à calibrer sur le robot, puisqu'elle dépend du diamètre des roues, de leur écartement et de la vitesse choisie.
+
+📁 [Code source des tests sur GitHub](https://github.com/rahim974/2526_projet1a_pcbot1/tree/main/firmware)
+
+```{=html}
+<div class="project-nav">
+  <a href="electronique.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Électronique et PCB
+  </a>
+  <a href="bilan.html" class="btn btn-outline-secondary">
+    Résultats et bilan <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

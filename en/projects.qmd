@@ -3,7 +3,7 @@ page-layout: full
 title: "Projects"
 description: "Projects from engineering school and preparatory classes, newest first."
 listing:
-  contents: works
+  contents: works/*.qmd
   type: grid
   sort: "date desc"
   image-height: "200px"

@@ -1,0 +1,52 @@
+---
+title: "PC_BOT: results and takeaways"
+description: "Where the project stands, what I learned and the next steps towards mapping a room."
+sidebar: pcbot-sidebar
+---
+
+## Progress
+
+| Step | Status |
+|:--|:--|
+| **KiCad schematic, PCB and BOM** | ✅ Done |
+| **3D model (Onshape)** | ✅ Done |
+| **ToF sensor test** | ✅ Validated on a development board |
+| **Radio link test between two boards** | ✅ Validated on a development board |
+| **Communication between robots (nRF network)** | ⏳ To do |
+| **2D map of the room from ToF and IMU data** | ⏳ To do |
+| **Data storage and representation of the room** | ⏳ To do |
+
+The hardware and the basic firmware building blocks are in place. What remains is mostly system-level software: getting several robots to cooperate and making use of their measurements.
+
+## Challenges
+
+The first challenge was fitting everything onto 80 × 60 mm: a switching charger, an H-bridge, a microcontroller and a radio. The placement had to be reworked many times, and choosing a 4-layer PCB, with dedicated ground and power planes, freed the outer layers for signals.
+
+Soldering was the second. Leadless packages such as the IMU's LGA-14 or the charger's WQFN-24 are hard to solder with an iron, and a single layout or soldering mistake can cause a short circuit that damages the board and its sensors. That is why we tested each block separately.
+
+Some sensors also turned out to be trickier than expected. The VL53L0X, for instance, cannot be set up by simply writing a few registers, and ST's API was needed to get reliable readings.
+
+Finally, five people working on one repository was not easy. With several branches open in parallel, part of the code had never reached the main branch. At the end of the project, I reorganised the GitHub repository: I gathered the useful code on `main`, archived the old branches, removed the build files and sorted everything into `firmware/`, `hardware/` and `docs/` folders.
+
+## Takeaways
+
+PCB design was the longest part, but also the most rewarding: going from a real specification to a manufactured board. I learned to read a datasheet to choose a component and size the parts around it, to organise a schematic into blocks, and to think about layout in terms of noise, heat and hand assembly.
+
+On the firmware side, validating each sensor on its own before integrating it proved essential. When something does not work, you know straight away whether the problem is in the code or in the hardware.
+
+## What's next?
+
+The next step is to port the test programs to the final board, adapting them to the STM32G431 and its pin plan. The sensors will then need to work together, the IMU tracking the robot's orientation and movement, the ToF sensor finding walls and obstacles. Once each robot knows where it is, a radio network will let it share its position with the others and with the base station, which can then store the measurements and turn them into a 2D map of the room.
+
+📁 [Project GitHub repository](https://github.com/rahim974/2526_projet1a_pcbot1) (KiCad files, BOM, Gerbers, test firmware)
+
+```{=html}
+<div class="project-nav">
+  <a href="firmware.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Firmware
+  </a>
+  <a href="../../projects.html" class="btn btn-outline-secondary">
+    Back to projects <i class="bi bi-grid"></i>
+  </a>
+</div>
+```

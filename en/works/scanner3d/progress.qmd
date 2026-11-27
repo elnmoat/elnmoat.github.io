@@ -1,0 +1,47 @@
+---
+title: "3D scanner: progress"
+description: "Milestones reached since September, the road to scanning a room, and what I have learned so far."
+sidebar: scan3d-sidebar
+---
+
+## Milestones reached
+
+| Date | Milestone |
+|:--|:--|
+| **September 2026** | Project kick-off, study of the VL53L9CX LiDAR and creation of the KiCad project |
+| **October** | First expansion board schematic for the kit (LiDAR and IMU); I3C chosen for the LiDAR |
+| **20 October** | Study of a standalone board (STM32H563, 100% ST parts), set aside in favour of prototype C |
+| **3 November** | Prototype A chosen; daughterboard schematic, electrical rules check with no errors |
+| **8 November** | Review of every part against its datasheet, I3C translator replaced |
+| **10 November** | Daughterboard routed; project schedule and risk register |
+| **Mid-November** | IMU validated on a Nucleo |
+| **24 November** | Wi-Fi module validated on the kit; scanner demo ran for 5.5 minutes without errors |
+
+## What's next?
+
+The next step is to manufacture the daughterboard: prepare the fabrication files, order the specific parts and assemble it. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, whose real readings over I3C will have to be validated and compared with the simulator.
+
+Then comes the most interesting part: fusing the LiDAR depth, the IMU orientation and the camera image, adding an AI on the STM32N6 accelerator that can recognise walls, doors and obstacles, and finally rebuilding the room on the PC by assembling the point clouds sent over Wi-Fi.
+
+On the Wi-Fi side, the latest version of the demo still has to be tested on battery, and automatic PC discovery would remove the need to hard-code its address in the firmware.
+
+## What I have learned so far
+
+The parts review taught me to read the datasheet before routing. It revealed a translator incompatible with the kit's voltages and a decoupling capacitor on the wrong rail, two mistakes that would have made a manufactured board unusable.
+
+The Wi-Fi drop-outs reminded me why it pays to change one parameter at a time. There were many possible causes, from throughput to the display, task priority, memory or transfer size. By testing them one by one and logging every run, I could rule out the false leads and isolate the two real causes.
+
+Finally, with six people, anyone must be able to pick up someone else's work. That is why I wrote test guides, a detailed report of the Wi-Fi session and BOMs that explain the role of each part: the design choices stay clear, even to someone who was not there.
+
+📁 [Project GitHub repository](https://github.com/rahim974/3Dscan2A)
+
+```{=html}
+<div class="project-nav">
+  <a href="tests.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Module tests
+  </a>
+  <a href="references.html" class="btn btn-outline-secondary">
+    References <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

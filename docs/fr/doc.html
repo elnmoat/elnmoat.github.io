@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -211,23 +211,13 @@ ul.task-list li input[type="checkbox"] {
 <section id="présentation" class="level2">
 <h2 data-anchor-id="présentation">Présentation</h2>
 <p><strong>Liquid Robotics</strong> est une entreprise américaine spécialisée dans la robotique marine autonome. Elle conçoit et fabrique le <em>Wave Glider</em>, un drone de surface sans pilote (USV, <em>Unmanned Surface Vehicle</em>) alimenté par l’énergie solaire et par l’énergie des vagues, qu’il utilise pour se propulser. L’engin peut ainsi rester plusieurs mois d’affilée en mer pour collecter et transmettre des données océaniques.</p>
-<p>Ses applications relèvent surtout de la défense, de la surveillance maritime, de l’industrie pétrolière et gazière et de la recherche scientifique, par exemple :</p>
-<ul>
-<li>la surveillance d’infrastructures pétrolières et gazières, de l’atmosphère, de l’activité sismique et de l’environnement ;</li>
-<li>la défense (lutte anti-sous-marine, renseignement, surveillance et reconnaissance) ;</li>
-<li>la surveillance maritime (détection de navires pour la sécurité des côtes et des frontières) ;</li>
-<li>la recherche scientifique (données météorologiques, climatiques et sismiques en haute mer, mesure de l’acidification des océans, suivi des écosystèmes et des populations de poissons).</li>
-</ul>
+<p>Ses applications relèvent surtout de la défense, de la surveillance maritime, de l’industrie pétrolière et gazière et de la recherche scientifique. Il sert par exemple à surveiller des infrastructures pétrolières et gazières, l’atmosphère, l’activité sismique ou l’environnement. Dans le domaine de la défense, il participe à la lutte anti-sous-marine, au renseignement, à la surveillance et à la reconnaissance, tandis que la surveillance maritime l’utilise pour détecter des navires et protéger les côtes et les frontières. La recherche scientifique, enfin, s’en sert pour recueillir des données météorologiques, climatiques et sismiques en haute mer, mesurer l’acidification des océans ou suivre les écosystèmes et les populations de poissons.</p>
 <p>Il embarque des batteries et des capteurs atmosphériques et océanographiques utiles aux sciences du climat, des capteurs sismiques pour détecter les tremblements de terre et les tsunamis, ainsi que des caméras et des hydrophones pour la sécurité, la surveillance, la recherche ou la protection du milieu marin.</p>
 <p>Depuis 2007, des Wave Gliders ont été déployés de l’Arctique à l’océan Austral : pour suivre les grands requins blancs avec la chercheuse Barbara Block (Hopkins Marine Station), pour patrouiller dans des aires marines protégées contre la pêche illégale pour le compte du Foreign &amp; Commonwealth Office britannique, ou encore pour évaluer la santé de la Grande Barrière de corail. Ils ont aussi collecté et transmis des données pendant des tempêtes extrêmes, et ont permis de détecter et de suivre un sous-marin diesel lors de l’exercice <em>Unmanned Warrior</em> en octobre 2016.</p>
 </section>
 <section id="conception" class="level2">
 <h2 data-anchor-id="conception">Conception</h2>
-<p>Le <em>Wave Glider</em> se compose de deux parties :</p>
-<ul>
-<li>le <strong>flotteur</strong>, à peu près de la taille et de la forme d’une grande planche de surf, qui se déplace à la surface de l’océan ;</li>
-<li>le <strong>glider</strong> (support d’ailes), suspendu sous le flotteur par un câble de 4 à 8 mètres, équipé d’un gouvernail pour se diriger et d’un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles (turbulences, absence de courant ou courant fort).</li>
-</ul>
+<p>Le <em>Wave Glider</em> se compose de deux parties. Le <strong>flotteur</strong>, à peu près de la taille et de la forme d’une grande planche de surf, se déplace à la surface de l’océan. Sous lui, le <strong>glider</strong> (le support d’ailes) est suspendu par un câble de 4 à 8 mètres ; il porte un gouvernail pour se diriger et un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles, comme les turbulences, l’absence de courant ou un courant fort.</p>
 <p><img src="doc.assets/image-20260314223356117.png" alt="Flotteur du wave glider" style="zoom:15%;"> <img src="doc.assets/image-20260314223203612.png" alt="Ailes du wave glider" style="zoom:35%;"></p>
 <p>Les ailes peuvent pivoter sur une plage d’environ 60 degrés, ce qui leur donne toujours une inclinaison favorable à la poussée du flotteur vers l’avant.</p>
 <p>Le <em>Wave Glider</em> exploite la différence de mouvement entre la surface de l’océan et l’eau plus calme en profondeur pour avancer. Plus précisément, quand la houle soulève puis abaisse le flotteur, le glider monte et descend avec lui : la portance et la traînée qui s’exercent alors sur les ailes produisent une force qui tire toujours le flotteur vers l’avant.</p>

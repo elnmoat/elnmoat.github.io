@@ -1,0 +1,52 @@
+---
+title: "PC_BOT : résultats et bilan"
+description: "Où en est le projet, ce que j'en retiens et les prochaines étapes vers la cartographie d'une pièce."
+sidebar: pcbot-sidebar
+---
+
+## Avancement
+
+| Étape | État |
+|:--|:--|
+| **Schéma, PCB et BOM sous KiCad** | ✅ Terminé |
+| **Modèle 3D (Onshape)** | ✅ Terminé |
+| **Test du capteur ToF** | ✅ Validé sur carte de développement |
+| **Test de la liaison radio entre deux cartes** | ✅ Validé sur carte de développement |
+| **Communication entre robots (réseau nRF)** | ⏳ À faire |
+| **Carte 2D de la pièce à partir du ToF et de l'IMU** | ⏳ À faire |
+| **Stockage des données et représentation de la pièce** | ⏳ À faire |
+
+La partie matérielle et les briques de base du firmware sont en place. Ce qui reste relève surtout du logiciel à l'échelle du système : faire coopérer plusieurs robots et exploiter leurs mesures.
+
+## Difficultés rencontrées
+
+La première difficulté a été de tout faire tenir sur 80 × 60 mm : un chargeur à découpage, un pont en H, un microcontrôleur et une radio. Il a fallu reprendre le placement de nombreuses fois, et le choix d'un PCB 4 couches, avec des plans de masse et d'alimentation dédiés, a libéré les couches extérieures pour les signaux.
+
+La soudure a été la deuxième. Les boîtiers sans pattes visibles, comme le LGA-14 de la centrale inertielle ou le WQFN-24 du chargeur, sont difficiles à souder au fer, et une seule erreur de routage ou de soudure peut provoquer un court-circuit qui abîme la carte et ses capteurs. C'est pour cela que nous avons testé chaque bloc séparément.
+
+Certains capteurs se sont aussi révélés plus compliqués que prévu. Le VL53L0X, par exemple, ne se configure pas en écrivant simplement quelques registres, et il a fallu passer par l'API de ST pour obtenir des mesures fiables.
+
+Enfin, travailler à cinq sur un même dépôt n'a pas été simple. Avec plusieurs branches ouvertes en parallèle, une partie du code n'avait jamais rejoint la branche principale. En fin de projet, j'ai donc réorganisé le dépôt GitHub : j'ai regroupé le code utile sur `main`, archivé les anciennes branches, supprimé les fichiers de compilation et rangé le tout en dossiers `firmware/`, `hardware/` et `docs/`.
+
+## Ce que j'en retiens
+
+La conception du PCB a été la partie la plus longue, mais aussi la plus formatrice : partir d'un vrai cahier des charges pour arriver à une carte fabriquée. J'y ai appris à lire une datasheet pour choisir un composant et dimensionner ce qui l'entoure, à organiser un schéma en blocs, et à penser le routage en fonction du bruit, de la chaleur et du montage à la main.
+
+Côté firmware, valider chaque capteur seul avant de l'intégrer s'est révélé indispensable. Quand quelque chose ne marche pas, on sait tout de suite si le problème vient du code ou du matériel.
+
+## Et ensuite ?
+
+La prochaine étape consiste à porter les programmes de test sur la carte finale, en les adaptant au STM32G431 et à son plan de broches. Il faudra ensuite combiner les capteurs, l'IMU pour suivre l'orientation et le déplacement du robot, le ToF pour repérer les murs et les obstacles. Une fois que chaque robot saura où il est, un réseau radio lui permettra de partager sa position avec les autres et avec la station de base, qui pourra alors stocker les mesures et en tirer un plan 2D de la pièce.
+
+📁 [Dépôt GitHub du projet](https://github.com/rahim974/2526_projet1a_pcbot1) (schémas KiCad, BOM, Gerber, firmware de test)
+
+```{=html}
+<div class="project-nav">
+  <a href="firmware.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Firmware
+  </a>
+  <a href="../../projets.html" class="btn btn-outline-secondary">
+    Retour aux projets <i class="bi bi-grid"></i>
+  </a>
+</div>
+```

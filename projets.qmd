@@ -3,7 +3,7 @@ page-layout: full
 title: "Projets"
 description: "Projets menés en école d'ingénieurs et en classes préparatoires, du plus récent au plus ancien."
 listing:
-  contents: travaux      # Dossier où tu stockeras tes pages .qmd de projets
+  contents: travaux/*.qmd   # Pages de projets (les sous-dossiers comme travaux/pcbot/ ne sont pas listés)
   type: grid               # "grid" crée les cartes, "default" crée une liste
   sort: "date desc"
   image-height: "200px"

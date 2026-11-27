@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -225,8 +225,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="goal" class="level2">
 <h2 data-anchor-id="goal">Goal</h2>
-<p>Build a digital version of the <strong>Etch A Sketch</strong>: two rotary knobs move a pen that draws on a screen. Here the knobs are two <strong>rotary encoders</strong> and the drawing is shown on the board’s <strong>HDMI output</strong>.</p>
-<p>The project was built block by block, each time following the same method: <strong>schematic, VHDL, simulation, then test on the board</strong>.</p>
+<p>The aim was to build a digital version of the <strong>Etch A Sketch</strong>, the toy where two knobs move a pen that draws on the screen. Here the knobs are two <strong>rotary encoders</strong> and the drawing appears on the board’s <strong>HDMI output</strong>.</p>
+<p>We built it block by block, always with the same method: a <strong>schematic</strong>, the <strong>VHDL code</strong>, a <strong>simulation</strong>, then a <strong>test on the board</strong>.</p>
 </section>
 <section id="architecture" class="level2">
 <h2 data-anchor-id="architecture">Architecture</h2>
@@ -257,12 +257,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="rotary-encoders" class="level2">
 <h2 data-anchor-id="rotary-encoders">1. Rotary encoders</h2>
-<p>A rotary encoder outputs two signals, A and B, shifted by a quarter period: the order in which they change gives the direction of rotation. The decoder detects edges on A and B and increments or decrements a counter of configurable width.</p>
-<ul>
-<li><strong>Synchronisation</strong>: A and B are not synchronised to the FPGA clock, so they go through two flip-flops before any edge detection, to avoid metastability.</li>
-<li><strong>Debouncing</strong>: on the board, a single notch sometimes moved the counter by several steps. The mechanical contacts bounce for a few milliseconds, and at 50 MHz each bounce looks like a real edge. A <code>G_TICK_DIV</code> generic subsamples A and B every 1 ms, which removes the bounce without missing any notch.</li>
-<li><strong>Validation</strong>: the counter is first wired to the 10 LEDs to read its value in binary on the board.</li>
-</ul>
+<p>A rotary encoder outputs two signals, A and B, shifted by a quarter period, and the order in which they change gives the direction of rotation. The decoder detects edges on A and B, then increments or decrements a counter whose width is configurable.</p>
+<p>Since A and B are not synchronised to the FPGA clock, they first go through two flip-flops, which avoids metastability before any edge detection. On the board, an unexpected problem showed up: a single notch sometimes moved the counter by several steps. The mechanical contacts bounce for a few milliseconds, and at 50 MHz each bounce looks like a real edge. A <code>G_TICK_DIV</code> generic therefore subsamples A and B every millisecond, which removes the bounce without missing a notch. To validate it all, we first wired the counter to the board’s 10 LEDs so we could read its value in binary.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/structure_encoder.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Edge detection and counter increment logic"><img src="fpga/structure_encoder.png" class="img-fluid figure-img" style="width:75.0%" alt="Edge detection and counter increment logic"></a></p>
@@ -278,8 +274,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="hdmi-controller" class="level2">
 <h2 data-anchor-id="hdmi-controller">2. HDMI controller</h2>
-<p>The controller produces no colour: it scans the screen pixel by pixel and reports at each clock cycle where it is. It relies on two counters, a horizontal one (858 cycles per line) and a vertical one (525 lines per frame). The scanned area is larger than the 720×480 image: the invisible <em>blanking</em> areas are part of the standard and let the screen recognise the 480p mode.</p>
-<p>A frame is 858 × 525 = 450,450 cycles, i.e.&nbsp;<strong>16.7 ms at 27 MHz: 60 frames per second</strong>.</p>
+<p>The controller does not produce any colour itself. It scans the screen pixel by pixel and reports, at each clock cycle, where it is. To do so it relies on two counters, a horizontal one (858 cycles per line) and a vertical one (525 lines per frame). The scanned area is larger than the 720×480 image, because the invisible <em>blanking</em> areas are part of the standard and let the screen recognise the 480p mode.</p>
+<p>A frame therefore takes 858 × 525 = 450,450 clock cycles, or <strong>16.7 ms at 27 MHz</strong>, which gives exactly <strong>60 frames per second</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/hsync.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Horizontal sync: o_hdmi_hs pulse and r_h_active visible area over two lines"><img src="fpga/hsync.png" class="img-fluid figure-img" alt="Horizontal sync: o_hdmi_hs pulse and r_h_active visible area over two lines"></a></p>
@@ -292,14 +288,14 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Zoom on the start of the visible area: the x coordinate starts at 0, with its one-cycle delay compensated</figcaption>
 </figure>
 </div>
-<p>The frame memory is stored row by row: the address of pixel (x, y) is <strong>x + y × 720</strong>, from 0 to 345,599.</p>
+<p>The frame memory is stored row by row, so the address of pixel (x, y) is <strong>x + y × 720</strong>, from 0 to 345,599.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/adresse.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Generation of o_pixel_en and o_pixel_address over a full frame"><img src="fpga/adresse.png" class="img-fluid figure-img" alt="Generation of o_pixel_en and o_pixel_address over a full frame"></a></p>
 <figcaption>Generation of <code>o_pixel_en</code> and <code>o_pixel_address</code> over a full frame</figcaption>
 </figure>
 </div>
-<p>To test the controller on the board, its counters are wired straight to the colours: red follows x and green follows y. On 8 bits the value wraps every 256 pixels, hence the tiles.</p>
+<p>To test the controller on the board, we wired its counters straight to the colours, with red following x and green following y. On 8 bits the value wraps around every 256 pixels, hence the tiles you can see on screen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/degrade.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Gradient displayed in VLC from the board’s HDMI output"><img src="fpga/degrade.png" class="img-fluid figure-img" style="width:60.0%" alt="Gradient displayed in VLC from the board’s HDMI output"></a></p>
@@ -309,16 +305,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="moving-a-pixel" class="level2">
 <h2 data-anchor-id="moving-a-pixel">3. Moving a pixel</h2>
-<p>A single white pixel is displayed at the encoders’ position. A register had to be added so that the colour arrives in the same cycle as the <code>Data Enable</code> signal, and the encoders were moved to the 27 MHz pixel clock so that the whole design runs on a single clock.</p>
+<p>At this stage, a single white pixel is shown at the position given by the encoders. A register had to be added so the colour arrives in the same cycle as the <code>Data Enable</code> signal, and the encoders were moved to the 27 MHz pixel clock so the whole design runs on a single clock.</p>
 </section>
 <section id="persistent-drawing" class="level2">
 <h2 data-anchor-id="persistent-drawing">4. Persistent drawing</h2>
-<p>For the pen to leave a trail, the image is stored in a <strong>dual-port memory</strong> with one cell per pixel:</p>
-<ul>
-<li><strong>port A</strong> writes white at the cursor position;</li>
-<li><strong>port B</strong> reads, in parallel, the cell of the pixel being scanned and directly gives the colour sent to the screen.</li>
-</ul>
-<p>At 24 bits per pixel (about 8.3 Mbit), the image would not fit in the FPGA’s memory blocks (about 5.5 Mbit), so each cell uses 8 bits. The memory’s one-cycle read latency replaces the register of the previous step and keeps the image aligned.</p>
+<p>For the pen to leave a trail, the image is stored in a <strong>dual-port memory</strong> with one cell per pixel. Port A writes white at the cursor position, while port B reads, in parallel, the cell of the pixel being scanned and directly provides the colour sent to the screen.</p>
+<p>At 24 bits per pixel, the image would take about 8.3 Mbit and would not fit in the FPGA’s memory blocks, which offer about 5.5. Each cell is therefore 8 bits wide. Along the way, the memory’s read cycle replaces the register added in the previous step and keeps the image properly aligned.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fpga/lut.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="LUT view of the design in Quartus: 219 ALUTs used for logic"><img src="fpga/lut.png" class="img-fluid figure-img" alt="LUT view of the design in Quartus: 219 ALUTs used for logic"></a></p>
@@ -328,16 +320,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="clearing-the-screen" class="level2">
 <h2 data-anchor-id="clearing-the-screen">5. Clearing the screen</h2>
-<p>Pressing the left encoder’s button clears the screen. Since port B is reserved for display, clearing goes through port A, which then has two masters: the encoders in normal operation, and a counter that sweeps every address during clearing. A <code>s_clearing</code> signal selects between them by switching the address, data and write-enable together.</p>
-<p>Clearing takes 345,600 / 27 MHz ≈ <strong>12.8 ms</strong>, less than one frame, so it looks instantaneous. The pen stays where it is and drawing can resume immediately.</p>
+<p>Pressing the left encoder’s button clears the screen. Since port B is reserved for display, clearing goes through port A, which then has two masters: the encoders in normal operation, and a counter that sweeps every address while clearing. A <code>s_clearing</code> signal picks between them by switching the address, the data and the write-enable all at once.</p>
+<p>Clearing takes 345,600 / 27 MHz, about <strong>12.8 ms</strong>. That is shorter than a frame, so it looks instantaneous. The pen stays where it was, and you can carry on drawing straight away.</p>
 </section>
 <section id="takeaways" class="level2">
 <h2 data-anchor-id="takeaways">Takeaways</h2>
-<ul>
-<li>Any signal coming from outside must go through flip-flops before being used.</li>
-<li>A signal assigned in a process changes on the next clock edge, which explains the one-cycle offsets that must be compensated.</li>
-<li>A passing simulation does not guarantee real-world behaviour: encoder bounce only showed up on the actual board.</li>
-</ul>
+<p>This project taught me that any signal coming from outside must go through flip-flops before it is used. I also understood why a signal assigned in a process only changes on the next clock edge, which creates one-cycle offsets that have to be compensated. Above all, it showed me that a passing simulation does not guarantee real-world behaviour: the encoder bounce only appeared on the actual board.</p>
 <div style="margin-top: 40px; text-align: center;">
 <p><a href="../projects.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Back to projects </a></p>
 </div>

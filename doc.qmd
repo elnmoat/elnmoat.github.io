@@ -8,12 +8,7 @@ title: "Documentation sur le wave glider"
 
 **Liquid Robotics** est une entreprise américaine spécialisée dans la robotique marine autonome. Elle conçoit et fabrique le *Wave Glider*, un drone de surface sans pilote (USV, *Unmanned Surface Vehicle*) alimenté par l'énergie solaire et par l'énergie des vagues, qu'il utilise pour se propulser. L'engin peut ainsi rester plusieurs mois d'affilée en mer pour collecter et transmettre des données océaniques.
 
-Ses applications relèvent surtout de la défense, de la surveillance maritime, de l'industrie pétrolière et gazière et de la recherche scientifique, par exemple :
-
-- la surveillance d'infrastructures pétrolières et gazières, de l'atmosphère, de l'activité sismique et de l'environnement ;
-- la défense (lutte anti-sous-marine, renseignement, surveillance et reconnaissance) ;
-- la surveillance maritime (détection de navires pour la sécurité des côtes et des frontières) ;
-- la recherche scientifique (données météorologiques, climatiques et sismiques en haute mer, mesure de l'acidification des océans, suivi des écosystèmes et des populations de poissons).
+Ses applications relèvent surtout de la défense, de la surveillance maritime, de l'industrie pétrolière et gazière et de la recherche scientifique. Il sert par exemple à surveiller des infrastructures pétrolières et gazières, l'atmosphère, l'activité sismique ou l'environnement. Dans le domaine de la défense, il participe à la lutte anti-sous-marine, au renseignement, à la surveillance et à la reconnaissance, tandis que la surveillance maritime l'utilise pour détecter des navires et protéger les côtes et les frontières. La recherche scientifique, enfin, s'en sert pour recueillir des données météorologiques, climatiques et sismiques en haute mer, mesurer l'acidification des océans ou suivre les écosystèmes et les populations de poissons.
 
 Il embarque des batteries et des capteurs atmosphériques et océanographiques utiles aux sciences du climat, des capteurs sismiques pour détecter les tremblements de terre et les tsunamis, ainsi que des caméras et des hydrophones pour la sécurité, la surveillance, la recherche ou la protection du milieu marin.
 
@@ -21,10 +16,7 @@ Depuis 2007, des Wave Gliders ont été déployés de l'Arctique à l'océan Aus
 
 ## Conception
 
-Le *Wave Glider* se compose de deux parties :
-
-- le **flotteur**, à peu près de la taille et de la forme d'une grande planche de surf, qui se déplace à la surface de l'océan ;
-- le **glider** (support d'ailes), suspendu sous le flotteur par un câble de 4 à 8 mètres, équipé d'un gouvernail pour se diriger et d'un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles (turbulences, absence de courant ou courant fort).
+Le *Wave Glider* se compose de deux parties. Le **flotteur**, à peu près de la taille et de la forme d'une grande planche de surf, se déplace à la surface de l'océan. Sous lui, le **glider** (le support d'ailes) est suspendu par un câble de 4 à 8 mètres ; il porte un gouvernail pour se diriger et un propulseur qui fournit une poussée supplémentaire dans les conditions difficiles, comme les turbulences, l'absence de courant ou un courant fort.
 
 <img src="doc.assets/image-20260314223356117.png" alt="Flotteur du wave glider" style="zoom:15%;" /> <img src="doc.assets/image-20260314223203612.png" alt="Ailes du wave glider" style="zoom:35%;" />
 

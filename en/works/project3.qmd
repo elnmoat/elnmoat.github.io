@@ -20,19 +20,11 @@ image: "titlepanel.png"
 
 The player controls a hero in a top-down dungeon. The goal is to reach the **exit portal** while avoiding **enemies** and **traps**, some of which move.
 
-* **Text-file levels**: each character in a `level.txt` file maps to a tile (wall, rock, trap, portal…). New levels can be created without touching the code.
-* **Lives**: an animated heart bar loses one life on each contact with an enemy or a trap.
-* **Sprint**: holding Shift makes the hero run and drains a stamina bar, which refills as soon as they stop running.
-* **Screens**: title screen, game-over screen and victory screen with a "Play again" button, handled with a `CardLayout`.
-* **Animations**: the hero and enemies are animated from sprite sheets.
+Levels are described in plain text files: each character in a `level.txt` file maps to a tile, whether a wall, a rock, a trap or the portal, so a new level can be created without touching the code. The hero has an animated heart bar that loses a life on every contact with an enemy or a trap. Holding Shift makes them run, which drains a stamina bar that refills as soon as they slow down. A title screen, a game-over screen and a victory screen with a "Play again" button frame the game, handled by a `CardLayout`, and both the hero and the enemies are animated from sprite sheets.
 
 ## Architecture
 
-The game runs on **three independent engines**, each driven by its own Swing `Timer` (every 50 ms):
-
-* **`RenderEngine`** draws every displayable object.
-* **`PhysicEngine`** handles movement and collisions: a `SolidSprite` blocks the way, a plain `Sprite` can be walked through.
-* **`GameEngine`** reads keyboard input and manages the game state (win, game over).
+The game runs on **three independent engines**, each ticked every 50 ms by its own Swing `Timer`. `RenderEngine` draws every displayable object. `PhysicEngine` handles movement and collisions, telling a `SolidSprite`, which blocks the way, from a plain `Sprite`, which can be walked through. Finally, `GameEngine` reads the keyboard and tracks the state of the game until victory or defeat.
 
 ```{mermaid}
 classDiagram
@@ -75,10 +67,7 @@ classDiagram
 
 ## Object-oriented concepts applied
 
-* **Interfaces**: `Displayable` requires a draw method and `Engine` an update method, so the engines can process lists of objects without knowing their exact type.
-* **Inheritance**: `Sprite` holds a position and an image; `SolidSprite` adds a hitbox; `DynamicSprite` adds movement; `EnemySprite` and `MovingTrapSprite` specialise that movement.
-* **Polymorphism**: each sprite type overrides its drawing, for example to animate a sprite sheet.
-* **Separation of concerns**: rendering, physics and game logic evolve independently.
+This project had me working with the core ideas of object-oriented programming. Two interfaces structure the code: `Displayable` requires a draw method and `Engine` an update method, so the engines can loop over lists of objects without knowing their exact type. Inheritance builds the sprites layer by layer: `Sprite` holds a position and an image, `SolidSprite` adds a hitbox, `DynamicSprite` adds movement, and `EnemySprite` then `MovingTrapSprite` specialise that movement. Thanks to polymorphism, each sprite type overrides its own drawing, for example to animate its sprite sheet. And since rendering, physics and game logic are kept apart, each one can change without touching the others.
 
 <div style="margin-top: 40px; text-align: center;">
   <a href="../projects.qmd" class="btn btn-outline-secondary">

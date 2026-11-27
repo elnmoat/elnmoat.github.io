@@ -7,6 +7,8 @@ project:
     - contact.qmd
     - doc.qmd
     - works/*.qmd
+    - works/pcbot/*.qmd
+    - works/scanner3d/*.qmd
   resources:
     - CV_moatsembellh_en.pdf
     - photo.jpg
@@ -44,6 +46,32 @@ website:
             - href: doc.qmd
               text: "Background on the wave glider"
       collapse-level: 2
+    - id: pcbot-sidebar
+      contents:
+        - section: "PC_BOT: mobile robot"
+          contents:
+            - href: works/project1.qmd
+              text: "Overview"
+            - href: works/pcbot/electronics.qmd
+              text: "Electronics and PCB"
+            - href: works/pcbot/firmware.qmd
+              text: "Firmware"
+            - href: works/pcbot/results.qmd
+              text: "Results and takeaways"
+    - id: scan3d-sidebar
+      contents:
+        - section: "Handheld 3D scanner"
+          contents:
+            - href: works/project5.qmd
+              text: "Overview"
+            - href: works/scanner3d/prototypes.qmd
+              text: "Prototypes and daughterboard"
+            - href: works/scanner3d/tests.qmd
+              text: "Module tests"
+            - href: works/scanner3d/progress.qmd
+              text: "Progress"
+            - href: works/scanner3d/references.qmd
+              text: "References"
   page-footer:
     left: "© 2026 El Nemrawi Moatsembellh"
     center: "Built with [Quarto](https://quarto.org/)"

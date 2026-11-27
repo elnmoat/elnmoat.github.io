@@ -7,6 +7,8 @@ project:
     - contact.qmd
     - doc.qmd
     - travaux/*.qmd
+    - travaux/pcbot/*.qmd
+    - travaux/scanner3d/*.qmd
   resources:
     - CV_moatsembellh.pdf
     - photo.jpg
@@ -44,6 +46,32 @@ website:
             - href: doc.qmd
               text: "Documentation sur le sujet"
       collapse-level: 2
+    - id: pcbot-sidebar
+      contents:
+        - section: "PC_BOT : robot mobile"
+          contents:
+            - href: travaux/projet1.qmd
+              text: "Présentation"
+            - href: travaux/pcbot/electronique.qmd
+              text: "Électronique et PCB"
+            - href: travaux/pcbot/firmware.qmd
+              text: "Firmware"
+            - href: travaux/pcbot/bilan.qmd
+              text: "Résultats et bilan"
+    - id: scan3d-sidebar
+      contents:
+        - section: "Scanner 3D portable"
+          contents:
+            - href: travaux/projet5.qmd
+              text: "Présentation"
+            - href: travaux/scanner3d/prototypes.qmd
+              text: "Prototypes et carte fille"
+            - href: travaux/scanner3d/tests.qmd
+              text: "Tests des modules"
+            - href: travaux/scanner3d/avancement.qmd
+              text: "Avancement"
+            - href: travaux/scanner3d/references.qmd
+              text: "Références"
   page-footer: 
     left: "© 2026 El Nemrawi Moatsembellh"
     center: "Portfolio propulsé par [Quarto](https://quarto.org/)"

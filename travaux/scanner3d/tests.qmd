@@ -1,0 +1,80 @@
+---
+title: "Scanner 3D : tests des modules"
+description: "Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes."
+sidebar: scan3d-sidebar
+---
+
+## Pourquoi tester avant de fabriquer
+
+Chaque module de la carte fille est d'abord essayé sur sa propre carte d'évaluation ST. Un problème repéré à ce stade coûte une modification de schéma, alors qu'après la fabrication il coûte une carte entière. Ces essais servent aussi à fixer les règles que devra respecter le firmware final.
+
+| Module | Carte de test | État |
+|:--|:--|:--|
+| **Centrale inertielle LSM6DSV16X** | STEVAL-MKI227KA sur NUCLEO-F410RB | ✅ Validée |
+| **Module Wi-Fi ST67W611M1** | X-NUCLEO-67W61M1 sur STM32N6570-DK | ✅ Validé, démo du scanner fonctionnelle |
+| **LiDAR VL53L9CX** | Simulé sur le kit par un coéquipier, en attendant le capteur réel | ⏳ En cours |
+
+## Centrale inertielle (LSM6DSV16X)
+
+J'ai mis en service la carte d'évaluation **STEVAL-MKI227KA**, qui porte un LSM6DSV16X, sur une **NUCLEO-F410RB** reliée en I2C (PB8 pour SCL, PB9 pour SDA). Le programme de test lit et écrit directement les registres du capteur avec la HAL, sans aucune bibliothèque externe. Il commence par scanner le bus I2C pour trouver le capteur à l'adresse `0x6A`, la broche SA0 étant reliée à la masse, puis l'identifie grâce à son registre `WHO_AM_I`, qui doit valoir `0x70`. Il configure ensuite l'accéléromètre et le gyroscope à 30 Hz et affiche en continu sur le port série les accélérations, les vitesses angulaires et la température.
+
+J'ai aussi rédigé pour l'équipe un guide de câblage et de dépannage. On y trouve le brochage du support DIL24, les résistances de pull-up à ajouter puisque la Nucleo n'en a pas, la création du projet dans STM32CubeMX, et le premier réflexe à avoir quand le scan ne trouve rien : inverser SDA et SCL.
+
+## Module Wi-Fi (ST67W611M1)
+
+Il s'agit du même module que sur la carte fille, et le test devait répondre à une question précise : **le Wi-Fi peut-il transporter le flux du LiDAR ?** L'équipe s'était fixé comme critère un débit au moins deux fois supérieur à ce flux, estimé à environ **2,2 Mbit/s** pour 54 × 42 zones mesurées 30 fois par seconde.
+
+### Porter l'exemple de ST sur le kit
+
+ST fournit un programme de test du module, une console de commandes, mais il est prévu pour une autre carte, la NUCLEO-N657X0-Q, dont les connecteurs Arduino ne sont pas reliés aux mêmes broches du STM32N6 pour trois signaux. J'ai écrit un **script Python** qui copie le projet de ST et corrige ces broches, puis j'ai compilé, signé et flashé le programme dans la mémoire Flash externe du kit.
+
+### Résultats
+
+| Test | Résultat |
+|:--|:--|
+| **Réponse du module** | Version de firmware lue, aucun défaut |
+| **Connexion** | Scan des réseaux, connexion WPA2 à 2,4 GHz, adresse obtenue par DHCP, ping vers Internet |
+| **Débit mesuré** | **8,3 Mbit/s** stables pendant 60 s, soit près de 4 fois le flux du LiDAR |
+| **Autres protocoles** | Écho UDP et MQTT fonctionnels |
+
+Le critère est donc largement rempli.
+
+### Une démo qui simule le scanner
+
+Pour aller plus loin qu'une mesure de débit, j'ai écrit une démo autonome. Le kit, qui peut fonctionner sur une batterie externe, se connecte seul au Wi-Fi, ouvre une connexion TCP vers le PC et lui envoie **30 trames LiDAR simulées par seconde**, au format réel du capteur (54 × 42 zones, soit environ 9 Ko par trame). Pendant ce temps, son écran affiche une carte de profondeur colorée et l'état de la liaison, et un récepteur en Python, côté PC, compte les trames, mesure le débit et repère les pertes.
+
+![La démo en fonctionnement : état de la liaison à gauche, carte de profondeur simulée à droite](img/demo_wifi.jpg){width=70% fig-align="center" fig-alt="Écran du kit STM32N6570-DK affichant l'état de la liaison Wi-Fi et une carte de profondeur simulée"}
+
+J'ai écrit le module d'affichage pour qu'il puisse être **réutilisé tel quel** dans le scanner, avec une couche de fond destinée à l'image de la caméra et une couche transparente par-dessus pour les informations.
+
+### Trouver pourquoi le module décrochait
+
+Les premières versions de la démo s'arrêtaient au bout de quelques secondes. Pour comprendre pourquoi, j'ai enchaîné les essais en ne changeant qu'un paramètre à la fois.
+
+| Essai | Observation |
+|:--|:--|
+| **Envoi d'une trame entière d'un coup (9 Ko)** | Des trames arrivent remplies de zéros, décrochage en 3 à 8 s |
+| **Découpage en blocs de 1 520 octets** | Plus aucune trame corrompue, mais décrochage après environ 25 s |
+| **Sans écran, ou avec une priorité de tâche plus haute** | Aucun changement |
+| **Envoi continu, sans pause entre les trames** | **333 s sans aucune erreur** : 10 225 trames, 93 Mo |
+
+Deux causes en ressortent. La première tient à la taille des envois : au-delà de 1 520 octets, la taille maximale d'un transfert SPI vers le module, les données arrivaient corrompues. La seconde tient aux pauses entre les rafales : avec une trame toutes les 33 ms, le module finit par décrocher, alors qu'en envoi continu il tient. Je pense que le mode d'économie d'énergie du module se déclenche pendant ces pauses et se réveille mal, mais cette hypothèse reste à vérifier.
+
+J'ai aussi ajouté une relance automatique : si le module ne répond plus trois fois de suite, la carte le coupe brièvement puis le redémarre, et le flux reprend sans intervention. Ces trois règles, des blocs de 1 520 octets, un envoi continu et la relance automatique, sont retenues pour le firmware du prototype A.
+
+## LiDAR
+
+En attendant le capteur réel, un coéquipier a développé sur le kit un **simulateur de LiDAR** qui produit des cartes de profondeur au format du VL53L9CX, ainsi que l'acquisition de la caméra. Comme la démo Wi-Fi envoie des trames de la même taille (54 × 42 zones), il sera plus simple de réunir les deux parties.
+
+📁 [Code et compte rendu des tests sur GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK)
+
+```{=html}
+<div class="project-nav">
+  <a href="prototypes.html" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Prototypes et carte fille
+  </a>
+  <a href="avancement.html" class="btn btn-outline-secondary">
+    Avancement <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+```

@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -214,23 +214,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="le-jeu" class="level2">
 <h2 data-anchor-id="le-jeu">Le jeu</h2>
-<p>Le joueur dirige un héros dans un donjon vu de dessus. Il doit atteindre le <strong>portail de sortie</strong> en évitant les <strong>ennemis</strong> et les <strong>pièges</strong>, dont certains se déplacent.</p>
-<ul>
-<li><strong>Niveaux en fichiers texte</strong> : chaque caractère d’un fichier <code>level.txt</code> correspond à une tuile (mur, rocher, piège, portail…). On crée un nouveau niveau sans toucher au code.</li>
-<li><strong>Vies</strong> : une barre de cœurs animée perd une vie à chaque contact avec un ennemi ou un piège.</li>
-<li><strong>Sprint</strong> : la touche Maj fait courir le héros et vide une barre d’endurance, qui se recharge dès qu’il arrête de courir.</li>
-<li><strong>Écrans</strong> : écran titre, écran de défaite et écran de victoire avec bouton « Rejouer », gérés par un <code>CardLayout</code>.</li>
-<li><strong>Animations</strong> : le héros et les ennemis sont animés à partir de planches de sprites.</li>
-</ul>
+<p>Le joueur dirige un héros dans un donjon vu de dessus. Son but est d’atteindre le <strong>portail de sortie</strong> en évitant les <strong>ennemis</strong> et les <strong>pièges</strong>, dont certains se déplacent.</p>
+<p>Les niveaux sont décrits dans de simples fichiers texte : chaque caractère d’un fichier <code>level.txt</code> correspond à une tuile, qu’il s’agisse d’un mur, d’un rocher, d’un piège ou du portail. On peut donc créer un nouveau niveau sans toucher au code. Le héros dispose d’une barre de cœurs animée qui perd une vie à chaque contact avec un ennemi ou un piège. En maintenant la touche Maj, il se met à courir, ce qui vide une barre d’endurance qui se recharge dès qu’il ralentit. Un écran titre, un écran de défaite et un écran de victoire avec un bouton « Rejouer » encadrent la partie, gérés par un <code>CardLayout</code>, et le héros comme les ennemis sont animés à partir de planches de sprites.</p>
 </section>
 <section id="architecture" class="level2">
 <h2 data-anchor-id="architecture">Architecture</h2>
-<p>Le jeu repose sur <strong>trois moteurs indépendants</strong>, chacun cadencé par son propre <code>Timer</code> Swing (toutes les 50 ms) :</p>
-<ul>
-<li><strong><code>RenderEngine</code></strong> dessine tous les objets affichables.</li>
-<li><strong><code>PhysicEngine</code></strong> gère les déplacements et les collisions : un <code>SolidSprite</code> bloque le passage, un <code>Sprite</code> simple se traverse.</li>
-<li><strong><code>GameEngine</code></strong> lit le clavier et gère l’état de la partie (victoire, défaite).</li>
-</ul>
+<p>Le jeu repose sur <strong>trois moteurs indépendants</strong>, chacun cadencé toutes les 50 ms par son propre <code>Timer</code> Swing. <code>RenderEngine</code> dessine tous les objets affichables. <code>PhysicEngine</code> gère les déplacements et les collisions, en distinguant un <code>SolidSprite</code>, qui bloque le passage, d’un <code>Sprite</code> simple, que l’on traverse. <code>GameEngine</code>, enfin, lit le clavier et suit l’état de la partie jusqu’à la victoire ou la défaite.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -281,12 +270,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="notions-de-poo-mises-en-œuvre" class="level2">
 <h2 data-anchor-id="notions-de-poo-mises-en-œuvre">Notions de POO mises en œuvre</h2>
-<ul>
-<li><strong>Interfaces</strong> : <code>Displayable</code> impose une méthode d’affichage et <code>Engine</code> une méthode de mise à jour, ce qui permet aux moteurs de traiter des listes d’objets sans connaître leur type exact.</li>
-<li><strong>Héritage</strong> : <code>Sprite</code> porte une position et une image ; <code>SolidSprite</code> ajoute une hitbox ; <code>DynamicSprite</code> ajoute le mouvement ; <code>EnemySprite</code> et <code>MovingTrapSprite</code> spécialisent ce mouvement.</li>
-<li><strong>Polymorphisme</strong> : chaque type de sprite redéfinit son affichage, par exemple pour animer une planche de sprites.</li>
-<li><strong>Séparation des responsabilités</strong> : affichage, physique et logique de jeu évoluent indépendamment.</li>
-</ul>
+<p>Le projet m’a fait manipuler les grandes notions de la programmation orientée objet. Deux interfaces structurent le code : <code>Displayable</code> impose une méthode d’affichage et <code>Engine</code> une méthode de mise à jour, si bien que les moteurs peuvent parcourir des listes d’objets sans connaître leur type exact. L’héritage construit les sprites par couches successives : <code>Sprite</code> porte une position et une image, <code>SolidSprite</code> y ajoute une hitbox, <code>DynamicSprite</code> le mouvement, et <code>EnemySprite</code> puis <code>MovingTrapSprite</code> spécialisent ce mouvement. Grâce au polymorphisme, chaque type de sprite redéfinit son propre affichage, par exemple pour animer sa planche de sprites. Et comme l’affichage, la physique et la logique de jeu sont séparés, chacun peut évoluer sans toucher aux autres.</p>
 <div style="margin-top: 40px; text-align: center;">
 <p><a href="../projets.html" class="btn btn-outline-secondary"> <i class="bi bi-arrow-left"></i> Retour aux projets </a></p>
 </div>
