@@ -22,7 +22,7 @@ listing:
   <div>
     <p class="home-kicker">Electronic engineering student · ENSEA</p>
     <h1 class="home-name">Moatsembellh El Nemrawi</h1>
-    <p class="home-lead">Second-year student at ENSEA, I design electronic boards and embedded systems: PCB, FPGA, firmware. I am also interested in robotics, AI and power electronics.</p>
+    <p class="home-lead">Second-year student at ENSEA, focusing on electronics and embedded systems: PCB, FPGA, firmware. Also interested in robotics, AI and power electronics.</p>
     <div class="home-avail"><span class="dot"></span>Looking for a 3–4 month internship from April 2027 in electronics and embedded systems (PCB, FPGA, firmware)</div>
     <div class="home-actions">
       <a href="CV_moatsembellh_en.pdf" class="btn btn-dark" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Resume</a>
