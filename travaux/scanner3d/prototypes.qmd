@@ -1,10 +1,10 @@
 ---
 title: "Scanner 3D : prototypes et carte fille"
-description: "De l'architecture initiale à la carte fille du prototype A : un shield 2 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10."
+description: "De l'architecture initiale à la carte fille du prototype A : un shield 4 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10."
 sidebar: scan3d-sidebar
 ---
 
-![Face avant de la carte fille du prototype A, rendue à partir du fichier KiCad routé](img/carte_fille_top.png){width=60% fig-align="center" fig-alt="Rendu de la face avant de la carte fille du prototype A"}
+![Face avant de la carte fille du prototype A dans sa version finale envoyée en fabrication, rendu 3D tiré du fichier KiCad](img/carte_fille_top.png){width=60% fig-align="center" fig-alt="Rendu de la face avant de la carte fille du prototype A"}
 
 ## Deux prototypes pour limiter les risques
 
@@ -12,7 +12,7 @@ Le LiDAR VL53L9CX est un composant récent, livré en boîtier LGA et piloté en
 
 | Prototype | Principe | État |
 |:--|:--|:--|
-| **A** | Carte fille enfichée sur le kit STM32N6570-DK, qui fournit le calcul, la caméra et l'écran | Schéma et routage faits |
+| **A** | Carte fille enfichée sur le kit STM32N6570-DK, qui fournit le calcul, la caméra et l'écran | Routée en 4 couches, demande de fabrication déposée le 8 décembre |
 | **C** | Carte autonome sur batterie autour d'un STM32H7S3 (LQFP-144), qui reprendra les blocs LiDAR, IMU et Wi-Fi validés sur A | À venir |
 
 Tout a commencé fin septembre, quand j'ai créé le projet KiCad et saisi un premier schéma de carte d'extension pour le kit, avec le LiDAR et la centrale inertielle. Un choix important date de cette étape : piloter le LiDAR en **I3C**, pour laisser le connecteur caméra du kit (MIPI CSI-2) à la caméra couleur.
@@ -26,9 +26,9 @@ Début novembre, l'équipe a décidé de commencer par la carte fille. Le kit fo
 | | |
 |:--|:--|
 | **Format** | Shield Arduino Uno R3, 68,6 × 53,3 mm, enfiché sous le kit |
-| **Couches** | 2 couches, plans de masse sur les deux faces |
-| **Composants** | 75 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805 |
-| **Routage** | 866 segments de piste et 120 vias |
+| **Couches** | 4 couches : signaux et masse sur les faces externes, un plan de masse et un plan 3,3 V à l'intérieur |
+| **Composants** | 74 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805 |
+| **Routage** | 721 segments de piste et 106 vias, dont des vias thermiques sous le LiDAR |
 | **Schéma** | 6 feuilles, vérification électrique (ERC) sans erreur |
 | **Logiciel** | KiCad 10, avec un générateur en Python pour le schéma et le placement initial |
 
@@ -76,11 +76,15 @@ Cette vérification a évité au moins un conflit : INT2 de l'IMU devait aller s
 
 Le placement découle de la façon dont on tient le scanner, comme un appareil photo, écran tourné vers soi. Le LiDAR et la caméra regardent donc tous les deux vers la scène : le module caméra se fixe sur la carte fille juste à côté du LiDAR, ce qui les garde alignés et simplifie l'étalonnage. L'IMU est placée près du LiDAR, sur la même carte rigide, pour que leur position relative ne change jamais. L'antenne du module Wi-Fi se trouve en bord de carte, entourée d'une zone sans cuivre sur les deux faces comme le demande sa datasheet, et les barrettes Arduino sont sur la face arrière pour s'enficher dans le kit.
 
-![Face arrière : les quatre barrettes Arduino qui s'enfichent dans le kit et le plan de masse](img/carte_fille_bottom.png){width=60% fig-align="center" fig-alt="Rendu de la face arrière de la carte fille du prototype A"}
+![Face arrière de la version finale : les quatre barrettes Arduino qui s'enfichent dans le kit et le plan de masse](img/carte_fille_bottom.png){width=60% fig-align="center" fig-alt="Rendu de la face arrière de la carte fille du prototype A"}
 
 ## Un schéma généré par un script
 
 Le schéma et le placement initial n'ont pas été dessinés à la main. Ils sont produits par des **scripts Python** qui écrivent directement les fichiers KiCad, avec les composants, leurs liaisons et la position des empreintes bloc par bloc. Quand la liste des composants change, la modification se répercute dans tout le projet, ce qui limite les erreurs de recopie. Une fois les retouches manuelles commencées dans KiCad, en revanche, on ne relance plus les scripts.
+
+## La version envoyée en fabrication
+
+Début décembre, la carte est passée de 2 à **4 couches**, avec un plan de masse et un plan 3,3 V internes. Des vias thermiques ont été ajoutés sous les pads thermiques du LiDAR. Les fichiers Gerber et de perçage sont sur GitHub, et la demande de fabrication a été déposée le 8 décembre auprès du service circuits imprimés de l'école, avec un pochoir pour la pâte à braser et des vias remplis et recouverts sous le LiDAR.
 
 📁 [Fichiers KiCad de la carte fille sur GitHub](https://github.com/rahim974/3Dscan2A/tree/prototype_A/carte_fille_A)
 

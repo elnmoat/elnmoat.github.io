@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Milestones reached since September, the road to scanning a room, and what I have learned so far.">
+<meta name="description" content="Milestones reached since September, up to the real LiDAR on the kit and the first room scan, what comes next, and what I have learned so far.">
 
 <title>3D scanner: progress – El&nbsp;Nemrawi Moatsembellh</title>
 <style>
@@ -45,7 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -214,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Milestones reached since September, the road to scanning a room, and what I have learned so far.
+    Milestones reached since September, up to the real LiDAR on the kit and the first room scan, what comes next, and what I have learned so far.
   </div>
 </div>
 
@@ -277,14 +280,48 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><strong>24 November</strong></td>
 <td style="text-align: left;">Wi-Fi module validated on the kit; scanner demo ran for 5.5 minutes without errors</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1 December</strong></td>
+<td style="text-align: left;">The kit finds the PC on its own and creates its own Wi-Fi network; camera and Wi-Fi together at 30 frames/s; 34 minutes on battery</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3 to 8 December</strong></td>
+<td style="text-align: left;">Daughterboard moved to 4 layers, final routing, Gerber files; fabrication request submitted on 8 December</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>8 December</strong></td>
+<td style="text-align: left;">Real LiDAR on the kit: dedicated I3C bus at 12.5 MHz, about 30 frames/s, camera running at the same time</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>9 December</strong></td>
+<td style="text-align: left;">First scan of a room, device held by hand, checked against a tape measure (a teammate’s work)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>15 December</strong></td>
+<td style="text-align: left;">Distances calibrated with ST’s library, textured 3D photo exported to Blender</td>
+</tr>
 </tbody>
 </table>
 </section>
+<section id="first-room-scan" class="level2">
+<h2 data-anchor-id="first-room-scan">First room scan</h2>
+<p>On 9 December, a teammate assembled a whole room from the LiDAR and the IMU. You hold the device in the middle of the room, turn around once with the LiDAR tilted up, then a second time with it tilted down, while a web page guides the movement on screen and by voice. The program then registers all the frames together in one to three minutes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/piece_reconstruite.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Room rebuilt from a handheld scan: colour shows height, the yellow dot marks the LiDAR position"><img src="img/piece_reconstruite.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="3D point cloud of a rebuilt room, seen in perspective in the scanning app"></a></p>
+</figure>
+</div>
+<figcaption>Room rebuilt from a handheld scan: colour shows height, the yellow dot marks the LiDAR position</figcaption>
+</figure>
+</div>
+<p>Checked against a tape measure on two room dimensions (3.45 m and about 4.31 m), the scan lands within 1 to 4 cm on most runs. One scan, however, came out 10 cm short on one width, which shows that registration is not yet reliable every time.</p>
+</section>
 <section id="whats-next" class="level2">
 <h2 data-anchor-id="whats-next">What’s next?</h2>
-<p>The next step is to manufacture the daughterboard: prepare the fabrication files, order the specific parts and assemble it. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, whose real readings over I3C will have to be validated and compared with the simulator.</p>
-<p>Then comes the most interesting part: fusing the LiDAR depth, the IMU orientation and the camera image, adding an AI on the STM32N6 accelerator that can recognise walls, doors and obstacles, and finally rebuilding the room on the PC by assembling the point clouds sent over Wi-Fi.</p>
-<p>On the Wi-Fi side, the latest version of the demo still has to be tested on battery, and automatic PC discovery would remove the need to hard-code its address in the firmware.</p>
+<p>The daughterboard now has to come back from fabrication. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, reusing the settings found on the kit: a dedicated I3C bus and a 12.5 MHz clock supplied by the STM32N6.</p>
+<p>Next, the pieces that work separately today have to be brought together: the Wi-Fi stream of the LiDAR and the camera on one side, the room scan with the IMU on the other. Then comes the AI on the STM32N6 accelerator, able to recognise walls, doors and obstacles. The scan does not yet cover the whole floor and ceiling, nor colours and furniture.</p>
 </section>
 <section id="what-i-have-learned-so-far" class="level2">
 <h2 data-anchor-id="what-i-have-learned-so-far">What I have learned so far</h2>
@@ -725,6 +762,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

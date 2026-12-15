@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="From the initial architecture to the prototype A daughterboard: a 2-layer Arduino Uno-format shield carrying the LiDAR, the IMU and the Wi-Fi, designed in KiCad 10.">
+<meta name="description" content="From the initial architecture to the prototype A daughterboard: a 4-layer Arduino Uno-format shield carrying the LiDAR, the IMU and the Wi-Fi, designed in KiCad 10.">
 
 <title>3D scanner: prototypes and daughterboard – El&nbsp;Nemrawi Moatsembellh</title>
 <style>
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    From the initial architecture to the prototype A daughterboard: a 2-layer Arduino Uno-format shield carrying the LiDAR, the IMU and the Wi-Fi, designed in KiCad 10.
+    From the initial architecture to the prototype A daughterboard: a 4-layer Arduino Uno-format shield carrying the LiDAR, the IMU and the Wi-Fi, designed in KiCad 10.
   </div>
 </div>
 
@@ -238,10 +238,10 @@ ul.task-list li input[type="checkbox"] {
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/carte_fille_top.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Top side of the prototype A daughterboard, rendered from the routed KiCad file"><img src="img/carte_fille_top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the top side of the prototype A daughterboard"></a></p>
+<p><a href="img/carte_fille_top.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Top side of the prototype A daughterboard in its final version sent for fabrication, 3D render from the KiCad file"><img src="img/carte_fille_top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the top side of the prototype A daughterboard"></a></p>
 </figure>
 </div>
-<figcaption>Top side of the prototype A daughterboard, rendered from the routed KiCad file</figcaption>
+<figcaption>Top side of the prototype A daughterboard in its final version sent for fabrication, 3D render from the KiCad file</figcaption>
 </figure>
 </div>
 <section id="two-prototypes-to-keep-risk-under-control" class="level2">
@@ -264,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;"><strong>A</strong></td>
 <td style="text-align: left;">Daughterboard plugged into the STM32N6570-DK kit, which provides the computing power, the camera and the display</td>
-<td style="text-align: left;">Schematic and layout done</td>
+<td style="text-align: left;">Routed on 4 layers, fabrication request submitted on 8 December</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>C</strong></td>
@@ -291,15 +291,15 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Layers</strong></td>
-<td style="text-align: left;">2 layers, ground pours on both sides</td>
+<td style="text-align: left;">4 layers: signals and ground on the outer layers, a ground plane and a 3.3 V plane inside</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Components</strong></td>
-<td style="text-align: left;">75 footprints, including 9 ICs and the Wi-Fi module, 0402 to 0805 passives</td>
+<td style="text-align: left;">74 footprints, including 9 ICs and the Wi-Fi module, 0402 to 0805 passives</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Routing</strong></td>
-<td style="text-align: left;">866 track segments and 120 vias</td>
+<td style="text-align: left;">721 track segments and 106 vias, including thermal vias under the LiDAR</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Schematic</strong></td>
@@ -428,16 +428,20 @@ ul.task-list li input[type="checkbox"] {
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/carte_fille_bottom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Bottom side: the four Arduino headers that plug into the kit and the ground pour"><img src="img/carte_fille_bottom.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the bottom side of the prototype A daughterboard"></a></p>
+<p><a href="img/carte_fille_bottom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Bottom side of the final version: the four Arduino headers that plug into the kit and the ground pour"><img src="img/carte_fille_bottom.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Render of the bottom side of the prototype A daughterboard"></a></p>
 </figure>
 </div>
-<figcaption>Bottom side: the four Arduino headers that plug into the kit and the ground pour</figcaption>
+<figcaption>Bottom side of the final version: the four Arduino headers that plug into the kit and the ground pour</figcaption>
 </figure>
 </div>
 </section>
 <section id="a-schematic-generated-by-a-script" class="level2">
 <h2 data-anchor-id="a-schematic-generated-by-a-script">A schematic generated by a script</h2>
 <p>The schematic and the initial placement were not drawn by hand. They are produced by <strong>Python scripts</strong> that write the KiCad files directly, with the components, their connections and the footprint positions block by block. When the component list changes, the change carries through the whole project, which limits copy errors. Once manual edits start in KiCad, however, the scripts are no longer run.</p>
+</section>
+<section id="the-version-sent-for-fabrication" class="level2">
+<h2 data-anchor-id="the-version-sent-for-fabrication">The version sent for fabrication</h2>
+<p>In early December the board moved from 2 to <strong>4 layers</strong>, with an internal ground plane and an internal 3.3 V plane. Thermal vias were added under the LiDAR’s thermal pads. The Gerber and drill files are on GitHub, and the fabrication request was submitted on 8 December to the school’s PCB service, with a solder paste stencil and filled, capped vias under the LiDAR.</p>
 <p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/prototype_A/carte_fille_A">Daughterboard KiCad files on GitHub</a></p>
 <div class="project-nav">
   <a href="../project5.html" class="btn btn-outline-secondary">

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes.">
+<meta name="description" content="Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes, then the real LiDAR measured over I3C at 30 frames per second.">
 
 <title>3D scanner: module tests – El&nbsp;Nemrawi Moatsembellh</title>
 <style>
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes.
+    Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes, then the real LiDAR measured over I3C at 30 frames per second.
   </div>
 </div>
 
@@ -253,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>LSM6DSV16X IMU</strong></td>
-<td style="text-align: left;">STEVAL-MKI227KA on a NUCLEO-F410RB</td>
+<td style="text-align: left;">STEVAL-MKI227KA on a NUCLEO-F410RB, then on the kit</td>
 <td style="text-align: left;">✅ Validated</td>
 </tr>
 <tr class="even">
@@ -263,8 +263,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>VL53L9CX LiDAR</strong></td>
-<td style="text-align: left;">Simulated on the kit by a teammate until the real sensor is available</td>
-<td style="text-align: left;">⏳ In progress</td>
+<td style="text-align: left;">STEVAL-VL53L9 evaluation board wired to the STM32N6570-DK</td>
+<td style="text-align: left;">✅ Real measurements over I3C, about 30 frames/s</td>
 </tr>
 </tbody>
 </table>
@@ -366,11 +366,124 @@ ul.task-list li input[type="checkbox"] {
 <p>Two causes came out of it. The first is transfer size: above 1,520 bytes, the maximum size of an SPI transfer to the module, the data arrived corrupted. The second is the pauses between bursts: with one frame every 33 ms, the module eventually drops out, whereas with continuous sending it holds. I believe the module’s power-saving mode kicks in during these pauses and wakes up badly, but that hypothesis still has to be verified.</p>
 <p>I also added an automatic restart: if the module stops answering three times in a row, the board briefly powers it down and restarts it, and the stream resumes without any intervention. These three rules, 1,520-byte blocks, continuous sending and automatic restart, are kept for the prototype A firmware.</p>
 </section>
+<section id="more-stable-with-no-outside-network" class="level3">
+<h3 data-anchor-id="more-stable-with-no-outside-network">More stable, with no outside network</h3>
+<p>The 1 December session made the link usable for demos. The kit now finds the PC on its own, through a beacon and an exchange authenticated with a shared secret, with no IP address hard-coded in the firmware. A complete freeze came from ST’s SPI port code, which locked the board on any hardware error: the error is now counted, and a watchdog restarts the board as a last resort. Finally, the kit creates its own Wi-Fi network instead of going through a phone hotspot, which took the stream from about 31 frames per second in bursts to <strong>88 steady frames per second</strong> with no corrupted frame (a headroom test, with simulated frames sent with no rate limit).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Test</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>IMX335 camera and Wi-Fi together</strong></td>
+<td style="text-align: left;">30 frames/s, no frame lost</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Endurance at 30 frames/s, battery only</strong></td>
+<td style="text-align: left;">34 min 24 s, one reconnection handled automatically, no corrupted frame</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>800 × 600 photo sent to the PC</strong></td>
+<td style="text-align: left;">Taken in 51 ms, transferred in 3.2 s with a CRC-32 check</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/ecran_camera_wifi.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Camera menu of the demo: the camera image in the background, 30.5 frames/s, none lost, Wi-Fi active"><img src="img/ecran_camera_wifi.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Kit display showing the camera image and a stream status menu"></a></p>
+</figure>
+</div>
+<figcaption>Camera menu of the demo: the camera image in the background, 30.5 frames/s, none lost, Wi-Fi active</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="lidar" class="level2">
 <h2 data-anchor-id="lidar">LiDAR</h2>
-<p>Until the real sensor is available, a teammate developed a <strong>LiDAR simulator</strong> on the kit that produces depth maps in the VL53L9CX format, as well as the camera acquisition. Since the Wi-Fi demo sends frames of the same size (54 × 42 zones), bringing both parts together should be straightforward.</p>
-<p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK">Test code and report on GitHub</a></p>
+<p>The LiDAR evaluation board, the <strong>STEVAL-VL53L9</strong>, arrived in early December. It carries the VL53L9CX with its regulators and level shifters, and I wired it to the kit with jumper wires, next to the Wi-Fi board, which stays plugged in.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/lidar_steval.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The STEVAL-VL53L9, sensor side: the VL53L9CX in the middle"><img src="img/lidar_steval.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="STEVAL-VL53L9 evaluation board with the VL53L9CX sensor in the middle"></a></p>
+</figure>
+</div>
+<figcaption>The STEVAL-VL53L9, sensor side: the VL53L9CX in the middle</figcaption>
+</figure>
+</div>
+<section id="getting-the-sensor-to-start" class="level3">
+<h3 data-anchor-id="getting-the-sensor-to-start">Getting the sensor to start</h3>
+<p>At first the sensor did not answer at all: the only addresses on the bus belonged to the board’s EEPROM. The evaluation board’s oscillator is disabled, so the VL53L9CX expects its clock on a dedicated pin. It must be <strong>exactly 12.5 MHz</strong> (at 11.76 MHz the start-up stayed stuck), and I generate it with an STM32N6 timer on D9. The sensor then loads its firmware and sends real frames, but only at 0.7 frames per second over I2C.</p>
+</section>
+<section id="moving-to-i3c-on-a-bus-of-its-own" class="level3">
+<h3 data-anchor-id="moving-to-i3c-on-a-bus-of-its-own">Moving to I3C, on a bus of its own</h3>
+<p>Over I3C, the sensor firmware loads in 84 ms instead of 2 s, and the frame rate goes up. One problem remained: the camera module shares the kit’s I2C bus, and with it on the same bus the I3C link dropped. I therefore moved the LiDAR to a second I3C controller, brought out on the kit’s STMod+ connector, which matches the architecture planned for the daughterboard.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setup</th>
+<th style="text-align: left;">Frame rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>I2C at 100 kHz</strong></td>
+<td style="text-align: left;">0.7 frames/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>I3C at 1 MHz</strong></td>
+<td style="text-align: left;">6.4 frames/s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>I3C at 5 MHz</strong></td>
+<td style="text-align: left;">20 frames/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>I3C at 12.5 MHz, dedicated bus</strong></td>
+<td style="text-align: left;"><strong>30 to 32 frames/s</strong>, one frame read in 12 ms, camera running at the same time</td>
+</tr>
+</tbody>
+</table>
+<p>Three software fixes were needed for everything to run together: the LiDAR task yields between two reads so the camera and the display do not freeze, waits last at least the requested time (a “1 ms” wait could last almost 0 and made ST’s driver fail), and the LiDAR waits for the camera to be configured before reading continuously.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/lidar_main_site.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="The Scan3D page on the PC, with a hand in front of the LiDAR: depth map on the left (red = near, blue = far), 3D point cloud on the right"><img src="img/lidar_main_site.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Web interface showing the depth map of a hand and the matching point cloud"></a></p>
+</figure>
+</div>
+<figcaption>The Scan3D page on the PC, with a hand in front of the LiDAR: depth map on the left (red = near, blue = far), 3D point cloud on the right</figcaption>
+</figure>
+</div>
+<p>Since 15 December, distances go through ST’s calibration library: with raw values, distant objects did not show up. The PC receives about 27 frames per second, and a long press on the kit’s button produces a <strong>textured 3D photo</strong>, a surface stretched between the LiDAR zones and covered with the camera photo, exported as an <code>.obj</code> file.</p>
+</section>
+<section id="lidar-and-imu-together" class="level3">
+<h3 data-anchor-id="lidar-and-imu-together">LiDAR and IMU together</h3>
+<p>In parallel, a teammate ran the LiDAR and the IMU together on the kit. This is the setup used for the first room scan, shown in the <a href="../../works/scanner3d/progress.html">Progress</a> tab.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/montage_lidar_imu.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Test setup: the LiDAR and the IMU on a breadboard, wired to the STM32N6 kit"><img src="img/montage_lidar_imu.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Annotated photo of the setup: IMU and LiDAR on a breadboard wired to the STM32N6 kit"></a></p>
+</figure>
+</div>
+<figcaption>Test setup: the LiDAR and the IMU on a breadboard, wired to the STM32N6 kit</figcaption>
+</figure>
+</div>
+<p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/module-wifi">Test code and report on GitHub</a></p>
 <div class="project-nav">
   <a href="prototypes.html" class="btn btn-outline-secondary">
     <i class="bi bi-arrow-left"></i> Prototypes and daughterboard
@@ -381,6 +494,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

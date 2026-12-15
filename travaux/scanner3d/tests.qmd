@@ -1,6 +1,6 @@
 ---
 title: "Scanner 3D : tests des modules"
-description: "Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes."
+description: "Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes, puis le vrai LiDAR mesuré en I3C à 30 trames par seconde."
 sidebar: scan3d-sidebar
 ---
 
@@ -10,9 +10,9 @@ Chaque module de la carte fille est d'abord essayé sur sa propre carte d'évalu
 
 | Module | Carte de test | État |
 |:--|:--|:--|
-| **Centrale inertielle LSM6DSV16X** | STEVAL-MKI227KA sur NUCLEO-F410RB | ✅ Validée |
+| **Centrale inertielle LSM6DSV16X** | STEVAL-MKI227KA sur NUCLEO-F410RB, puis sur le kit | ✅ Validée |
 | **Module Wi-Fi ST67W611M1** | X-NUCLEO-67W61M1 sur STM32N6570-DK | ✅ Validé, démo du scanner fonctionnelle |
-| **LiDAR VL53L9CX** | Simulé sur le kit par un coéquipier, en attendant le capteur réel | ⏳ En cours |
+| **LiDAR VL53L9CX** | Kit d'évaluation STEVAL-VL53L9 câblé sur le STM32N6570-DK | ✅ Mesures réelles en I3C, environ 30 trames/s |
 
 ## Centrale inertielle (LSM6DSV16X)
 
@@ -62,11 +62,52 @@ Deux causes en ressortent. La première tient à la taille des envois : au-delà
 
 J'ai aussi ajouté une relance automatique : si le module ne répond plus trois fois de suite, la carte le coupe brièvement puis le redémarre, et le flux reprend sans intervention. Ces trois règles, des blocs de 1 520 octets, un envoi continu et la relance automatique, sont retenues pour le firmware du prototype A.
 
+### Plus stable, et sans réseau extérieur
+
+La séance du 1er décembre a rendu la liaison utilisable en démonstration. Le kit trouve désormais le PC tout seul, grâce à une balise et à un échange authentifié par un code secret, sans adresse IP inscrite dans le firmware. Un gel complet venait du code ST du port SPI, qui bloquait la carte à la moindre erreur matérielle : l'erreur est maintenant comptée, et un chien de garde redémarre la carte en dernier recours. Enfin, le kit crée son propre réseau Wi-Fi au lieu de passer par le partage de connexion d'un téléphone, ce qui a fait passer le flux d'environ 31 trames par seconde en rafales à **88 trames par seconde régulières**, sans trame abîmée (mesure de marge, avec des trames simulées envoyées sans limite de cadence).
+
+| Essai | Résultat |
+|:--|:--|
+| **Caméra IMX335 et Wi-Fi ensemble** | 30 images/s, aucune image perdue |
+| **Endurance à 30 trames/s, sur batterie seule** | 34 min 24 s, une reconnexion rattrapée automatiquement, aucune trame abîmée |
+| **Photo 800 × 600 envoyée au PC** | Prise en 51 ms, transmise en 3,2 s avec un contrôle CRC-32 |
+
+![Menu caméra de la démo : l'image de la caméra en fond, 30,5 images/s, aucune perdue, Wi-Fi actif](img/ecran_camera_wifi.jpg){width=70% fig-align="center" fig-alt="Écran du kit affichant l'image de la caméra et un menu d'état du flux"}
+
 ## LiDAR
 
-En attendant le capteur réel, un coéquipier a développé sur le kit un **simulateur de LiDAR** qui produit des cartes de profondeur au format du VL53L9CX, ainsi que l'acquisition de la caméra. Comme la démo Wi-Fi envoie des trames de la même taille (54 × 42 zones), il sera plus simple de réunir les deux parties.
+Le kit d'évaluation du LiDAR, la **STEVAL-VL53L9**, est arrivé début décembre. Il porte le VL53L9CX avec ses régulateurs et ses translateurs, et je l'ai câblé en fils sur le kit, à côté de la carte Wi-Fi qui reste enfichée.
 
-📁 [Code et compte rendu des tests sur GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK)
+![La STEVAL-VL53L9 côté capteur : le VL53L9CX au centre](img/lidar_steval.jpg){width=55% fig-align="center" fig-alt="Carte d'évaluation STEVAL-VL53L9 avec le capteur VL53L9CX au centre"}
+
+### Faire démarrer le capteur
+
+Au début, le capteur ne répondait pas du tout : les seules adresses présentes sur le bus étaient celles de l'EEPROM de la carte. L'oscillateur de la carte d'évaluation est désactivé, si bien que le VL53L9CX attend son horloge sur une broche dédiée. Elle doit valoir **12,5 MHz exactement** (avec 11,76 MHz, le démarrage restait bloqué), et je la produis avec un timer du STM32N6 sur D9. Le capteur charge alors son firmware et envoie de vraies trames, mais à 0,7 trame par seconde seulement en I2C.
+
+### Passer en I3C, sur son propre bus
+
+En I3C, le firmware du capteur se charge en 84 ms au lieu de 2 s, et le débit monte. Il restait un problème : le module caméra partage l'I2C du kit, et avec lui sur le même bus l'I3C décrochait. J'ai donc déplacé le LiDAR sur un second contrôleur I3C, sorti sur le connecteur STMod+ du kit, ce qui correspond à l'architecture prévue pour la carte fille.
+
+| Montage | Débit |
+|:--|:--|
+| **I2C à 100 kHz** | 0,7 trame/s |
+| **I3C à 1 MHz** | 6,4 trames/s |
+| **I3C à 5 MHz** | 20 trames/s |
+| **I3C à 12,5 MHz, bus dédié** | **30 à 32 trames/s**, une trame lue en 12 ms, caméra active en même temps |
+
+Trois corrections logicielles ont été nécessaires pour que tout tourne ensemble : la tâche du LiDAR rend la main entre deux lectures pour ne pas figer la caméra et l'écran, les attentes durent au moins le temps demandé (une attente d'« 1 ms » pouvait durer presque 0 et faisait échouer le driver de ST), et le LiDAR attend que la caméra soit configurée avant de lire en continu.
+
+![Le site Scan3D sur le PC, avec une main devant le LiDAR : carte de profondeur à gauche (rouge = proche, bleu = loin), nuage de points 3D à droite](img/lidar_main_site.jpg){fig-align="center" fig-alt="Interface web affichant la carte de profondeur d'une main et le nuage de points correspondant"}
+
+Depuis le 15 décembre, les distances passent par la bibliothèque d'étalonnage de ST : avec les valeurs brutes, les objets éloignés n'apparaissaient pas. Le PC reçoit environ 27 trames par seconde, et un appui long sur le bouton du kit produit une **photo 3D texturée**, une surface tendue entre les zones du LiDAR et habillée par la photo de la caméra, exportée au format `.obj`.
+
+### LiDAR et IMU ensemble
+
+En parallèle, un coéquipier a fait tourner le LiDAR et la centrale inertielle ensemble sur le kit. C'est ce montage qui a servi au premier scan d'une pièce, présenté dans l'onglet [Avancement](avancement.qmd).
+
+![Montage d'essai : le LiDAR et l'IMU sur une breadboard, reliés au kit STM32N6](img/montage_lidar_imu.jpg){width=60% fig-align="center" fig-alt="Photo annotée du montage : IMU et LiDAR sur breadboard câblés au kit STM32N6"}
+
+📁 [Code et compte rendu des tests sur GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi)
 
 ```{=html}
 <div class="project-nav">

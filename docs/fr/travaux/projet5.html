@@ -45,7 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -258,7 +261,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Projet en cours. Cette page présente le cadrage et les premières étapes ; elle sera complétée au fil de l’avancement.</p>
+<p>Projet en cours, page mise à jour le 15 décembre 2026. Le vrai LiDAR mesure désormais sur le kit, une première pièce a été reconstruite en 3D et la demande de fabrication de la carte fille est déposée.</p>
 </div>
 </div>
 <div class="home-facts">
@@ -278,6 +281,16 @@ Note
 <p><span class="fact-value">6 étudiants</span><br>
 <span class="fact-label">2ᵉ année ENSEA</span></p>
 </div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="scanner3d/img/lidar_ecran_kit.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="L’écran du kit STM32N6570-DK affiche le nuage de points mesuré par le LiDAR (rouge = proche, bleu = loin), avec la carte de profondeur en incrustation, à 31 trames par seconde"><img src="scanner3d/img/lidar_ecran_kit.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Écran du kit affichant un nuage de points coloré mesuré par le LiDAR VL53L9CX"></a></p>
+</figure>
+</div>
+<figcaption>L’écran du kit STM32N6570-DK affiche le nuage de points mesuré par le LiDAR (rouge = proche, bleu = loin), avec la carte de profondeur en incrustation, à 31 trames par seconde</figcaption>
+</figure>
 </div>
 <section id="en-bref" class="level2">
 <h2 data-anchor-id="en-bref">En bref</h2>
@@ -793,6 +806,38 @@ Note
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

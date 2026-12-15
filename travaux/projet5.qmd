@@ -2,13 +2,13 @@
 title: "Scanner 3D portable à LiDAR (en cours)"
 date: 2026-11-15
 description: "Projet de 2ᵉ année en équipe de 6 : un scanner portable qui cartographie une pièce en 2D et en 3D, du PCB sur mesure autour d'un STM32 et du LiDAR VL53L9CX jusqu'à l'application de visualisation."
-image: "scan3d/scan3d.svg"
+image: "scanner3d/img/lidar_ecran_kit.jpg"
 sidebar: scan3d-sidebar
 categories: [STM32, C, LiDAR, PCB, Systèmes embarqués]
 ---
 
 ::: {.callout-note}
-Projet en cours. Cette page présente le cadrage et les premières étapes ; elle sera complétée au fil de l'avancement.
+Projet en cours, page mise à jour le 15 décembre 2026. Le vrai LiDAR mesure désormais sur le kit, une première pièce a été reconstruite en 3D et la demande de fabrication de la carte fille est déposée.
 :::
 
 ::: {.home-facts}
@@ -29,6 +29,8 @@ Projet en cours. Cette page présente le cadrage et les premières étapes ; ell
 [2ᵉ année ENSEA]{.fact-label}
 :::
 :::
+
+![L'écran du kit STM32N6570-DK affiche le nuage de points mesuré par le LiDAR (rouge = proche, bleu = loin), avec la carte de profondeur en incrustation, à 31 trames par seconde](scanner3d/img/lidar_ecran_kit.jpg){width=70% fig-align="center" fig-alt="Écran du kit affichant un nuage de points coloré mesuré par le LiDAR VL53L9CX"}
 
 ## En bref
 

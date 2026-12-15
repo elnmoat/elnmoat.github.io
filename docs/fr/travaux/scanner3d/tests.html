@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes.">
+<meta name="description" content="Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes, puis le vrai LiDAR mesuré en I3C à 30 trames par seconde.">
 
 <title>Scanner 3D : tests des modules – El&nbsp;Nemrawi Moatsembellh</title>
 <style>
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes.
+    Validation de la centrale inertielle sur une Nucleo, puis du module Wi-Fi sur le kit STM32N6570-DK, avec une démo qui envoie au PC des trames LiDAR simulées pendant plus de 5 minutes, puis le vrai LiDAR mesuré en I3C à 30 trames par seconde.
   </div>
 </div>
 
@@ -253,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Centrale inertielle LSM6DSV16X</strong></td>
-<td style="text-align: left;">STEVAL-MKI227KA sur NUCLEO-F410RB</td>
+<td style="text-align: left;">STEVAL-MKI227KA sur NUCLEO-F410RB, puis sur le kit</td>
 <td style="text-align: left;">✅ Validée</td>
 </tr>
 <tr class="even">
@@ -263,8 +263,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>LiDAR VL53L9CX</strong></td>
-<td style="text-align: left;">Simulé sur le kit par un coéquipier, en attendant le capteur réel</td>
-<td style="text-align: left;">⏳ En cours</td>
+<td style="text-align: left;">Kit d’évaluation STEVAL-VL53L9 câblé sur le STM32N6570-DK</td>
+<td style="text-align: left;">✅ Mesures réelles en I3C, environ 30 trames/s</td>
 </tr>
 </tbody>
 </table>
@@ -366,11 +366,124 @@ ul.task-list li input[type="checkbox"] {
 <p>Deux causes en ressortent. La première tient à la taille des envois : au-delà de 1 520 octets, la taille maximale d’un transfert SPI vers le module, les données arrivaient corrompues. La seconde tient aux pauses entre les rafales : avec une trame toutes les 33 ms, le module finit par décrocher, alors qu’en envoi continu il tient. Je pense que le mode d’économie d’énergie du module se déclenche pendant ces pauses et se réveille mal, mais cette hypothèse reste à vérifier.</p>
 <p>J’ai aussi ajouté une relance automatique : si le module ne répond plus trois fois de suite, la carte le coupe brièvement puis le redémarre, et le flux reprend sans intervention. Ces trois règles, des blocs de 1 520 octets, un envoi continu et la relance automatique, sont retenues pour le firmware du prototype A.</p>
 </section>
+<section id="plus-stable-et-sans-réseau-extérieur" class="level3">
+<h3 data-anchor-id="plus-stable-et-sans-réseau-extérieur">Plus stable, et sans réseau extérieur</h3>
+<p>La séance du 1er décembre a rendu la liaison utilisable en démonstration. Le kit trouve désormais le PC tout seul, grâce à une balise et à un échange authentifié par un code secret, sans adresse IP inscrite dans le firmware. Un gel complet venait du code ST du port SPI, qui bloquait la carte à la moindre erreur matérielle : l’erreur est maintenant comptée, et un chien de garde redémarre la carte en dernier recours. Enfin, le kit crée son propre réseau Wi-Fi au lieu de passer par le partage de connexion d’un téléphone, ce qui a fait passer le flux d’environ 31 trames par seconde en rafales à <strong>88 trames par seconde régulières</strong>, sans trame abîmée (mesure de marge, avec des trames simulées envoyées sans limite de cadence).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Essai</th>
+<th style="text-align: left;">Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Caméra IMX335 et Wi-Fi ensemble</strong></td>
+<td style="text-align: left;">30 images/s, aucune image perdue</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Endurance à 30 trames/s, sur batterie seule</strong></td>
+<td style="text-align: left;">34 min 24 s, une reconnexion rattrapée automatiquement, aucune trame abîmée</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Photo 800 × 600 envoyée au PC</strong></td>
+<td style="text-align: left;">Prise en 51 ms, transmise en 3,2 s avec un contrôle CRC-32</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/ecran_camera_wifi.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Menu caméra de la démo : l’image de la caméra en fond, 30,5 images/s, aucune perdue, Wi-Fi actif"><img src="img/ecran_camera_wifi.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Écran du kit affichant l'image de la caméra et un menu d'état du flux"></a></p>
+</figure>
+</div>
+<figcaption>Menu caméra de la démo : l’image de la caméra en fond, 30,5 images/s, aucune perdue, Wi-Fi actif</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="lidar" class="level2">
 <h2 data-anchor-id="lidar">LiDAR</h2>
-<p>En attendant le capteur réel, un coéquipier a développé sur le kit un <strong>simulateur de LiDAR</strong> qui produit des cartes de profondeur au format du VL53L9CX, ainsi que l’acquisition de la caméra. Comme la démo Wi-Fi envoie des trames de la même taille (54 × 42 zones), il sera plus simple de réunir les deux parties.</p>
-<p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK">Code et compte rendu des tests sur GitHub</a></p>
+<p>Le kit d’évaluation du LiDAR, la <strong>STEVAL-VL53L9</strong>, est arrivé début décembre. Il porte le VL53L9CX avec ses régulateurs et ses translateurs, et je l’ai câblé en fils sur le kit, à côté de la carte Wi-Fi qui reste enfichée.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/lidar_steval.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="La STEVAL-VL53L9 côté capteur : le VL53L9CX au centre"><img src="img/lidar_steval.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%" alt="Carte d'évaluation STEVAL-VL53L9 avec le capteur VL53L9CX au centre"></a></p>
+</figure>
+</div>
+<figcaption>La STEVAL-VL53L9 côté capteur : le VL53L9CX au centre</figcaption>
+</figure>
+</div>
+<section id="faire-démarrer-le-capteur" class="level3">
+<h3 data-anchor-id="faire-démarrer-le-capteur">Faire démarrer le capteur</h3>
+<p>Au début, le capteur ne répondait pas du tout : les seules adresses présentes sur le bus étaient celles de l’EEPROM de la carte. L’oscillateur de la carte d’évaluation est désactivé, si bien que le VL53L9CX attend son horloge sur une broche dédiée. Elle doit valoir <strong>12,5 MHz exactement</strong> (avec 11,76 MHz, le démarrage restait bloqué), et je la produis avec un timer du STM32N6 sur D9. Le capteur charge alors son firmware et envoie de vraies trames, mais à 0,7 trame par seconde seulement en I2C.</p>
+</section>
+<section id="passer-en-i3c-sur-son-propre-bus" class="level3">
+<h3 data-anchor-id="passer-en-i3c-sur-son-propre-bus">Passer en I3C, sur son propre bus</h3>
+<p>En I3C, le firmware du capteur se charge en 84 ms au lieu de 2 s, et le débit monte. Il restait un problème : le module caméra partage l’I2C du kit, et avec lui sur le même bus l’I3C décrochait. J’ai donc déplacé le LiDAR sur un second contrôleur I3C, sorti sur le connecteur STMod+ du kit, ce qui correspond à l’architecture prévue pour la carte fille.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Montage</th>
+<th style="text-align: left;">Débit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>I2C à 100 kHz</strong></td>
+<td style="text-align: left;">0,7 trame/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>I3C à 1 MHz</strong></td>
+<td style="text-align: left;">6,4 trames/s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>I3C à 5 MHz</strong></td>
+<td style="text-align: left;">20 trames/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>I3C à 12,5 MHz, bus dédié</strong></td>
+<td style="text-align: left;"><strong>30 à 32 trames/s</strong>, une trame lue en 12 ms, caméra active en même temps</td>
+</tr>
+</tbody>
+</table>
+<p>Trois corrections logicielles ont été nécessaires pour que tout tourne ensemble : la tâche du LiDAR rend la main entre deux lectures pour ne pas figer la caméra et l’écran, les attentes durent au moins le temps demandé (une attente d’« 1 ms » pouvait durer presque 0 et faisait échouer le driver de ST), et le LiDAR attend que la caméra soit configurée avant de lire en continu.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/lidar_main_site.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Le site Scan3D sur le PC, avec une main devant le LiDAR : carte de profondeur à gauche (rouge = proche, bleu = loin), nuage de points 3D à droite"><img src="img/lidar_main_site.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Interface web affichant la carte de profondeur d'une main et le nuage de points correspondant"></a></p>
+</figure>
+</div>
+<figcaption>Le site Scan3D sur le PC, avec une main devant le LiDAR : carte de profondeur à gauche (rouge = proche, bleu = loin), nuage de points 3D à droite</figcaption>
+</figure>
+</div>
+<p>Depuis le 15 décembre, les distances passent par la bibliothèque d’étalonnage de ST : avec les valeurs brutes, les objets éloignés n’apparaissaient pas. Le PC reçoit environ 27 trames par seconde, et un appui long sur le bouton du kit produit une <strong>photo 3D texturée</strong>, une surface tendue entre les zones du LiDAR et habillée par la photo de la caméra, exportée au format <code>.obj</code>.</p>
+</section>
+<section id="lidar-et-imu-ensemble" class="level3">
+<h3 data-anchor-id="lidar-et-imu-ensemble">LiDAR et IMU ensemble</h3>
+<p>En parallèle, un coéquipier a fait tourner le LiDAR et la centrale inertielle ensemble sur le kit. C’est ce montage qui a servi au premier scan d’une pièce, présenté dans l’onglet <a href="../../travaux/scanner3d/avancement.html">Avancement</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img/montage_lidar_imu.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Montage d’essai : le LiDAR et l’IMU sur une breadboard, reliés au kit STM32N6"><img src="img/montage_lidar_imu.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Photo annotée du montage : IMU et LiDAR sur breadboard câblés au kit STM32N6"></a></p>
+</figure>
+</div>
+<figcaption>Montage d’essai : le LiDAR et l’IMU sur une breadboard, reliés au kit STM32N6</figcaption>
+</figure>
+</div>
+<p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/module-wifi">Code et compte rendu des tests sur GitHub</a></p>
 <div class="project-nav">
   <a href="prototypes.html" class="btn btn-outline-secondary">
     <i class="bi bi-arrow-left"></i> Prototypes et carte fille
@@ -381,6 +494,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

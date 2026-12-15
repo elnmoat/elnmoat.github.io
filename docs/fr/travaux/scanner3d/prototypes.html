@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="De l’architecture initiale à la carte fille du prototype A : un shield 2 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10.">
+<meta name="description" content="De l’architecture initiale à la carte fille du prototype A : un shield 4 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10.">
 
 <title>Scanner 3D : prototypes et carte fille – El&nbsp;Nemrawi Moatsembellh</title>
 <style>
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5065ff86d11d79922ca2107e74e1f522.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e6ebdab5e1acfbf06b7d9fbd7f1137a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    De l’architecture initiale à la carte fille du prototype A : un shield 2 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10.
+    De l’architecture initiale à la carte fille du prototype A : un shield 4 couches au format Arduino Uno qui porte le LiDAR, la centrale inertielle et le Wi-Fi, conçu sous KiCad 10.
   </div>
 </div>
 
@@ -238,10 +238,10 @@ ul.task-list li input[type="checkbox"] {
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/carte_fille_top.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Face avant de la carte fille du prototype A, rendue à partir du fichier KiCad routé"><img src="img/carte_fille_top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Rendu de la face avant de la carte fille du prototype A"></a></p>
+<p><a href="img/carte_fille_top.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Face avant de la carte fille du prototype A dans sa version finale envoyée en fabrication, rendu 3D tiré du fichier KiCad"><img src="img/carte_fille_top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Rendu de la face avant de la carte fille du prototype A"></a></p>
 </figure>
 </div>
-<figcaption>Face avant de la carte fille du prototype A, rendue à partir du fichier KiCad routé</figcaption>
+<figcaption>Face avant de la carte fille du prototype A dans sa version finale envoyée en fabrication, rendu 3D tiré du fichier KiCad</figcaption>
 </figure>
 </div>
 <section id="deux-prototypes-pour-limiter-les-risques" class="level2">
@@ -264,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;"><strong>A</strong></td>
 <td style="text-align: left;">Carte fille enfichée sur le kit STM32N6570-DK, qui fournit le calcul, la caméra et l’écran</td>
-<td style="text-align: left;">Schéma et routage faits</td>
+<td style="text-align: left;">Routée en 4 couches, demande de fabrication déposée le 8 décembre</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>C</strong></td>
@@ -291,15 +291,15 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Couches</strong></td>
-<td style="text-align: left;">2 couches, plans de masse sur les deux faces</td>
+<td style="text-align: left;">4 couches : signaux et masse sur les faces externes, un plan de masse et un plan 3,3 V à l’intérieur</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Composants</strong></td>
-<td style="text-align: left;">75 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805</td>
+<td style="text-align: left;">74 empreintes, dont 9 circuits intégrés et le module Wi-Fi, passifs en 0402 à 0805</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Routage</strong></td>
-<td style="text-align: left;">866 segments de piste et 120 vias</td>
+<td style="text-align: left;">721 segments de piste et 106 vias, dont des vias thermiques sous le LiDAR</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Schéma</strong></td>
@@ -428,16 +428,20 @@ ul.task-list li input[type="checkbox"] {
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/carte_fille_bottom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Face arrière : les quatre barrettes Arduino qui s’enfichent dans le kit et le plan de masse"><img src="img/carte_fille_bottom.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Rendu de la face arrière de la carte fille du prototype A"></a></p>
+<p><a href="img/carte_fille_bottom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Face arrière de la version finale : les quatre barrettes Arduino qui s’enfichent dans le kit et le plan de masse"><img src="img/carte_fille_bottom.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Rendu de la face arrière de la carte fille du prototype A"></a></p>
 </figure>
 </div>
-<figcaption>Face arrière : les quatre barrettes Arduino qui s’enfichent dans le kit et le plan de masse</figcaption>
+<figcaption>Face arrière de la version finale : les quatre barrettes Arduino qui s’enfichent dans le kit et le plan de masse</figcaption>
 </figure>
 </div>
 </section>
 <section id="un-schéma-généré-par-un-script" class="level2">
 <h2 data-anchor-id="un-schéma-généré-par-un-script">Un schéma généré par un script</h2>
 <p>Le schéma et le placement initial n’ont pas été dessinés à la main. Ils sont produits par des <strong>scripts Python</strong> qui écrivent directement les fichiers KiCad, avec les composants, leurs liaisons et la position des empreintes bloc par bloc. Quand la liste des composants change, la modification se répercute dans tout le projet, ce qui limite les erreurs de recopie. Une fois les retouches manuelles commencées dans KiCad, en revanche, on ne relance plus les scripts.</p>
+</section>
+<section id="la-version-envoyée-en-fabrication" class="level2">
+<h2 data-anchor-id="la-version-envoyée-en-fabrication">La version envoyée en fabrication</h2>
+<p>Début décembre, la carte est passée de 2 à <strong>4 couches</strong>, avec un plan de masse et un plan 3,3 V internes. Des vias thermiques ont été ajoutés sous les pads thermiques du LiDAR. Les fichiers Gerber et de perçage sont sur GitHub, et la demande de fabrication a été déposée le 8 décembre auprès du service circuits imprimés de l’école, avec un pochoir pour la pâte à braser et des vias remplis et recouverts sous le LiDAR.</p>
 <p>📁 <a href="https://github.com/rahim974/3Dscan2A/tree/prototype_A/carte_fille_A">Fichiers KiCad de la carte fille sur GitHub</a></p>
 <div class="project-nav">
   <a href="../projet5.html" class="btn btn-outline-secondary">

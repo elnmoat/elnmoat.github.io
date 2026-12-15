@@ -1,6 +1,6 @@
 ---
 title: "3D scanner: module tests"
-description: "Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes."
+description: "Validating the IMU on a Nucleo, then the Wi-Fi module on the STM32N6570-DK kit, with a demo that streams simulated LiDAR frames to a PC for more than 5 minutes, then the real LiDAR measured over I3C at 30 frames per second."
 sidebar: scan3d-sidebar
 ---
 
@@ -10,9 +10,9 @@ Each module of the daughterboard is first tried on its own ST evaluation board. 
 
 | Module | Test board | Status |
 |:--|:--|:--|
-| **LSM6DSV16X IMU** | STEVAL-MKI227KA on a NUCLEO-F410RB | ✅ Validated |
+| **LSM6DSV16X IMU** | STEVAL-MKI227KA on a NUCLEO-F410RB, then on the kit | ✅ Validated |
 | **ST67W611M1 Wi-Fi module** | X-NUCLEO-67W61M1 on the STM32N6570-DK | ✅ Validated, scanner demo working |
-| **VL53L9CX LiDAR** | Simulated on the kit by a teammate until the real sensor is available | ⏳ In progress |
+| **VL53L9CX LiDAR** | STEVAL-VL53L9 evaluation board wired to the STM32N6570-DK | ✅ Real measurements over I3C, about 30 frames/s |
 
 ## Inertial measurement unit (LSM6DSV16X)
 
@@ -62,11 +62,52 @@ Two causes came out of it. The first is transfer size: above 1,520 bytes, the ma
 
 I also added an automatic restart: if the module stops answering three times in a row, the board briefly powers it down and restarts it, and the stream resumes without any intervention. These three rules, 1,520-byte blocks, continuous sending and automatic restart, are kept for the prototype A firmware.
 
+### More stable, with no outside network
+
+The 1 December session made the link usable for demos. The kit now finds the PC on its own, through a beacon and an exchange authenticated with a shared secret, with no IP address hard-coded in the firmware. A complete freeze came from ST's SPI port code, which locked the board on any hardware error: the error is now counted, and a watchdog restarts the board as a last resort. Finally, the kit creates its own Wi-Fi network instead of going through a phone hotspot, which took the stream from about 31 frames per second in bursts to **88 steady frames per second** with no corrupted frame (a headroom test, with simulated frames sent with no rate limit).
+
+| Test | Result |
+|:--|:--|
+| **IMX335 camera and Wi-Fi together** | 30 frames/s, no frame lost |
+| **Endurance at 30 frames/s, battery only** | 34 min 24 s, one reconnection handled automatically, no corrupted frame |
+| **800 × 600 photo sent to the PC** | Taken in 51 ms, transferred in 3.2 s with a CRC-32 check |
+
+![Camera menu of the demo: the camera image in the background, 30.5 frames/s, none lost, Wi-Fi active](img/ecran_camera_wifi.jpg){width=70% fig-align="center" fig-alt="Kit display showing the camera image and a stream status menu"}
+
 ## LiDAR
 
-Until the real sensor is available, a teammate developed a **LiDAR simulator** on the kit that produces depth maps in the VL53L9CX format, as well as the camera acquisition. Since the Wi-Fi demo sends frames of the same size (54 × 42 zones), bringing both parts together should be straightforward.
+The LiDAR evaluation board, the **STEVAL-VL53L9**, arrived in early December. It carries the VL53L9CX with its regulators and level shifters, and I wired it to the kit with jumper wires, next to the Wi-Fi board, which stays plugged in.
 
-📁 [Test code and report on GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi/docs/test_wifi_DK)
+![The STEVAL-VL53L9, sensor side: the VL53L9CX in the middle](img/lidar_steval.jpg){width=55% fig-align="center" fig-alt="STEVAL-VL53L9 evaluation board with the VL53L9CX sensor in the middle"}
+
+### Getting the sensor to start
+
+At first the sensor did not answer at all: the only addresses on the bus belonged to the board's EEPROM. The evaluation board's oscillator is disabled, so the VL53L9CX expects its clock on a dedicated pin. It must be **exactly 12.5 MHz** (at 11.76 MHz the start-up stayed stuck), and I generate it with an STM32N6 timer on D9. The sensor then loads its firmware and sends real frames, but only at 0.7 frames per second over I2C.
+
+### Moving to I3C, on a bus of its own
+
+Over I3C, the sensor firmware loads in 84 ms instead of 2 s, and the frame rate goes up. One problem remained: the camera module shares the kit's I2C bus, and with it on the same bus the I3C link dropped. I therefore moved the LiDAR to a second I3C controller, brought out on the kit's STMod+ connector, which matches the architecture planned for the daughterboard.
+
+| Setup | Frame rate |
+|:--|:--|
+| **I2C at 100 kHz** | 0.7 frames/s |
+| **I3C at 1 MHz** | 6.4 frames/s |
+| **I3C at 5 MHz** | 20 frames/s |
+| **I3C at 12.5 MHz, dedicated bus** | **30 to 32 frames/s**, one frame read in 12 ms, camera running at the same time |
+
+Three software fixes were needed for everything to run together: the LiDAR task yields between two reads so the camera and the display do not freeze, waits last at least the requested time (a "1 ms" wait could last almost 0 and made ST's driver fail), and the LiDAR waits for the camera to be configured before reading continuously.
+
+![The Scan3D page on the PC, with a hand in front of the LiDAR: depth map on the left (red = near, blue = far), 3D point cloud on the right](img/lidar_main_site.jpg){fig-align="center" fig-alt="Web interface showing the depth map of a hand and the matching point cloud"}
+
+Since 15 December, distances go through ST's calibration library: with raw values, distant objects did not show up. The PC receives about 27 frames per second, and a long press on the kit's button produces a **textured 3D photo**, a surface stretched between the LiDAR zones and covered with the camera photo, exported as an `.obj` file.
+
+### LiDAR and IMU together
+
+In parallel, a teammate ran the LiDAR and the IMU together on the kit. This is the setup used for the first room scan, shown in the [Progress](progress.qmd) tab.
+
+![Test setup: the LiDAR and the IMU on a breadboard, wired to the STM32N6 kit](img/montage_lidar_imu.jpg){width=60% fig-align="center" fig-alt="Annotated photo of the setup: IMU and LiDAR on a breadboard wired to the STM32N6 kit"}
+
+📁 [Test code and report on GitHub](https://github.com/rahim974/3Dscan2A/tree/module-wifi)
 
 ```{=html}
 <div class="project-nav">

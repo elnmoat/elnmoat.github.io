@@ -1,6 +1,6 @@
 ---
 title: "3D scanner: progress"
-description: "Milestones reached since September, the road to scanning a room, and what I have learned so far."
+description: "Milestones reached since September, up to the real LiDAR on the kit and the first room scan, what comes next, and what I have learned so far."
 sidebar: scan3d-sidebar
 ---
 
@@ -16,14 +16,25 @@ sidebar: scan3d-sidebar
 | **10 November** | Daughterboard routed; project schedule and risk register |
 | **Mid-November** | IMU validated on a Nucleo |
 | **24 November** | Wi-Fi module validated on the kit; scanner demo ran for 5.5 minutes without errors |
+| **1 December** | The kit finds the PC on its own and creates its own Wi-Fi network; camera and Wi-Fi together at 30 frames/s; 34 minutes on battery |
+| **3 to 8 December** | Daughterboard moved to 4 layers, final routing, Gerber files; fabrication request submitted on 8 December |
+| **8 December** | Real LiDAR on the kit: dedicated I3C bus at 12.5 MHz, about 30 frames/s, camera running at the same time |
+| **9 December** | First scan of a room, device held by hand, checked against a tape measure (a teammate's work) |
+| **15 December** | Distances calibrated with ST's library, textured 3D photo exported to Blender |
+
+## First room scan
+
+On 9 December, a teammate assembled a whole room from the LiDAR and the IMU. You hold the device in the middle of the room, turn around once with the LiDAR tilted up, then a second time with it tilted down, while a web page guides the movement on screen and by voice. The program then registers all the frames together in one to three minutes.
+
+![Room rebuilt from a handheld scan: colour shows height, the yellow dot marks the LiDAR position](img/piece_reconstruite.jpg){fig-align="center" fig-alt="3D point cloud of a rebuilt room, seen in perspective in the scanning app"}
+
+Checked against a tape measure on two room dimensions (3.45 m and about 4.31 m), the scan lands within 1 to 4 cm on most runs. One scan, however, came out 10 cm short on one width, which shows that registration is not yet reliable every time.
 
 ## What's next?
 
-The next step is to manufacture the daughterboard: prepare the fabrication files, order the specific parts and assemble it. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, whose real readings over I3C will have to be validated and compared with the simulator.
+The daughterboard now has to come back from fabrication. We will then bring it up block by block, starting with the power rails, then the IMU, the Wi-Fi and finally the LiDAR, reusing the settings found on the kit: a dedicated I3C bus and a 12.5 MHz clock supplied by the STM32N6.
 
-Then comes the most interesting part: fusing the LiDAR depth, the IMU orientation and the camera image, adding an AI on the STM32N6 accelerator that can recognise walls, doors and obstacles, and finally rebuilding the room on the PC by assembling the point clouds sent over Wi-Fi.
-
-On the Wi-Fi side, the latest version of the demo still has to be tested on battery, and automatic PC discovery would remove the need to hard-code its address in the firmware.
+Next, the pieces that work separately today have to be brought together: the Wi-Fi stream of the LiDAR and the camera on one side, the room scan with the IMU on the other. Then comes the AI on the STM32N6 accelerator, able to recognise walls, doors and obstacles. The scan does not yet cover the whole floor and ceiling, nor colours and furniture.
 
 ## What I have learned so far
 

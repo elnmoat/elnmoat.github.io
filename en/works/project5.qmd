@@ -2,13 +2,13 @@
 title: "Handheld 3D LiDAR scanner (in progress)"
 date: 2026-11-15
 description: "Second-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation app."
-image: "scan3d/scan3d.svg"
+image: "scanner3d/img/lidar_ecran_kit.jpg"
 sidebar: scan3d-sidebar
 categories: [STM32, C, LiDAR, PCB, Embedded systems]
 ---
 
 ::: {.callout-note}
-Work in progress. This page covers the scope and the first steps; it will be updated as the project moves forward.
+Work in progress, page updated on 15 December 2026. The real LiDAR now measures on the kit, a first room has been rebuilt in 3D and the daughterboard fabrication request has been submitted.
 :::
 
 ::: {.home-facts}
@@ -29,6 +29,8 @@ Work in progress. This page covers the scope and the first steps; it will be upd
 [Second year at ENSEA]{.fact-label}
 :::
 :::
+
+![The STM32N6570-DK display shows the point cloud measured by the LiDAR (red = near, blue = far), with the depth map inset, at 31 frames per second](scanner3d/img/lidar_ecran_kit.jpg){width=70% fig-align="center" fig-alt="Kit display showing a coloured point cloud measured by the VL53L9CX LiDAR"}
 
 ## At a glance
 
