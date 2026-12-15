@@ -38,7 +38,7 @@ Projet en cours, page mise à jour le 15 décembre 2026. Le vrai LiDAR mesure d�
 |:--|:--|
 | **Cadre** | Projet pluridisciplinaire de 2ᵉ année, ENSEA, 2026–2027 |
 | **Équipe** | 6 étudiants, encadrés par un enseignant |
-| **Mon rôle** | Schémas des cartes électroniques, conception de la carte fille du prototype A, validation de la centrale inertielle et du module Wi-Fi |
+| **Mon rôle** | Schémas des cartes électroniques, conception et finalisation de la carte fille du prototype A (4 couches, fichiers Gerber), validation de la centrale inertielle et du module Wi-Fi, mise en route du LiDAR en I3C sur un bus dédié (environ 30 trames/s) |
 | **Capteurs** | LiDAR multizone ST **VL53L9CX**, centrale inertielle ST **LSM6DSV16X** |
 | **Outils** | STM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub |
 

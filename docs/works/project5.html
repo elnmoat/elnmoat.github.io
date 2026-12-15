@@ -8,7 +8,7 @@
 
 <meta name="description" content="Second-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation app.">
 
-<title>Handheld 3D LiDAR scanner (in progress) – El&nbsp;Nemrawi Moatsembellh</title>
+<title>Handheld 3D LiDAR scanner (in progress) – Moatsembellh El&nbsp;Nemrawi</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,6 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -84,6 +85,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../custom.css">
+<meta property="og:title" content="Handheld 3D LiDAR scanner (in progress) – Moatsembellh El&nbsp;Nemrawi">
+<meta property="og:description" content="Second-year team project (6 students): a handheld scanner that maps a room in 2D and 3D, from a custom PCB built around an STM32 and the VL53L9CX LiDAR to the visualisation app.">
+<meta property="og:image" content="https://elnmoat.github.io/works/scanner3d/img/lidar_ecran_kit.jpg">
+<meta property="og:site_name" content="Moatsembellh El&nbsp;Nemrawi">
 </head>
 
 <body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
@@ -94,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">El&nbsp;Nemrawi Moatsembellh</span>
+    <span class="navbar-title">Moatsembellh El&nbsp;Nemrawi</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -310,7 +315,7 @@ Note
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>My role</strong></td>
-<td style="text-align: left;">Board schematics, design of the prototype A daughterboard, validation of the IMU and the Wi-Fi module</td>
+<td style="text-align: left;">Board schematics, design and finalisation of the prototype A daughterboard (4 layers, Gerber files), validation of the IMU and the Wi-Fi module, bring-up of the LiDAR over I3C on a dedicated bus (about 30 frames/s)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Sensors</strong></td>
@@ -452,7 +457,7 @@ Note
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/elnmoat\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

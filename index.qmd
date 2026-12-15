@@ -1,5 +1,6 @@
 ---
-pagetitle: "Moatsembellh El Nemrawi"
+pagetitle: "Moatsembellh El Nemrawi"
+description: "Portfolio de Moatsembellh El Nemrawi, élève ingénieur en électronique à l'ENSEA : systèmes embarqués, PCB, FPGA. Recherche un stage à partir d'avril 2027."
 format:
   html:
     toc: false
@@ -21,8 +22,8 @@ listing:
   <div>
     <p class="home-kicker">Élève ingénieur en électronique · ENSEA</p>
     <h1 class="home-name">Moatsembellh El Nemrawi</h1>
-    <p class="home-lead">Étudiant en 2ᵉ année à l'ENSEA, je m'intéresse aux systèmes embarqués, au FPGA, à la microélectronique et à l'électronique de puissance.</p>
-    <div class="home-avail"><span class="dot"></span>Je recherche un stage de 3 à 4 mois à partir d'avril 2027 en systèmes embarqués, FPGA, microélectronique ou électronique de puissance</div>
+    <p class="home-lead">Étudiant en 2ᵉ année à l'ENSEA, je conçois des cartes électroniques et des systèmes embarqués : PCB, FPGA, firmware. Je m'intéresse aussi à la robotique, à l'IA et à l'électronique de puissance.</p>
+    <div class="home-avail"><span class="dot"></span>Je recherche un stage de 3 à 4 mois à partir d'avril 2027 en électronique et systèmes embarqués (PCB, FPGA, firmware)</div>
     <div class="home-actions">
       <a href="CV_moatsembellh.pdf" class="btn btn-dark" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Mon CV</a>
       <a href="contact.html" class="btn btn-outline-dark"><i class="bi bi-envelope"></i> Contact</a>

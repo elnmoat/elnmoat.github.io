@@ -509,7 +509,7 @@
     "href": "index.html",
     "title": "Moatsembellh El Nemrawi",
     "section": "",
-    "text": "Élève ingénieur en électronique · ENSEA\n    \n    Étudiant en 2ᵉ année à l'ENSEA, je m'intéresse aux systèmes embarqués, au FPGA, à la microélectronique et à l'électronique de puissance.\n    Je recherche un stage de 3 à 4 mois à partir d'avril 2027 en systèmes embarqués, FPGA, microélectronique ou électronique de puissance\n    \n       Mon CV\n       Contact"
+    "text": "Élève ingénieur en électronique · ENSEA\n    \n    Étudiant en 2ᵉ année à l'ENSEA, je conçois des cartes électroniques et des systèmes embarqués : PCB, FPGA, firmware. Je m'intéresse aussi à la robotique, à l'IA et à l'électronique de puissance.\n    Je recherche un stage de 3 à 4 mois à partir d'avril 2027 en électronique et systèmes embarqués (PCB, FPGA, firmware)\n    \n       Mon CV\n       Contact"
   },
   {
     "objectID": "index.html#projets",
@@ -661,7 +661,7 @@
     "href": "travaux/projet5.html#en-bref",
     "title": "Scanner 3D portable à LiDAR (en cours)",
     "section": "En bref",
-    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet pluridisciplinaire de 2ᵉ année, ENSEA, 2026–2027\n\n\nÉquipe\n6 étudiants, encadrés par un enseignant\n\n\nMon rôle\nSchémas des cartes électroniques, conception de la carte fille du prototype A, validation de la centrale inertielle et du module Wi-Fi\n\n\nCapteurs\nLiDAR multizone ST VL53L9CX, centrale inertielle ST LSM6DSV16X\n\n\nOutils\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub",
+    "text": "En bref\n\n\n\n\n\n\n\nCadre\nProjet pluridisciplinaire de 2ᵉ année, ENSEA, 2026–2027\n\n\nÉquipe\n6 étudiants, encadrés par un enseignant\n\n\nMon rôle\nSchémas des cartes électroniques, conception et finalisation de la carte fille du prototype A (4 couches, fichiers Gerber), validation de la centrale inertielle et du module Wi-Fi, mise en route du LiDAR en I3C sur un bus dédié (environ 30 trames/s)\n\n\nCapteurs\nLiDAR multizone ST VL53L9CX, centrale inertielle ST LSM6DSV16X\n\n\nOutils\nSTM32CubeMX, STM32CubeIDE, C (HAL), KiCad, Python, Git/GitHub",
     "crumbs": [
       "Accueil",
       "Scanner 3D portable",

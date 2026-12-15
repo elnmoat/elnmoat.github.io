@@ -10,12 +10,18 @@ project:
     - works/pcbot/*.qmd
     - works/scanner3d/*.qmd
   resources:
+    - favicon.png
     - CV_moatsembellh_en.pdf
     - photo.jpg
     - works/tipe/
 
 website:
-  title: "El Nemrawi Moatsembellh"
+  title: "Moatsembellh El Nemrawi"
+  site-url: "https://elnmoat.github.io/"
+  description: "Portfolio of Moatsembellh El Nemrawi, electronic engineering student at ENSEA: embedded systems, PCB, FPGA. Looking for an internship from April 2027."
+  favicon: favicon.png
+  image: photo.jpg
+  open-graph: true
   navbar:
     left:
       - href: index.qmd

@@ -488,3 +488,12 @@ main figure img {
 .pcb-stackup .in1-cu { background: #9a9a00; }
 .pcb-stackup .in2-cu { background: #a845a8; }
 .pcb-stackup .b-cu { background: #4d7fc4; border-radius: 0 0 4px 4px; }
+
+/* Mobile : un tableau large défile seul, sans élargir la page */
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
